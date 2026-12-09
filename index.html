@@ -350,71 +350,283 @@
       background: var(--warning);
     }
 
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 10px;
-      align-items: stretch;
-    }
-
-    .step {
-      position: relative;
+    .flow-meta {
       display: flex;
-      min-height: 170px;
-      flex-direction: column;
-      padding: 17px 15px 15px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: #fff;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .step:not(:last-child)::after {
-      content: "→";
-      position: absolute;
-      top: 50%;
-      right: -10px;
-      z-index: 2;
-      display: grid;
-      width: 20px;
-      height: 20px;
-      place-items: center;
-      transform: translateY(-50%);
-      border-radius: 50%;
-      color: var(--accent);
-      background: var(--surface);
+    .flow-meta span {
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink-soft);
+      background: rgba(255, 255, 255, 0.65);
+      font-size: 11px;
+    }
+
+    .diagram-shell {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
+        repeating-linear-gradient(0deg, transparent, transparent 23px, rgba(23, 32, 51, 0.025) 24px),
+        repeating-linear-gradient(90deg, transparent, transparent 23px, rgba(23, 32, 51, 0.025) 24px);
+      overflow: hidden;
+    }
+
+    .diagram-scroll {
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scrollbar-color: var(--accent) transparent;
+      scrollbar-width: thin;
+    }
+
+    .flow-canvas {
+      display: block;
+      width: 100%;
+      min-width: 970px;
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    .flow-canvas .stage-band {
+      fill: rgba(23, 32, 51, 0.035);
+    }
+
+    .flow-canvas .stage-title {
+      fill: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .flow-canvas .stage-sub {
+      fill: var(--ink-soft);
+      font-size: 10px;
+    }
+
+    .flow-canvas .lane {
+      fill: rgba(255, 253, 248, 0.86);
+      stroke: rgba(23, 32, 51, 0.10);
+      stroke-width: 1;
+    }
+
+    .flow-canvas .lane-alt {
+      fill: rgba(245, 242, 235, 0.78);
+    }
+
+    .flow-canvas .lane-label {
+      fill: var(--ink);
       font-size: 13px;
       font-weight: 700;
     }
 
-    .step-number {
-      margin-bottom: 26px;
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: 26px;
-      line-height: 1;
+    .flow-canvas .lane-sub {
+      fill: var(--ink-soft);
+      font-size: 9.5px;
     }
 
-    .step h4 {
-      margin: 0 0 8px;
-      font-size: 15px;
-      line-height: 1.4;
+    .flow-canvas .node-bg {
+      fill: #fff;
+      stroke: #d6d1c8;
+      stroke-width: 1.1;
+      filter: drop-shadow(0 3px 7px rgba(23, 32, 51, 0.045));
     }
 
-    .step p {
-      margin-bottom: 0;
-      color: var(--ink-soft);
+    .flow-canvas .node-accent .node-bg {
+      fill: var(--card-accent);
+      stroke: var(--accent);
+    }
+
+    .flow-canvas .node-system .node-bg {
+      fill: #f0f4f6;
+      stroke: #b4c2cc;
+    }
+
+    .flow-canvas .node-pending .node-bg {
+      fill: var(--warning-soft);
+      stroke: var(--warning);
+      stroke-dasharray: 5 4;
+    }
+
+    .flow-canvas .node-branch .node-bg {
+      fill: #fbf6ed;
+      stroke: #b79b6f;
+      stroke-dasharray: 4 4;
+    }
+
+    .flow-canvas .node-title {
+      fill: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flow-canvas .node-meta {
+      fill: var(--ink-soft);
+      font-size: 10px;
+    }
+
+    .flow-canvas .node-tag {
+      fill: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .flow-canvas .decision-bg {
+      fill: var(--warning-soft);
+      stroke: var(--warning);
+      stroke-width: 1.3;
+      filter: drop-shadow(0 3px 7px rgba(23, 32, 51, 0.05));
+    }
+
+    .flow-canvas .decision-title {
+      fill: var(--ink);
       font-size: 12px;
-      line-height: 1.55;
+      font-weight: 700;
     }
 
-    .step.pending {
+    .flow-canvas .decision-meta {
+      fill: var(--warning);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .flow-canvas .edge {
+      fill: none;
+      stroke: #7c8792;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .flow-canvas .edge-flow {
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    .flow-canvas .edge-warning {
+      stroke: var(--warning);
+      stroke-dasharray: 5 4;
+    }
+
+    .flow-canvas .edge-return {
+      stroke: #8d8171;
+      stroke-dasharray: 3 4;
+      stroke-width: 1.3;
+    }
+
+    .flow-canvas .edge-label {
+      fill: var(--ink-soft);
+      stroke: #fbfaf6;
+      stroke-width: 4px;
+      paint-order: stroke;
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .flow-canvas .edge-label.warning {
+      fill: var(--warning);
+    }
+
+    .flow-canvas .branch-label {
+      fill: var(--warning);
+      font-size: 9.5px;
+      font-weight: 700;
+    }
+
+    .diagram-hint {
+      display: none;
+      padding: 0 14px 12px;
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .mobile-flow {
+      display: none;
+    }
+
+    .mobile-lane {
+      position: relative;
+      margin-top: 14px;
+      padding: 14px 14px 14px 18px;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .mobile-lane-title {
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mobile-node {
+      position: relative;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .mobile-node + .mobile-node {
+      margin-top: 20px;
+    }
+
+    .mobile-node + .mobile-node::before {
+      content: "↓";
+      position: absolute;
+      top: -21px;
+      left: 20px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .mobile-node strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .mobile-node span {
+      color: var(--ink-soft);
+      font-size: 11px;
+    }
+
+    .mobile-node.pending {
+      border-color: var(--warning);
       border-style: dashed;
-      border-color: rgba(156, 100, 29, 0.55);
       background: var(--warning-soft);
     }
 
-    .step.pending .step-number {
+    .mobile-node.decision {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .mobile-branch {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .mobile-branch div {
+      padding: 11px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      font-size: 11px;
+    }
+
+    .mobile-branch strong {
+      display: block;
+      margin-bottom: 3px;
       color: var(--warning);
+      font-size: 10px;
     }
 
     .bottom-grid {
@@ -575,12 +787,12 @@
     }
 
     @media (max-width: 980px) {
-      .flow {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+      .flow-canvas {
+        min-width: 1040px;
       }
 
-      .step:not(:last-child)::after {
-        display: none;
+      .diagram-hint {
+        display: block;
       }
 
       .mode-card {
@@ -648,24 +860,19 @@
         grid-template-columns: 1fr;
       }
 
-      .flow {
-        grid-template-columns: 1fr;
+      .diagram-shell {
+        border: 0;
+        background: transparent;
+        overflow: visible;
       }
 
-      .step {
-        display: grid;
-        min-height: auto;
-        grid-template-columns: 42px 1fr;
-        column-gap: 8px;
+      .diagram-scroll,
+      .diagram-hint {
+        display: none;
       }
 
-      .step-number {
-        grid-row: 1 / span 2;
-        margin: 0;
-      }
-
-      .step h4 {
-        margin-bottom: 4px;
+      .mobile-flow {
+        display: block;
       }
 
       .flow-heading {
@@ -758,19 +965,212 @@
       </div>
 
       <div class="flow-heading">
-        <h3>端到端流程</h3>
+        <h3>跨角色泳道流程</h3>
         <div class="flow-legend">
-          <span><i></i>已明确</span>
-          <span><i></i>规则待确认</span>
+          <span><i></i>主流程</span>
+          <span><i></i>决策 / 待确认</span>
         </div>
       </div>
-      <div class="flow" aria-label="自收自卖业务流程图">
-        <article class="step"><span class="step-number">1</span><h4>报价开单</h4><p>店员在闪回系统完成报价，用户确认后开单。</p></article>
-        <article class="step"><span class="step-number">2</span><h4>收货登记</h4><p>苏宁收取设备，登记串号和设备信息。</p></article>
-        <article class="step pending"><span class="step-number">3</span><h4>货权结算</h4><p>确认收货主体、向用户结算及货权转移节点。</p></article>
-        <article class="step"><span class="step-number">4</span><h4>检测报告</h4><p>门店检测并出报告；无能力时转闪回集中检测。</p></article>
-        <article class="step"><span class="step-number">5</span><h4>品质分流</h4><p>优品进入苏宁库存；非优品转闪回回收渠道。</p></article>
-        <article class="step"><span class="step-number">6</span><h4>销售售后</h4><p>苏宁整备、上架、销售并承担终端售后。</p></article>
+      <div class="flow-meta">
+        <span>业务流：设备交付 → 检测分流</span>
+        <span>单据流：报价单 → 回收单 → 检测报告</span>
+        <span>异常回路：复检 / 重报价 / 非优品</span>
+      </div>
+      <div class="diagram-shell">
+        <div class="diagram-scroll">
+          <svg class="flow-canvas" viewBox="0 0 1440 550" role="img" aria-labelledby="self-flow-title self-flow-desc">
+            <title id="self-flow-title">自收自卖跨角色业务流程</title>
+            <desc id="self-flow-desc">用户、苏宁、闪回和系统之间的报价、收货、检测、品质分流、销售与售后流程。</desc>
+            <defs>
+              <marker id="self-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#dd6039"/>
+              </marker>
+              <marker id="self-neutral-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#7c8792"/>
+              </marker>
+              <marker id="self-warning-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#9c641d"/>
+              </marker>
+            </defs>
+
+            <g class="stage-band">
+              <rect x="90" y="24" width="1326" height="30" rx="8"/>
+              <path d="M256 24V538M466 24V538M696 24V538M926 24V538M1156 24V538" stroke="rgba(23,32,51,.08)"/>
+            </g>
+            <text class="stage-title" x="180" y="44" text-anchor="middle">01 设备进入</text>
+            <text class="stage-title" x="410" y="44" text-anchor="middle">02 报价确认</text>
+            <text class="stage-title" x="640" y="44" text-anchor="middle">03 收货检测</text>
+            <text class="stage-title" x="870" y="44" text-anchor="middle">04 品质决策</text>
+            <text class="stage-title" x="1100" y="44" text-anchor="middle">05 品质分流</text>
+            <text class="stage-title" x="1320" y="44" text-anchor="middle">06 销售闭环</text>
+
+            <rect class="lane" x="90" y="78" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="194" width="1326" height="112" rx="12"/>
+            <rect class="lane" x="90" y="310" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="426" width="1326" height="112" rx="12"/>
+            <text class="lane-label" x="20" y="129">回收用户</text>
+            <text class="lane-sub" x="20" y="147">C 端</text>
+            <text class="lane-label" x="20" y="245">苏宁门店</text>
+            <text class="lane-sub" x="20" y="263">收货 / 销售</text>
+            <text class="lane-label" x="20" y="361">闪回</text>
+            <text class="lane-sub" x="20" y="379">报价 / 检测</text>
+            <text class="lane-label" x="20" y="477">系统与 ERP</text>
+            <text class="lane-sub" x="20" y="495">单据 / 数据</text>
+
+            <g class="node">
+              <rect class="node-bg" x="95" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="117" text-anchor="middle">到店 / 线上提交</text>
+              <text class="node-meta" x="180" y="137" text-anchor="middle">设备、配件与基本信息</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="325" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="117" text-anchor="middle">确认回收价格</text>
+              <text class="node-meta" x="410" y="137" text-anchor="middle">接受 / 拒绝 / 重新报价</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="95" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="233" text-anchor="middle">采集设备信息</text>
+              <text class="node-meta" x="180" y="253" text-anchor="middle">机型、串号、成色、功能</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="325" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="233" text-anchor="middle">收货开单</text>
+              <text class="node-meta" x="410" y="253" text-anchor="middle">生成回收订单与设备档案</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="555" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="233" text-anchor="middle">门店初检与清除</text>
+              <text class="node-meta" x="640" y="253" text-anchor="middle">检测、数据清除、出报告</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="1015" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="233" text-anchor="middle">优品进入库存</text>
+              <text class="node-meta" x="1100" y="253" text-anchor="middle">苏宁 ERP 入库</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="233" text-anchor="middle">整备与上架销售</text>
+              <text class="node-meta" x="1320" y="253" text-anchor="middle">苏宁承担终端售后</text>
+            </g>
+
+            <g class="node">
+              <rect class="node-bg" x="95" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="349" text-anchor="middle">提供报价能力</text>
+              <text class="node-meta" x="180" y="369" text-anchor="middle">标准价格与 AI 辅助</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="325" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="349" text-anchor="middle">回传报价结果</text>
+              <text class="node-meta" x="410" y="369" text-anchor="middle">价格、扣减项与有效期</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="555" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="349" text-anchor="middle">集中检测兜底</text>
+              <text class="node-meta" x="640" y="369" text-anchor="middle">门店无能力时寄检</text>
+            </g>
+            <g class="decision">
+              <polygon class="decision-bg" points="870,310 955,350 870,390 785,350"/>
+              <text class="decision-title" x="870" y="346" text-anchor="middle">是否优品</text>
+              <text class="decision-meta" x="870" y="362" text-anchor="middle">品质判定</text>
+            </g>
+            <g class="node node-pending">
+              <rect class="node-bg" x="1015" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="349" text-anchor="middle">非优品回收</text>
+              <text class="node-meta" x="1100" y="369" text-anchor="middle">闪回直接回收处理</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="349" text-anchor="middle">竞拍 / 帮卖</text>
+              <text class="node-meta" x="1320" y="369" text-anchor="middle">平台安排后续渠道</text>
+            </g>
+
+            <g class="node node-system">
+              <rect class="node-bg" x="95" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="465" text-anchor="middle">报价单与档案</text>
+              <text class="node-meta" x="180" y="485" text-anchor="middle">报价记录可追溯</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="325" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="465" text-anchor="middle">回收订单</text>
+              <text class="node-meta" x="410" y="485" text-anchor="middle">用户、门店、设备与金额</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="555" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="465" text-anchor="middle">To C 检测报告</text>
+              <text class="node-meta" x="640" y="485" text-anchor="middle">检测项、结果与成色标签</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="785" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="465" text-anchor="middle">品质标签</text>
+              <text class="node-meta" x="870" y="485" text-anchor="middle">优品 / 非优品</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="1015" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="465" text-anchor="middle">旧机数据同步</text>
+              <text class="node-meta" x="1100" y="485" text-anchor="middle">接口写入苏宁 ERP</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="1235" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="465" text-anchor="middle">售后与质量追溯</text>
+              <text class="node-meta" x="1320" y="485" text-anchor="middle">销售、维修、退货记录</text>
+            </g>
+
+            <path class="edge edge-flow" d="M180 166V202" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-flow" d="M180 282V318" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-flow" d="M180 398V434" marker-end="url(#self-arrow)"/>
+            <path class="edge" d="M265 476C305 476 300 360 321 360" marker-end="url(#self-neutral-arrow)"/>
+            <path class="edge edge-flow" d="M265 244H321" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-flow" d="M410 166V202" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-flow" d="M495 244H551" marker-end="url(#self-arrow)"/>
+            <path class="edge" d="M725 476H755V360H781" marker-end="url(#self-neutral-arrow)"/>
+            <path class="edge edge-flow" d="M725 282C765 282 748 338 785 342" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-flow" d="M870 310V244H1011" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-warning" d="M955 350H1011" marker-end="url(#self-warning-arrow)"/>
+            <path class="edge edge-flow" d="M1185 244H1231" marker-end="url(#self-arrow)"/>
+            <path class="edge edge-warning" d="M1185 360H1231" marker-end="url(#self-warning-arrow)"/>
+            <path class="edge edge-return" d="M1190 282H1212V476H1189" marker-end="url(#self-neutral-arrow)"/>
+            <path class="edge edge-return" d="M1405 244H1428V476H1409" marker-end="url(#self-neutral-arrow)"/>
+
+            <text class="edge-label" x="188" y="187">交付设备</text>
+            <text class="edge-label" x="188" y="304">请求报价</text>
+            <text class="edge-label" x="188" y="420">生成报价</text>
+            <text class="edge-label" x="281" y="238">完成报价</text>
+            <text class="edge-label" x="430" y="187">用户确认</text>
+            <text class="edge-label" x="506" y="238">交付检测</text>
+            <text class="edge-label" x="734" y="273">提交检测结果</text>
+            <text class="edge-label" x="882" y="233">优品</text>
+            <text class="edge-label warning" x="967" y="342">非优品</text>
+            <text class="edge-label" x="1195" y="234">进入销售</text>
+            <text class="edge-label warning" x="1195" y="350">转闪回</text>
+            <text class="edge-label" x="1217" y="424">同步 / 回传</text>
+          </svg>
+        </div>
+        <div class="diagram-hint">左右滑动查看完整泳道图</div>
+      </div>
+
+      <div class="mobile-flow" aria-label="自收自卖移动端业务流程">
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">回收用户</div>
+          <div class="mobile-node"><strong>提交设备并确认价格</strong><span>接受、拒绝或重新报价。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">苏宁门店</div>
+          <div class="mobile-node"><strong>采集信息并收货开单</strong><span>生成回收订单和设备档案。</span></div>
+          <div class="mobile-node"><strong>门店初检与数据清除</strong><span>无检测能力时转闪回集中检测。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">闪回</div>
+          <div class="mobile-node"><strong>报价、检测与品质判定</strong><span>输出 To C 检测报告和品质标签。</span></div>
+          <div class="mobile-node decision"><strong>是否优品？</strong><span>系统按检测结果分流，规则需统一。</span></div>
+          <div class="mobile-branch">
+            <div><strong>优品</strong>进入苏宁 ERP，整备后销售。</div>
+            <div><strong>非优品</strong>转闪回，进入回收或竞拍渠道。</div>
+          </div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">系统</div>
+          <div class="mobile-node"><strong>同步交易、检测与售后数据</strong><span>接口失败时人工补录并日终对账。</span></div>
+        </div>
       </div>
 
       <div class="bottom-grid">
@@ -822,19 +1222,226 @@
       </div>
 
       <div class="flow-heading">
-        <h3>端到端流程</h3>
+        <h3>跨角色泳道流程</h3>
         <div class="flow-legend">
-          <span><i></i>已明确</span>
-          <span><i></i>规则待确认</span>
+          <span><i></i>主流程</span>
+          <span><i></i>决策 / 待确认</span>
         </div>
       </div>
-      <div class="flow" aria-label="平台拍货业务流程图">
-        <article class="step"><span class="step-number">1</span><h4>货源组织</h4><p>闪回完成收货、检测、分级和数据清除。</p></article>
-        <article class="step"><span class="step-number">2</span><h4>SKU 发布</h4><p>发布机型、成色、价格、库存和检测报告。</p></article>
-        <article class="step"><span class="step-number">3</span><h4>找货竞拍</h4><p>苏宁查询货源并参与竞拍或按规则采购。</p></article>
-        <article class="step pending"><span class="step-number">4</span><h4>锁货结算</h4><p>确认下单锁货、支付、开票与货权转移规则。</p></article>
-        <article class="step"><span class="step-number">5</span><h4>发货验收</h4><p>闪回发货，苏宁核对设备、数量和报告。</p></article>
-        <article class="step"><span class="step-number">6</span><h4>入库销售</h4><p>验收通过后进入苏宁 ERP，完成销售与售后。</p></article>
+      <div class="flow-meta">
+        <span>货源流：组织 → 检测 → SKU → 竞拍锁货</span>
+        <span>履约流：支付 → 备货 → 发运 → 验收</span>
+        <span>异常回路：未中标 / 超时释放 / 到货差异</span>
+      </div>
+      <div class="diagram-shell">
+        <div class="diagram-scroll">
+          <svg class="flow-canvas" viewBox="0 0 1440 550" role="img" aria-labelledby="auction-flow-title auction-flow-desc">
+            <title id="auction-flow-title">平台拍货跨角色业务流程</title>
+            <desc id="auction-flow-desc">苏宁采购、闪回平台、仓配物流和财务系统之间的找货、竞拍、锁货、支付、发货、验收、入库和销售流程。</desc>
+            <defs>
+              <marker id="auction-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#315f8b"/>
+              </marker>
+              <marker id="auction-neutral-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#7c8792"/>
+              </marker>
+              <marker id="auction-warning-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#9c641d"/>
+              </marker>
+            </defs>
+
+            <g class="stage-band">
+              <rect x="90" y="24" width="1326" height="30" rx="8"/>
+              <path d="M256 24V538M466 24V538M696 24V538M926 24V538M1156 24V538" stroke="rgba(23,32,51,.08)"/>
+            </g>
+            <text class="stage-title" x="180" y="44" text-anchor="middle">01 货源准备</text>
+            <text class="stage-title" x="410" y="44" text-anchor="middle">02 找货选品</text>
+            <text class="stage-title" x="640" y="44" text-anchor="middle">03 锁货履约</text>
+            <text class="stage-title" x="870" y="44" text-anchor="middle">04 到货验收</text>
+            <text class="stage-title" x="1100" y="44" text-anchor="middle">05 入库分流</text>
+            <text class="stage-title" x="1320" y="44" text-anchor="middle">06 销售追溯</text>
+
+            <rect class="lane" x="90" y="78" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="194" width="1326" height="112" rx="12"/>
+            <rect class="lane" x="90" y="310" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="426" width="1326" height="112" rx="12"/>
+            <text class="lane-label" x="20" y="129">苏宁采购</text>
+            <text class="lane-sub" x="20" y="147">找货 / 销售</text>
+            <text class="lane-label" x="20" y="245">闪回平台</text>
+            <text class="lane-sub" x="20" y="263">货源 / 履约</text>
+            <text class="lane-label" x="20" y="361">仓配物流</text>
+            <text class="lane-sub" x="20" y="379">收货 / 发运</text>
+            <text class="lane-label" x="20" y="477">系统财务</text>
+            <text class="lane-sub" x="20" y="495">支付 / 对账</text>
+
+            <g class="node node-accent">
+              <rect class="node-bg" x="325" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="117" text-anchor="middle">筛选货源</text>
+              <text class="node-meta" x="410" y="137" text-anchor="middle">机型、成色、价格、库存</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="555" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="117" text-anchor="middle">竞拍 / 下单</text>
+              <text class="node-meta" x="640" y="137" text-anchor="middle">按需参与竞拍或采购</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="785" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="117" text-anchor="middle">到货验收</text>
+              <text class="node-meta" x="870" y="137" text-anchor="middle">核对设备、数量与报告</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="1015" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="117" text-anchor="middle">苏宁 ERP 入库</text>
+              <text class="node-meta" x="1100" y="137" text-anchor="middle">形成可销售库存</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="117" text-anchor="middle">上架与销售</text>
+              <text class="node-meta" x="1320" y="137" text-anchor="middle">苏宁负责终端销售</text>
+            </g>
+
+            <g class="node">
+              <rect class="node-bg" x="95" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="233" text-anchor="middle">组织优品货源</text>
+              <text class="node-meta" x="180" y="253" text-anchor="middle">收货、检测、分级</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="325" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="233" text-anchor="middle">发布 SKU 与库存</text>
+              <text class="node-meta" x="410" y="253" text-anchor="middle">报告、成色、价格、数量</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="555" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="233" text-anchor="middle">锁定库存</text>
+              <text class="node-meta" x="640" y="253" text-anchor="middle">生成 B2B 采购单</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="785" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="233" text-anchor="middle">履约发货</text>
+              <text class="node-meta" x="870" y="253" text-anchor="middle">按订单完成出库交接</text>
+            </g>
+            <g class="node node-pending">
+              <rect class="node-bg" x="1015" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="233" text-anchor="middle">差异协查</text>
+              <text class="node-meta" x="1100" y="253" text-anchor="middle">复核串号、数量与报告</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="233" text-anchor="middle">质量追溯</text>
+              <text class="node-meta" x="1320" y="253" text-anchor="middle">保留货源与检测链路</text>
+            </g>
+
+            <g class="node">
+              <rect class="node-bg" x="555" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="349" text-anchor="middle">备货与拣选</text>
+              <text class="node-meta" x="640" y="369" text-anchor="middle">按设备身份出库</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="785" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="349" text-anchor="middle">运输与交接</text>
+              <text class="node-meta" x="870" y="369" text-anchor="middle">记录物流与责任人</text>
+            </g>
+            <g class="node node-pending">
+              <rect class="node-bg" x="1015" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="349" text-anchor="middle">退回 / 补发</text>
+              <text class="node-meta" x="1100" y="369" text-anchor="middle">按运输责任处理</text>
+            </g>
+
+            <g class="node node-system">
+              <rect class="node-bg" x="95" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="465" text-anchor="middle">检测报告与分级</text>
+              <text class="node-meta" x="180" y="485" text-anchor="middle">形成 SKU 质量依据</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="325" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="465" text-anchor="middle">B2B 货源池</text>
+              <text class="node-meta" x="410" y="485" text-anchor="middle">价格、库存与报告同步</text>
+            </g>
+            <g class="node node-system node-pending">
+              <rect class="node-bg" x="555" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="465" text-anchor="middle">支付 / 开票 / 货权</text>
+              <text class="node-meta" x="640" y="485" text-anchor="middle">触发点待业务确认</text>
+            </g>
+            <g class="decision">
+              <polygon class="decision-bg" points="870,426 955,466 870,506 785,466"/>
+              <text class="decision-title" x="870" y="462" text-anchor="middle">验收通过</text>
+              <text class="decision-meta" x="870" y="478" text-anchor="middle">是 / 否</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="1015" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="465" text-anchor="middle">库存 / 财务对账</text>
+              <text class="node-meta" x="1100" y="485" text-anchor="middle">订单、入库、支付一致</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="1235" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="465" text-anchor="middle">售后数据回传</text>
+              <text class="node-meta" x="1320" y="485" text-anchor="middle">维修、退货与质量反馈</text>
+            </g>
+
+            <path class="edge" d="M180 282V322" marker-end="url(#auction-neutral-arrow)"/>
+            <path class="edge edge-flow" d="M180 438V322" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M265 476H321" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M410 438V286" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M495 244H551" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M495 128H551" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M640 166V202" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M640 282V318" marker-end="url(#auction-arrow)"/>
+            <path class="edge" d="M700 244H720V470H781" marker-end="url(#auction-neutral-arrow)"/>
+            <path class="edge edge-flow" d="M640 398H785V398" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M870 322V286" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M870 282V320" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M870 282V422" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-flow" d="M870 426V244H1011" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-warning" d="M955 466H980V360H1011" marker-end="url(#auction-warning-arrow)"/>
+            <path class="edge edge-warning" d="M1100 322V286" marker-end="url(#auction-warning-arrow)"/>
+            <path class="edge edge-flow" d="M1185 128H1231" marker-end="url(#auction-arrow)"/>
+            <path class="edge edge-return" d="M1190 166H1212V476H1189" marker-end="url(#auction-neutral-arrow)"/>
+            <path class="edge edge-return" d="M1405 128H1428V476H1409" marker-end="url(#auction-neutral-arrow)"/>
+
+            <text class="edge-label" x="188" y="305">检测依据</text>
+            <text class="edge-label" x="188" y="420">发布 SKU</text>
+            <text class="edge-label" x="281" y="470">货源同步</text>
+            <text class="edge-label" x="418" y="420">货架展示</text>
+            <text class="edge-label" x="506" y="238">可选货源</text>
+            <text class="edge-label" x="506" y="122">选品下单</text>
+            <text class="edge-label" x="648" y="191">锁定</text>
+            <text class="edge-label" x="648" y="305">履约</text>
+            <text class="edge-label" x="726" y="455">支付回执</text>
+            <text class="edge-label" x="648" y="391">出库</text>
+            <text class="edge-label" x="878" y="305">到货</text>
+            <text class="edge-label" x="878" y="404">提交验收</text>
+            <text class="edge-label" x="882" y="233">通过</text>
+            <text class="edge-label warning" x="966" y="445">不通过</text>
+            <text class="edge-label warning" x="1108" y="307">差异复核</text>
+            <text class="edge-label" x="1195" y="122">形成库存</text>
+          </svg>
+        </div>
+        <div class="diagram-hint">左右滑动查看完整泳道图</div>
+      </div>
+
+      <div class="mobile-flow" aria-label="平台拍货移动端业务流程">
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">闪回平台</div>
+          <div class="mobile-node"><strong>组织货源并发布 SKU</strong><span>完成检测分级、数据清除与库存发布。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">苏宁采购</div>
+          <div class="mobile-node"><strong>找货、竞拍或采购</strong><span>依据机型、成色、价格和库存选品。</span></div>
+          <div class="mobile-node pending"><strong>锁定库存并支付</strong><span>支付、开票与货权转移节点待确认。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">履约与验收</div>
+          <div class="mobile-node"><strong>闪回备货，仓配发运</strong><span>苏宁核对设备、数量、串号和检测报告。</span></div>
+          <div class="mobile-node decision"><strong>验收是否通过？</strong><span>差异必须挂起，不能直接进入库存。</span></div>
+          <div class="mobile-branch">
+            <div><strong>通过</strong>进入苏宁 ERP，上架销售。</div>
+            <div><strong>不通过</strong>退回、补发或物流理赔。</div>
+          </div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">系统与财务</div>
+          <div class="mobile-node"><strong>订单、库存、支付和售后对账</strong><span>售后质量结果回传闪回质量追溯链路。</span></div>
+        </div>
       </div>
 
       <div class="bottom-grid">
@@ -886,19 +1493,234 @@
       </div>
 
       <div class="flow-heading">
-        <h3>端到端流程</h3>
+        <h3>跨角色泳道流程</h3>
         <div class="flow-legend">
-          <span><i></i>已明确</span>
-          <span><i></i>规则待确认</span>
+          <span><i></i>主流程</span>
+          <span><i></i>决策 / 待确认</span>
         </div>
       </div>
-      <div class="flow" aria-label="找货帮卖业务流程图">
-        <article class="step"><span class="step-number">1</span><h4>货源提交</h4><p>B 端供货方提交设备；带票 BS 机转常规流程。</p></article>
-        <article class="step"><span class="step-number">2</span><h4>寄卖审核</h4><p>闪回检测、分级、数据清除并发布寄卖 SKU。</p></article>
-        <article class="step"><span class="step-number">3</span><h4>苏宁找货</h4><p>苏宁选择货源，生成采购单并锁定设备。</p></article>
-        <article class="step pending"><span class="step-number">4</span><h4>成交确认</h4><p>确认供货方确认、结算主体、费用与货权节点。</p></article>
-        <article class="step"><span class="step-number">5</span><h4>发货复检</h4><p>供货方或闪回发货，苏宁到货核对与复检。</p></article>
-        <article class="step"><span class="step-number">6</span><h4>入库销售</h4><p>验收通过后入库，苏宁销售并完成售后追溯。</p></article>
+      <div class="flow-meta">
+        <span>货源流：供货方 → 寄卖审核 → 苏宁找货</span>
+        <span>成交流：锁货 → 供货方确认 → 发货复检</span>
+        <span>分叉规则：带票 BS 机走常规采购</span>
+      </div>
+      <div class="diagram-shell">
+        <div class="diagram-scroll">
+          <svg class="flow-canvas" viewBox="0 0 1440 550" role="img" aria-labelledby="consignment-flow-title consignment-flow-desc">
+            <title id="consignment-flow-title">找货帮卖跨角色业务流程</title>
+            <desc id="consignment-flow-desc">B 端供货方、闪回平台、苏宁采购和结算系统之间的寄卖、找货、锁货、成交、发货、验收、销售与结算流程。</desc>
+            <defs>
+              <marker id="consignment-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#47735c"/>
+              </marker>
+              <marker id="consignment-neutral-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#7c8792"/>
+              </marker>
+              <marker id="consignment-warning-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#9c641d"/>
+              </marker>
+            </defs>
+
+            <g class="stage-band">
+              <rect x="90" y="24" width="1326" height="30" rx="8"/>
+              <path d="M256 24V538M466 24V538M696 24V538M926 24V538M1156 24V538" stroke="rgba(23,32,51,.08)"/>
+            </g>
+            <text class="stage-title" x="180" y="44" text-anchor="middle">01 货源受理</text>
+            <text class="stage-title" x="410" y="44" text-anchor="middle">02 寄卖上架</text>
+            <text class="stage-title" x="640" y="44" text-anchor="middle">03 找货锁单</text>
+            <text class="stage-title" x="870" y="44" text-anchor="middle">04 成交确认</text>
+            <text class="stage-title" x="1100" y="44" text-anchor="middle">05 到货复检</text>
+            <text class="stage-title" x="1320" y="44" text-anchor="middle">06 入库结算</text>
+
+            <rect class="lane" x="90" y="78" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="194" width="1326" height="112" rx="12"/>
+            <rect class="lane" x="90" y="310" width="1326" height="112" rx="12"/>
+            <rect class="lane lane-alt" x="90" y="426" width="1326" height="112" rx="12"/>
+            <text class="lane-label" x="20" y="129">供货方</text>
+            <text class="lane-sub" x="20" y="147">B 端货源</text>
+            <text class="lane-label" x="20" y="245">闪回平台</text>
+            <text class="lane-sub" x="20" y="263">检测 / 撮合</text>
+            <text class="lane-label" x="20" y="361">苏宁采购</text>
+            <text class="lane-sub" x="20" y="379">采购 / 销售</text>
+            <text class="lane-label" x="20" y="477">系统结算</text>
+            <text class="lane-sub" x="20" y="495">货权 / 资金</text>
+
+            <g class="node">
+              <rect class="node-bg" x="95" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="117" text-anchor="middle">提交设备与资料</text>
+              <text class="node-meta" x="180" y="137" text-anchor="middle">供方、机型、串号、票据</text>
+            </g>
+            <g class="node node-branch">
+              <rect class="node-bg" x="325" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="117" text-anchor="middle">带票 BS 机</text>
+              <text class="node-meta" x="410" y="137" text-anchor="middle">转苏宁常规采购流程</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="785" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="117" text-anchor="middle">确认成交并备货</text>
+              <text class="node-meta" x="870" y="137" text-anchor="middle">配合发货与材料补充</text>
+            </g>
+            <g class="node node-pending">
+              <rect class="node-bg" x="1015" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="117" text-anchor="middle">处理验收差异</text>
+              <text class="node-meta" x="1100" y="137" text-anchor="middle">退回、换货或承担约定责任</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="90" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="117" text-anchor="middle">供货方结算</text>
+              <text class="node-meta" x="1320" y="137" text-anchor="middle">按成交与售后结果结算</text>
+            </g>
+
+            <g class="node">
+              <rect class="node-bg" x="95" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="233" text-anchor="middle">受理寄卖货源</text>
+              <text class="node-meta" x="180" y="253" text-anchor="middle">不带票货物进入平台</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="325" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="233" text-anchor="middle">检测与数据清除</text>
+              <text class="node-meta" x="410" y="253" text-anchor="middle">检测分级并输出报告</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="555" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="233" text-anchor="middle">发布寄卖 SKU</text>
+              <text class="node-meta" x="640" y="253" text-anchor="middle">价格、成色、库存与报告</text>
+            </g>
+            <g class="node node-pending">
+              <rect class="node-bg" x="785" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="233" text-anchor="middle">释放锁货</text>
+              <text class="node-meta" x="870" y="253" text-anchor="middle">确认未通过时继续找货</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1015" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="233" text-anchor="middle">协调复检</text>
+              <text class="node-meta" x="1100" y="253" text-anchor="middle">依据平台与苏宁报告复核</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="206" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="233" text-anchor="middle">质量追溯</text>
+              <text class="node-meta" x="1320" y="253" text-anchor="middle">保留寄卖与检测链路</text>
+            </g>
+
+            <g class="node node-accent">
+              <rect class="node-bg" x="555" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="349" text-anchor="middle">找货并生成采购单</text>
+              <text class="node-meta" x="640" y="369" text-anchor="middle">选择寄卖 SKU</text>
+            </g>
+            <g class="node node-accent">
+              <rect class="node-bg" x="785" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="870" y="349" text-anchor="middle">确认采购</text>
+              <text class="node-meta" x="870" y="369" text-anchor="middle">等待供方确认并生成交接</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1015" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1100" y="349" text-anchor="middle">到货复检</text>
+              <text class="node-meta" x="1100" y="369" text-anchor="middle">核对串号、数量与质量</text>
+            </g>
+            <g class="node">
+              <rect class="node-bg" x="1235" y="322" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="349" text-anchor="middle">苏宁入库销售</text>
+              <text class="node-meta" x="1320" y="369" text-anchor="middle">整备、上架、终端售后</text>
+            </g>
+
+            <g class="node node-system">
+              <rect class="node-bg" x="95" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="180" y="465" text-anchor="middle">货源台账</text>
+              <text class="node-meta" x="180" y="485" text-anchor="middle">供货方、设备与票据记录</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="325" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="410" y="465" text-anchor="middle">检测报告</text>
+              <text class="node-meta" x="410" y="485" text-anchor="middle">质量标签与责任依据</text>
+            </g>
+            <g class="node node-system node-pending">
+              <rect class="node-bg" x="555" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="640" y="465" text-anchor="middle">锁货与采购单</text>
+              <text class="node-meta" x="640" y="485" text-anchor="middle">设备身份唯一占用</text>
+            </g>
+            <g class="decision">
+              <polygon class="decision-bg" points="870,426 955,466 870,506 785,466"/>
+              <text class="decision-title" x="870" y="462" text-anchor="middle">供方确认</text>
+              <text class="decision-meta" x="870" y="478" text-anchor="middle">是 / 否</text>
+            </g>
+            <g class="decision">
+              <polygon class="decision-bg" points="1100,426 1185,466 1100,506 1015,466"/>
+              <text class="decision-title" x="1100" y="462" text-anchor="middle">验收通过</text>
+              <text class="decision-meta" x="1100" y="478" text-anchor="middle">是 / 否</text>
+            </g>
+            <g class="node node-system">
+              <rect class="node-bg" x="1235" y="438" width="170" height="76" rx="12"/>
+              <text class="node-title" x="1320" y="465" text-anchor="middle">结算与售后</text>
+              <text class="node-meta" x="1320" y="485" text-anchor="middle">费用、争议与售后回传</text>
+            </g>
+
+            <path class="edge edge-warning" d="M265 128H321" marker-end="url(#consignment-warning-arrow)"/>
+            <path class="edge edge-flow" d="M180 166V202" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M180 282V434" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M265 476H321" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M410 438V322" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M495 282H551" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M495 476H551" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M640 282V318" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M640 398V434" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M725 476H781" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M870 426V402" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M955 466H980V128H959" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-warning" d="M785 466H760V282H781" marker-end="url(#consignment-warning-arrow)"/>
+            <path class="edge edge-return" d="M785 244H760V360H725" marker-end="url(#consignment-neutral-arrow)"/>
+            <path class="edge edge-flow" d="M955 360H1011" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M1100 398V422" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-flow" d="M1100 426V360H1231" marker-end="url(#consignment-arrow)"/>
+            <path class="edge edge-warning" d="M1185 466H1210V128H1189" marker-end="url(#consignment-warning-arrow)"/>
+            <path class="edge edge-return" d="M1405 360H1428V476H1409" marker-end="url(#consignment-neutral-arrow)"/>
+            <path class="edge edge-return" d="M1405 476H1428V128H1409" marker-end="url(#consignment-neutral-arrow)"/>
+
+            <text class="edge-label warning" x="275" y="121">带票分支</text>
+            <text class="edge-label" x="188" y="187">不带票寄卖</text>
+            <text class="edge-label" x="188" y="310">建立货源台账</text>
+            <text class="edge-label" x="281" y="470">检测依据</text>
+            <text class="edge-label" x="418" y="315">形成报告</text>
+            <text class="edge-label" x="506" y="276">寄卖 SKU</text>
+            <text class="edge-label" x="506" y="470">锁货订单</text>
+            <text class="edge-label" x="648" y="305">货源可选</text>
+            <text class="edge-label" x="648" y="420">锁定设备</text>
+            <text class="edge-label" x="734" y="469">提交确认</text>
+            <text class="edge-label" x="878" y="416">等待确认</text>
+            <text class="edge-label" x="988" y="270">确认成交</text>
+            <text class="edge-label warning" x="772" y="455">拒绝</text>
+            <text class="edge-label" x="966" y="352">发货交接</text>
+            <text class="edge-label" x="1108" y="414">提交验收</text>
+            <text class="edge-label" x="1110" y="352">通过</text>
+            <text class="edge-label warning" x="1190" y="450">不通过</text>
+            <text class="edge-label" x="1218" y="424">结算依据</text>
+          </svg>
+        </div>
+        <div class="diagram-hint">左右滑动查看完整泳道图</div>
+      </div>
+
+      <div class="mobile-flow" aria-label="找货帮卖移动端业务流程">
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">B 端供货方</div>
+          <div class="mobile-node"><strong>提交设备与资料</strong><span>平台先识别票据属性；带票 BS 机走常规采购。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">闪回平台</div>
+          <div class="mobile-node"><strong>受理、检测并发布寄卖 SKU</strong><span>完成分级、数据清除和检测报告。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">苏宁采购</div>
+          <div class="mobile-node"><strong>找货、锁货并生成采购单</strong><span>系统锁定设备身份，防止重复占用。</span></div>
+          <div class="mobile-node decision"><strong>供货方是否确认成交？</strong><span>未确认时释放锁货，继续找货。</span></div>
+        </div>
+        <div class="mobile-lane">
+          <div class="mobile-lane-title">发货与复检</div>
+          <div class="mobile-node"><strong>供货方备货，苏宁到货复检</strong><span>核对串号、数量、成色和材料。</span></div>
+          <div class="mobile-node decision"><strong>验收是否通过？</strong><span>不通过时退回、换货或进入责任认定。</span></div>
+          <div class="mobile-branch">
+            <div><strong>通过</strong>苏宁入库，完成销售与售后。</div>
+            <div><strong>不通过</strong>供货方处理差异，结算暂停。</div>
+          </div>
+        </div>
       </div>
 
       <div class="bottom-grid">
