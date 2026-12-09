@@ -3,2441 +3,756 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="苏宁与闪回合作业务流程：线上回收、门店回收、平台拍货、找货帮买。">
-  <meta name="theme-color" content="#f4f0e8">
-  <title>苏宁 × 闪回｜四条业务流程</title>
+  <meta name="description" content="苏宁与闪回合作业务流程：按钉钉源图复刻线上回收和门店回收泳道，平台拍货和找货帮买标记源图待补。">
+  <title>苏宁 × 闪回｜业务流程泳道</title>
   <style>
     :root {
-      --ink: #172132;
-      --ink-2: #526071;
-      --ink-3: #828b96;
-      --paper: #f4f0e8;
-      --surface: #fffefa;
-      --surface-2: #faf7f0;
-      --line: #ddd8ce;
-      --line-2: #ebe7de;
-      --orange: #df603e;
-      --orange-soft: #fbe9e2;
-      --blue: #26648e;
-      --blue-soft: #e5eef5;
-      --green: #407761;
-      --green-soft: #e5f0ea;
-      --gold: #a87123;
-      --gold-soft: #f7edda;
-      --violet: #75618e;
-      --violet-soft: #eee9f4;
-      --danger: #a24e37;
-      --shadow-sm: 0 9px 28px rgba(24, 34, 51, 0.06);
-      --shadow-lg: 0 30px 80px rgba(24, 34, 51, 0.1);
-      --radius-xl: 30px;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 10px;
-      --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      --ink: #172235;
+      --muted: #66758a;
+      --line: #dde4ec;
+      --paper: #ffffff;
+      --canvas: #f5f7fa;
+      --navy: #17324d;
+      --blue: #2f6f9f;
+      --orange: #d96945;
+      --green: #377a62;
+      --amber: #a56b20;
+      --violet: #6f5b8c;
+      --shadow: 0 18px 55px rgba(27, 45, 69, .09);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 88px;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
       color: var(--ink);
       background:
-        linear-gradient(rgba(38, 100, 142, 0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(38, 100, 142, 0.022) 1px, transparent 1px),
-        radial-gradient(circle at 5% 2%, rgba(223, 96, 62, 0.12), transparent 24rem),
-        radial-gradient(circle at 96% 10%, rgba(38, 100, 142, 0.1), transparent 30rem),
-        var(--paper);
-      background-size: 32px 32px, 32px 32px, auto, auto, auto;
-      font-family: var(--sans);
-      line-height: 1.65;
+        radial-gradient(circle at 8% 2%, rgba(47, 111, 159, .08), transparent 24rem),
+        linear-gradient(180deg, #f8fafc 0, #f3f6f9 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+        "Noto Sans SC", "Microsoft YaHei", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
 
+    button, a { font: inherit; }
+
     a {
       color: inherit;
+      text-decoration: none;
     }
 
-    button {
-      font: inherit;
-    }
-
-    .progress {
-      position: fixed;
-      z-index: 100;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--orange), #ef9a60);
+    .shell {
+      width: min(1440px, calc(100% - 40px));
+      margin: 0 auto;
     }
 
     .topbar {
       position: sticky;
-      z-index: 90;
       top: 0;
-      border-bottom: 1px solid rgba(221, 216, 206, 0.82);
-      background: rgba(244, 240, 232, 0.9);
+      z-index: 20;
+      border-bottom: 1px solid rgba(221, 228, 236, .9);
+      background: rgba(248, 250, 252, .9);
       backdrop-filter: blur(18px);
     }
 
     .topbar-inner {
+      min-height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      width: min(1280px, calc(100% - 40px));
-      min-height: 72px;
-      margin: 0 auto;
+      gap: 20px;
     }
 
     .brand {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 12px;
-      text-decoration: none;
+      min-width: 0;
     }
 
     .brand-mark {
+      width: 34px;
+      height: 34px;
       display: grid;
-      width: 38px;
-      height: 38px;
       place-items: center;
-      border-radius: 12px;
+      border-radius: 11px;
       color: #fff;
-      background: var(--ink);
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.06em;
+      background: var(--navy);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: .04em;
     }
 
-    .brand-copy {
-      display: grid;
-      line-height: 1.2;
-    }
-
-    .brand-copy strong {
+    .brand strong {
+      display: block;
       font-size: 14px;
-      letter-spacing: 0.04em;
+      line-height: 1.35;
     }
 
-    .brand-copy small {
-      margin-top: 4px;
-      color: var(--ink-3);
-      font-size: 9px;
-      letter-spacing: 0.16em;
+    .brand small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .08em;
     }
 
-    .nav {
+    .top-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    .nav a {
-      padding: 8px 12px;
-      border-radius: 999px;
-      color: var(--ink-2);
-      font-size: 12px;
-      text-decoration: none;
-      transition: color 160ms ease, background 160ms ease;
-    }
+    .top-links a:hover { color: var(--ink); }
 
-    .nav a:hover {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.72);
-    }
+    main { padding: 34px 0 72px; }
 
-    .nav a:last-child {
-      color: var(--orange);
-      background: var(--orange-soft);
-    }
-
-    .page {
-      width: min(1280px, calc(100% - 40px));
-      margin: 0 auto;
-      padding: 34px 0 38px;
-    }
-
-    .hero {
+    .intro {
       position: relative;
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(390px, 0.9fr);
-      gap: 42px;
-      min-height: 470px;
-      padding: clamp(36px, 5vw, 68px);
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-xl);
-      background:
-        radial-gradient(circle at 95% 8%, rgba(38, 100, 142, 0.1), transparent 23rem),
-        var(--surface);
-      box-shadow: var(--shadow-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(360px, .85fr);
+      gap: 42px;
+      padding: 42px;
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, .91);
+      box-shadow: var(--shadow);
     }
 
-    .hero::after {
-      content: "";
+    .intro::after {
       position: absolute;
-      right: -140px;
-      bottom: -235px;
-      width: 520px;
-      height: 520px;
-      border: 1px solid rgba(38, 100, 142, 0.16);
+      right: -120px;
+      bottom: -200px;
+      width: 440px;
+      height: 440px;
       border-radius: 50%;
-      box-shadow:
-        0 0 0 58px rgba(38, 100, 142, 0.025),
-        0 0 0 118px rgba(223, 96, 62, 0.022);
+      background: radial-gradient(circle, rgba(47, 111, 159, .12), transparent 68%);
+      content: "";
       pointer-events: none;
     }
 
-    .hero-copy {
-      position: relative;
-      z-index: 1;
-      align-self: center;
-    }
-
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 20px;
-      color: var(--orange);
+      margin: 0 0 15px;
+      color: var(--blue);
       font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 2px;
-      background: currentColor;
-    }
-
-    h1,
-    h2,
-    h3,
-    h4,
-    p {
-      margin-top: 0;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
     }
 
     h1 {
-      max-width: 760px;
-      margin-bottom: 20px;
-      font-family: var(--serif);
-      font-size: clamp(46px, 6vw, 78px);
-      font-weight: 700;
-      line-height: 1.06;
-      letter-spacing: -0.052em;
+      max-width: 820px;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 70px);
+      line-height: 1.04;
+      letter-spacing: -.045em;
     }
 
     h1 span {
+      display: block;
       color: var(--orange);
     }
 
-    .hero-lead {
-      max-width: 680px;
-      margin-bottom: 27px;
-      color: var(--ink-2);
-      font-size: clamp(16px, 1.8vw, 19px);
+    .lead {
+      max-width: 790px;
+      margin: 22px 0 0;
+      color: #526278;
+      font-size: 16px;
+      line-height: 1.85;
     }
 
-    .hero-tags {
+    .source-facts {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-content: center;
+    }
+
+    .fact {
+      min-height: 126px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: #fff;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 24px;
+      letter-spacing: -.03em;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .fact.warn {
+      border-color: #ead3aa;
+      background: #fffaf0;
+    }
+
+    .workspace {
+      margin-top: 26px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .73);
+      box-shadow: 0 12px 34px rgba(27, 45, 69, .05);
+    }
+
+    .toolbar {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 2px 2px 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab {
+      flex: 0 0 auto;
+      min-height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+      transition: .18s ease;
+    }
+
+    .tab:hover {
+      color: var(--ink);
+      border-color: #b9c6d4;
+    }
+
+    .tab[aria-selected="true"] {
+      color: #fff;
+      border-color: var(--navy);
+      background: var(--navy);
+      box-shadow: 0 8px 18px rgba(23, 50, 77, .16);
+    }
+
+    .tool-actions {
+      flex: 0 0 auto;
+      display: flex;
       gap: 8px;
     }
 
-    .hero-tags span {
-      display: inline-flex;
-      align-items: center;
-      min-height: 33px;
-      padding: 6px 11px;
+    .ghost-button {
+      min-height: 38px;
+      padding: 0 13px;
       border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--ink-2);
-      background: rgba(255, 255, 255, 0.72);
-      font-size: 11px;
+      border-radius: 11px;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
     }
 
-    .route-atlas {
-      position: relative;
-      z-index: 1;
+    .panel[hidden] { display: none; }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 28px 6px 20px;
+    }
+
+    .panel-head h2 {
+      margin: 4px 0 0;
+      font-size: clamp(26px, 3vw, 38px);
+      letter-spacing: -.035em;
+    }
+
+    .panel-kicker {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+    }
+
+    .panel-meta {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+      text-align: right;
+    }
+
+    .diagram-card {
+      overflow: hidden;
+      border: 1px solid #d8e1ea;
+      border-radius: 19px;
+      background: #fff;
+    }
+
+    .diagram-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 48px;
+      padding: 0 17px;
+      border-bottom: 1px solid #e3e9ef;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .diagram-caption strong { color: var(--ink); }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      flex: 0 0 auto;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #23634f;
+      background: #eaf5ef;
+      font-weight: 700;
+    }
+
+    .status-pill::before {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3c8a69;
+      content: "";
+    }
+
+    .diagram-scroll {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 20px;
+      background:
+        linear-gradient(90deg, rgba(245, 247, 250, .9), transparent 36px),
+        #fff;
+      scrollbar-color: #b8c5d3 #eef2f6;
+      scrollbar-width: thin;
+    }
+
+    .diagram-scroll img {
+      display: block;
+      width: 100%;
+      min-width: 860px;
+      max-width: none;
+      height: auto;
+      border-radius: 9px;
+    }
+
+    .diagram-scroll.preview img {
+      width: 1700px;
+      min-width: 1700px;
+      max-width: none;
+    }
+
+    .swipe-note {
+      padding: 11px 18px 13px;
+      border-top: 1px solid #e7ebf0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .note {
+      padding: 15px 16px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #fff;
+    }
+
+    .note strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 13px;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .gap-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, .9fr);
+      gap: 30px;
+      min-height: 390px;
+      padding: 42px;
+      border: 1px dashed #c8d3df;
+      border-radius: 19px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(165, 107, 32, .08), transparent 17rem),
+        #fff;
+    }
+
+    .gap-card h3 {
+      margin: 6px 0 14px;
+      font-size: 31px;
+      letter-spacing: -.035em;
+    }
+
+    .gap-card p {
+      max-width: 720px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .definition {
+      margin-top: 22px;
+      padding: 18px 19px;
+      border-left: 3px solid var(--amber);
+      border-radius: 0 13px 13px 0;
+      color: #4f402c;
+      background: #fffaf1;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .missing-list {
       display: grid;
       align-content: center;
       gap: 10px;
     }
 
-    .atlas-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 2px;
-      color: var(--ink-3);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .atlas-head strong {
-      color: var(--blue);
-      font-size: 9px;
-    }
-
-    .atlas-route {
-      display: grid;
-      grid-template-columns: 70px 1fr auto;
-      gap: 14px;
-      align-items: center;
-      min-height: 74px;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: rgba(255, 254, 250, 0.84);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .atlas-no {
-      color: var(--route-color);
-      font-family: var(--serif);
-      font-size: 23px;
-      font-weight: 700;
-    }
-
-    .atlas-route strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 17px;
-      line-height: 1.25;
-    }
-
-    .atlas-route small {
-      color: var(--ink-3);
-      font-size: 9px;
-    }
-
-    .atlas-route b {
-      min-width: 44px;
-      padding: 4px 7px;
-      border-radius: 999px;
-      color: var(--route-color);
-      background: var(--route-soft);
-      font-size: 9px;
-      text-align: center;
-    }
-
-    .section {
-      margin-top: 42px;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 28px;
-      margin: 0 4px 18px;
-    }
-
-    .section-kicker {
-      margin-bottom: 7px;
-      color: var(--orange);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-    }
-
-    .section-head h2 {
-      margin-bottom: 0;
-      font-family: var(--serif);
-      font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.16;
-      letter-spacing: -0.035em;
-    }
-
-    .section-head > p {
-      max-width: 500px;
-      margin-bottom: 3px;
-      color: var(--ink-2);
-      font-size: 13px;
-      text-align: right;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .tab {
-      position: relative;
-      min-height: 142px;
-      padding: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 19px;
-      color: var(--ink);
-      background: rgba(255, 254, 250, 0.8);
-      cursor: pointer;
-      text-align: left;
-      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
-    }
-
-    .tab::after {
-      content: "";
-      position: absolute;
-      right: -38px;
-      bottom: -58px;
-      width: 145px;
-      height: 145px;
-      border: 1px solid var(--tab-color);
-      border-radius: 50%;
-      opacity: 0.13;
-    }
-
-    .tab:hover {
-      transform: translateY(-3px);
-      border-color: var(--tab-color);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .tab[aria-selected="true"] {
-      border-color: var(--tab-color);
-      background: var(--tab-soft);
-      box-shadow: inset 0 3px 0 var(--tab-color);
-    }
-
-    .tab:focus-visible,
-    .note-button:focus-visible,
-    .print-button:focus-visible {
-      outline: 3px solid rgba(38, 100, 142, 0.32);
-      outline-offset: 3px;
-    }
-
-    .tab-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 21px;
-    }
-
-    .tab-no {
-      display: inline-grid;
-      width: 30px;
-      height: 30px;
-      place-items: center;
-      border-radius: 50%;
-      color: #fff;
-      background: var(--tab-color);
-      font-size: 10px;
-      font-weight: 700;
-    }
-
-    .tab-top small {
-      color: var(--tab-color);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.11em;
-    }
-
-    .tab h3 {
-      margin-bottom: 5px;
-      font-family: var(--serif);
-      font-size: 20px;
-      line-height: 1.25;
-    }
-
-    .tab p {
-      margin-bottom: 0;
-      color: var(--ink-2);
-      font-size: 11px;
-    }
-
-    .panel {
-      margin-top: 14px;
-      padding: clamp(22px, 3.5vw, 38px);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      background: var(--surface);
-      box-shadow: var(--shadow-lg);
-      animation: panel-in 240ms ease both;
-    }
-
-    .panel[hidden] {
-      display: none;
-    }
-
-    @keyframes panel-in {
-      from {
-        opacity: 0;
-        transform: translateY(7px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(350px, 0.9fr);
-      gap: 32px;
-      padding-bottom: 26px;
-      border-bottom: 1px solid var(--line-2);
-    }
-
-    .mode-label {
-      margin-bottom: 9px;
-      color: var(--accent);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .panel-head h2 {
-      margin-bottom: 10px;
-      font-family: var(--serif);
-      font-size: clamp(32px, 4vw, 47px);
-      line-height: 1.12;
-      letter-spacing: -0.04em;
-    }
-
-    .panel-summary {
-      max-width: 730px;
-      margin-bottom: 0;
-      color: var(--ink-2);
-      font-size: 13px;
-    }
-
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .fact {
-      min-height: 76px;
-      padding: 12px 14px;
-      border: 1px solid var(--line-2);
-      border-radius: 13px;
-      background: var(--surface-2);
-    }
-
-    .fact span {
-      display: block;
-      margin-bottom: 4px;
-      color: var(--ink-3);
-      font-size: 9px;
-    }
-
-    .fact strong {
-      display: block;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-
-    .flow-card {
-      margin-top: 24px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: #fbfaf6;
-    }
-
-    .flow-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      min-height: 59px;
-      padding: 13px 18px;
-      border-bottom: 1px solid var(--line-2);
-      background: rgba(255, 254, 250, 0.9);
-    }
-
-    .flow-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .flow-title i {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 13%, transparent);
-    }
-
-    .flow-title strong {
-      font-family: var(--serif);
-      font-size: 17px;
-    }
-
-    .flow-title span {
-      color: var(--ink-3);
-      font-size: 9px;
-    }
-
-    .flow-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      color: var(--ink-3);
-      font-size: 9px;
-    }
-
-    .flow-legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .flow-legend i {
-      display: inline-block;
-      width: 20px;
-      height: 2px;
-      background: var(--accent);
-    }
-
-    .flow-legend .branch {
-      height: 0;
-      border-top: 2px dashed var(--gold);
-      background: none;
-    }
-
-    .flow-legend .exception {
-      background: var(--orange);
-    }
-
-    .route-scroll {
-      overflow-x: auto;
-      padding: 22px 20px 18px;
-      scrollbar-color: var(--accent) transparent;
-    }
-
-    .route-scroll::-webkit-scrollbar {
-      height: 7px;
-    }
-
-    .route-scroll::-webkit-scrollbar-thumb {
-      border: 2px solid #fbfaf6;
-      border-radius: 99px;
-      background: var(--accent);
-    }
-
-    .route-rail {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(8, minmax(126px, 1fr));
-      gap: 12px;
-      min-width: 1100px;
-    }
-
-    .route-rail::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      right: 0;
-      left: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--line) 3%, var(--line) 97%, transparent);
-      pointer-events: none;
-    }
-
-    .route-step {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      min-height: 126px;
-      padding: 14px 13px 12px;
-      border: 1px solid var(--role-line);
-      border-radius: 14px;
-      background: var(--surface);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .route-step::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      top: 50%;
-      right: -13px;
-      width: 13px;
-      border-top: 1.5px solid var(--accent);
-    }
-
-    .route-step:last-child::after {
-      display: none;
-    }
-
-    .route-step::before {
-      content: "";
-      position: absolute;
-      z-index: 3;
-      top: calc(50% - 3px);
-      right: -13px;
-      width: 6px;
-      height: 6px;
-      border-top: 1.5px solid var(--accent);
-      border-right: 1.5px solid var(--accent);
-      transform: rotate(45deg);
-    }
-
-    .route-step:last-child::before {
-      display: none;
-    }
-
-    .step-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 7px;
-      margin-bottom: 13px;
-    }
-
-    .step-number {
-      color: var(--accent);
-      font-family: var(--serif);
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .role-badge {
-      padding: 3px 7px;
-      border-radius: 999px;
-      color: var(--role-color);
-      background: var(--role-soft);
-      font-size: 8px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .route-step h4 {
-      margin-bottom: 5px;
-      font-size: 13px;
-      line-height: 1.35;
-    }
-
-    .route-step p {
-      margin-bottom: 0;
-      color: var(--ink-3);
-      font-size: 9px;
-      line-height: 1.5;
-    }
-
-    .route-step.decision {
-      border-color: var(--gold);
-      background: var(--gold-soft);
-    }
-
-    .route-step.success {
-      border-color: rgba(64, 119, 97, 0.55);
-      background: var(--green-soft);
-    }
-
-    .route-step.system {
-      border-color: rgba(117, 97, 142, 0.45);
-      background: var(--violet-soft);
-    }
-
-    .route-step.pending {
-      border-style: dashed;
-      border-color: var(--gold);
-    }
-
-    .decision-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      padding: 0 20px 20px;
-      background: #fbfaf6;
-    }
-
-    .flow-card.is-swimlane .route-scroll,
-    .flow-card.is-swimlane .decision-grid {
-      display: none;
-    }
-
-    .swimlane-scroll {
-      overflow-x: auto;
-      padding: 16px 16px 10px;
-      background:
-        linear-gradient(rgba(38, 100, 142, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(38, 100, 142, 0.025) 1px, transparent 1px),
-        #fbfaf6;
-      background-size: 24px 24px;
-      scrollbar-color: var(--accent) transparent;
-    }
-
-    .swimlane-scroll::-webkit-scrollbar {
-      height: 8px;
-    }
-
-    .swimlane-scroll::-webkit-scrollbar-thumb {
-      border: 2px solid #fbfaf6;
-      border-radius: 99px;
-      background: var(--accent);
-    }
-
-    .swimlane-svg {
-      display: block;
-      width: max(1120px, 100%);
-      height: auto;
-      font-family: var(--sans);
-    }
-
-    .swimlane-svg text {
-      user-select: none;
-    }
-
-    .swimlane-stage-title {
-      fill: var(--ink-3);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-anchor: middle;
-    }
-
-    .swimlane-stage-no {
-      fill: var(--accent);
-      font-family: var(--serif);
-      font-size: 16px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-
-    .swimlane-lane-label {
-      fill: var(--ink);
-      font-family: var(--serif);
-      font-size: 15px;
-      font-weight: 700;
-    }
-
-    .swimlane-lane-sub {
-      fill: var(--ink-3);
-      font-size: 8px;
-      letter-spacing: 0.08em;
-    }
-
-    .swimlane-node-title {
-      fill: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-
-    .swimlane-node-sub {
-      fill: var(--ink-3);
-      font-size: 8px;
-      text-anchor: middle;
-    }
-
-    .swimlane-node-box {
-      fill: var(--surface);
-      stroke: var(--node-color);
-      stroke-width: 1.4;
-      filter: drop-shadow(0 5px 9px rgba(24, 34, 51, 0.05));
-    }
-
-    .swimlane-underlay {
-      fill: var(--surface);
-      fill-opacity: 0.94;
-    }
-
-    .swimlane-node.decision .swimlane-node-box {
-      fill: var(--gold-soft);
-      stroke: var(--gold);
-    }
-
-    .swimlane-node.final .swimlane-node-box {
-      fill: var(--green-soft);
-      stroke: var(--green);
-    }
-
-    .swimlane-node.system .swimlane-node-box {
-      fill: var(--violet-soft);
-      stroke: var(--violet);
-    }
-
-    .swimlane-edge {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-    }
-
-    .swimlane-arrow-head {
-      fill: var(--accent);
-    }
-
-    .swimlane-branch-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 0 16px 16px;
-      background: #fbfaf6;
-    }
-
-    .swimlane-branch {
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--surface);
-    }
-
-    .swimlane-branch-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 9px;
-    }
-
-    .swimlane-branch-head strong {
-      font-size: 11px;
-    }
-
-    .swimlane-branch-head span {
-      color: var(--gold);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-    }
-
-    .swimlane-outcomes {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .swimlane-outcome {
-      min-height: 63px;
-      padding: 9px 10px;
-      border: 1px solid var(--line-2);
-      border-radius: 10px;
-      background: var(--surface-2);
-    }
-
-    .swimlane-outcome b {
-      display: inline-block;
-      margin-bottom: 4px;
-      color: var(--outcome-color);
-      font-size: 8px;
-    }
-
-    .swimlane-outcome strong {
-      display: block;
-      font-size: 10px;
-    }
-
-    .swimlane-outcome p {
-      margin: 2px 0 0;
-      color: var(--ink-3);
-      font-size: 8px;
-      line-height: 1.4;
-    }
-
-    .swimlane-hint {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-      min-height: 30px;
-      padding: 5px 15px;
-      border-top: 1px solid var(--line-2);
-      color: var(--ink-3);
-      background: var(--surface);
-      font-size: 8px;
-    }
-
-    .swimlane-hint::before {
-      content: "↔";
-      color: var(--accent);
-      font-size: 11px;
-    }
-
-    .fork {
-      padding: 17px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--surface);
-    }
-
-    .fork-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .fork-title strong {
-      font-size: 12px;
-    }
-
-    .fork-title span {
-      color: var(--gold);
-      font-size: 8px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .fork-decision {
-      width: min(230px, 76%);
-      margin: 0 auto;
-      padding: 10px 13px;
-      border: 1px solid var(--gold);
-      border-radius: 10px;
-      color: var(--ink);
-      background: var(--gold-soft);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .fork-stem {
-      width: 1px;
-      height: 15px;
-      margin: 0 auto;
-      background: var(--gold);
-    }
-
-    .fork-bar {
-      position: relative;
-      width: calc(50% - 7px);
-      height: 15px;
-      margin: 0 auto;
-      border-top: 1px solid var(--gold);
-    }
-
-    .fork-bar::before,
-    .fork-bar::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      width: 1px;
-      height: 15px;
-      background: var(--gold);
-    }
-
-    .fork-bar::before {
-      left: 0;
-    }
-
-    .fork-bar::after {
-      right: 0;
-    }
-
-    .fork-branches {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    .fork-branch {
-      min-height: 70px;
-      padding: 10px 11px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--surface-2);
-    }
-
-    .fork-branch span {
-      display: inline-block;
-      margin-bottom: 5px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      color: var(--branch-color);
-      background: var(--branch-soft);
-      font-size: 8px;
-      font-weight: 700;
-    }
-
-    .fork-branch strong {
-      display: block;
-      margin-bottom: 3px;
-      font-size: 10px;
-      line-height: 1.4;
-    }
-
-    .fork-branch p {
-      margin-bottom: 0;
-      color: var(--ink-3);
-      font-size: 8px;
-      line-height: 1.45;
-    }
-
-    .role-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 9px;
-      margin-top: 14px;
-    }
-
-    .role-card {
+    .missing-list div {
       padding: 14px 15px;
-      border: 1px solid var(--line-2);
-      border-radius: 14px;
-      background: var(--surface-2);
+      border: 1px solid #eadfcd;
+      border-radius: 13px;
+      background: rgba(255, 252, 247, .9);
+      color: #655742;
+      font-size: 13px;
     }
 
-    .role-card strong {
+    .missing-list b {
       display: block;
-      margin-bottom: 5px;
-      color: var(--role-color);
-      font-size: 11px;
+      margin-bottom: 3px;
+      color: #4b3a21;
     }
 
-    .role-card p {
-      margin-bottom: 0;
-      color: var(--ink-2);
-      font-size: 9px;
-    }
-
-    .note-row {
+    .source-note {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .flow-note {
-      padding: 14px 16px;
-      border: 1px solid var(--line-2);
-      border-radius: 14px;
-      background: var(--surface);
-    }
-
-    .flow-note strong {
-      display: block;
-      margin-bottom: 5px;
-      font-size: 11px;
-    }
-
-    .flow-note p {
-      margin-bottom: 0;
-      color: var(--ink-2);
-      font-size: 9px;
-    }
-
-    .flow-note.warning {
-      border-color: rgba(168, 113, 35, 0.28);
-      background: var(--gold-soft);
-    }
-
-    .flow-note.warning strong {
-      color: var(--gold);
-    }
-
-    .print-row {
-      display: flex;
+      grid-template-columns: 1fr auto;
       align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-top: 12px;
-      padding: 11px 14px;
-      border: 1px solid var(--line-2);
-      border-radius: 12px;
-      background: var(--surface-2);
-    }
-
-    .print-row p {
-      margin-bottom: 0;
-      color: var(--ink-3);
-      font-size: 9px;
-    }
-
-    .print-button {
-      flex: 0 0 auto;
-      padding: 7px 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--ink-2);
-      background: #fff;
-      cursor: pointer;
-      font-size: 9px;
-    }
-
-    .print-button:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .rules {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .rule {
-      min-height: 178px;
-      padding: 20px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: var(--surface);
-    }
-
-    .rule-no {
-      display: inline-grid;
-      width: 27px;
-      height: 27px;
-      margin-bottom: 24px;
-      place-items: center;
-      border-radius: 50%;
-      color: #fff;
-      background: var(--gold);
-      font-size: 9px;
-      font-weight: 700;
-    }
-
-    .rule h3 {
-      margin-bottom: 7px;
-      font-family: var(--serif);
-      font-size: 19px;
-      line-height: 1.3;
-    }
-
-    .rule p {
-      margin-bottom: 0;
-      color: var(--ink-2);
-      font-size: 10px;
-    }
-
-    .closing {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 24px;
-      margin-top: 40px;
-      padding: 25px 28px;
-      border-radius: var(--radius-lg);
-      color: #fff;
-      background: var(--ink);
+      margin-top: 18px;
+      padding: 18px 20px;
+      border: 1px solid #d9e3ec;
+      border-radius: 16px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
     }
 
-    .closing h2 {
-      margin-bottom: 4px;
-      font-family: var(--serif);
-      font-size: 23px;
-    }
-
-    .closing p {
-      margin-bottom: 0;
-      color: rgba(255, 255, 255, 0.64);
-      font-size: 10px;
-    }
-
-    .closing a {
-      flex: 0 0 auto;
-      padding: 8px 13px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      color: #fff;
-      font-size: 10px;
-      text-decoration: none;
-    }
+    .source-note strong { color: var(--ink); }
 
     footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       gap: 20px;
-      padding: 24px 4px 0;
-      color: var(--ink-3);
-      font-size: 9px;
+      margin-top: 38px;
+      padding: 0 4px;
+      color: #7a8798;
+      font-size: 12px;
     }
 
-    @media (max-width: 1050px) {
-      .hero {
+    @media (max-width: 980px) {
+      .intro,
+      .gap-card {
         grid-template-columns: 1fr;
       }
 
-      .route-atlas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .atlas-head {
-        grid-column: 1 / -1;
-      }
-
-      .panel-head {
-        grid-template-columns: 1fr;
-      }
-
-      .tabs {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .rules {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .intro { padding: 30px; }
+      .source-facts { grid-template-columns: 1fr 1fr; }
+      .panel-head { align-items: flex-start; flex-direction: column; }
+      .panel-meta { text-align: left; }
+      .notes { grid-template-columns: 1fr; }
+      .toolbar { align-items: flex-start; flex-direction: column; }
+      .tool-actions { display: none; }
     }
 
-    @media (max-width: 760px) {
-      .topbar-inner,
-      .page {
-        width: min(100% - 24px, 1280px);
-      }
-
-      .topbar-inner {
-        min-height: 62px;
-      }
-
-      .brand-copy small,
-      .nav a:not(:last-child) {
-        display: none;
-      }
-
-      .nav a:last-child {
-        padding: 6px 9px;
-        font-size: 9px;
-      }
-
-      .page {
-        padding-top: 18px;
-      }
-
-      .hero {
-        min-height: 0;
-        padding: 28px 22px;
-        border-radius: 24px;
-      }
-
-      h1 {
-        font-size: clamp(40px, 12vw, 57px);
-      }
-
-      .hero-lead {
-        font-size: 14px;
-      }
-
-      .route-atlas {
-        grid-template-columns: 1fr;
-      }
-
-      .section {
-        margin-top: 32px;
-      }
-
-      .section-head {
-        display: block;
-      }
-
-      .section-head > p {
-        margin-top: 9px;
-        text-align: left;
-      }
-
-      .tabs {
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .tab {
-        min-height: 128px;
-        padding: 16px;
-      }
-
-      .tab-top {
-        margin-bottom: 16px;
-      }
-
-      .tab h3 {
-        font-size: 18px;
-      }
-
-      .panel {
-        padding: 20px 15px;
-        border-radius: 24px;
-      }
-
-      .facts {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .flow-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .route-scroll {
-        overflow: visible;
-        padding: 14px;
-      }
-
-      .route-rail {
-        display: block;
-        min-width: 0;
-      }
-
-      .route-rail::before {
-        top: 18px;
-        bottom: 18px;
-        left: 24px;
-        width: 1px;
-        height: auto;
-        background: var(--line);
-      }
-
-      .route-step {
-        min-height: 0;
-        margin-left: 22px;
-        padding: 13px 14px;
-      }
-
-      .route-step + .route-step {
-        margin-top: 9px;
-      }
-
-      .route-step::after {
-        top: auto;
-        right: auto;
-        bottom: -10px;
-        left: 50%;
-        width: 1px;
-        height: 10px;
-        border-top: 0;
-        border-left: 1.5px solid var(--accent);
-      }
-
-      .route-step::before {
-        top: auto;
-        right: auto;
-        bottom: -9px;
-        left: calc(50% - 3px);
-        width: 6px;
-        height: 6px;
-        border-right: 1.5px solid var(--accent);
-        border-bottom: 1.5px solid var(--accent);
-        border-top: 0;
-        transform: rotate(45deg);
-      }
-
-      .decision-grid {
-        grid-template-columns: 1fr;
-        padding: 0 14px 14px;
-      }
-
-      .swimlane-branch-row {
-        grid-template-columns: 1fr;
-        padding: 0 12px 12px;
-      }
-
-      .swimlane-outcomes {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .swimlane-svg {
-        width: 1120px;
-      }
-
-      .role-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .note-row,
-      .rules {
-        grid-template-columns: 1fr;
-      }
-
-      .print-row {
-        align-items: flex-start;
-      }
-
-      .closing {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      footer {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 7px;
-      }
-    }
-
-    @media (max-width: 390px) {
-      .tabs,
-      .facts,
-      .role-grid {
-        grid-template-columns: 1fr;
-      }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 22px, 1440px); }
+      .topbar-inner { min-height: 58px; }
+      .top-links a:not(:last-child) { display: none; }
+      main { padding-top: 14px; }
+      .intro { padding: 24px 20px; border-radius: 20px; }
+      h1 { font-size: 39px; }
+      .lead { font-size: 14px; }
+      .source-facts { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .fact { min-height: 110px; padding: 15px; }
+      .fact strong { font-size: 20px; }
+      .workspace { padding: 12px; border-radius: 19px; }
+      .panel-head { padding: 22px 3px 15px; }
+      .diagram-scroll { padding: 12px; }
+      .diagram-scroll img { width: 860px; min-width: 860px; }
+      .diagram-scroll.preview img { width: 1700px; min-width: 1700px; }
+      .diagram-caption { align-items: flex-start; flex-direction: column; padding: 12px 14px; }
+      .gap-card { min-height: 0; padding: 24px 20px; }
+      .gap-card h3 { font-size: 26px; }
+      .source-note { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
     }
 
     @media print {
-      body {
-        background: #fff;
-      }
-
-      .progress,
-      .topbar,
-      .tabs,
-      .print-row,
-      .closing {
-        display: none !important;
-      }
-
-      .page {
-        width: 100%;
-        padding: 0;
-      }
-
-      .hero {
-        min-height: 0;
-        box-shadow: none;
-      }
-
-      .panel {
-        display: block !important;
-        break-before: page;
-        box-shadow: none;
-      }
-
-      .route-scroll {
-        overflow: visible;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
-      }
+      body { background: #fff; }
+      .topbar, .tabs, .tool-actions, .swipe-note, .source-note, footer { display: none; }
+      .shell { width: 100%; }
+      .intro { display: block; padding: 12px 0; border: 0; box-shadow: none; }
+      h1 { font-size: 32px; }
+      .lead { margin-top: 8px; }
+      .source-facts, .workspace { margin-top: 10px; }
+      .panel[hidden] { display: block; }
+      .panel { break-before: page; }
+      .diagram-scroll { overflow: visible; }
+      .diagram-scroll img { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
   <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top" aria-label="返回页面顶部">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../" aria-label="返回业务模式总览">
         <span class="brand-mark">苏闪</span>
-        <span class="brand-copy">
-          <strong>四流程业务图</strong>
-          <small>FOUR BUSINESS FLOWS</small>
+        <span>
+          <strong>苏宁 × 闪回</strong>
+          <small>BUSINESS FLOW ATLAS</small>
         </span>
       </a>
-      <nav class="nav" aria-label="页面导航">
-        <a href="#flow-map">业务流程</a>
-        <a href="#rules">待确认项</a>
-        <a href="#flow-map">4 条流程</a>
+      <nav class="top-links" aria-label="页面导航">
+        <a href="#workspace">业务流程</a>
+        <a href="#source-audit">源图核验</a>
+        <a href="../">返回总览</a>
       </nav>
     </div>
   </header>
 
-  <main class="page" id="top">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <div class="eyebrow">苏宁 × 闪回 · 二手优品合作</div>
-        <h1 id="page-title">四条业务线<br>一张<span>清晰的图</span></h1>
-        <p class="hero-lead">线上回收、门店回收、平台拍货和找货帮买分别成图。每张图固定四个角色泳道，按阶段从左到右推进，跨角色只使用直角交接线。</p>
-        <div class="hero-tags">
-          <span>4 套独立流程</span>
-          <span>四角色泳道</span>
-          <span>判断分支下沉</span>
-          <span>移动端自动纵向</span>
-        </div>
-      </div>
-
-      <div class="route-atlas" aria-label="四条业务流程">
-        <div class="atlas-head"><span>BUSINESS ROUTES</span><strong>4 FLOWS</strong></div>
-        <div class="atlas-route" style="--route-color:#df603e;--route-soft:#fbe9e2;">
-          <span class="atlas-no">01</span>
-          <span><strong>线上回收</strong><small>用户下单 → 邮寄 → 检测 → 优品采购</small></span>
-          <b>线上</b>
-        </div>
-        <div class="atlas-route" style="--route-color:#407761;--route-soft:#e5f0ea;">
-          <span class="atlas-no">02</span>
-          <span><strong>门店回收</strong><small>门店估价 → TOC / 回收商 → 成交</small></span>
-          <b>线下</b>
-        </div>
-        <div class="atlas-route" style="--route-color:#26648e;--route-soft:#e5eef5;">
-          <span class="atlas-no">03</span>
-          <span><strong>平台拍货</strong><small>闪回上架库存 → 苏宁竞拍 → 验收入库</small></span>
-          <b>拍卖</b>
-        </div>
-        <div class="atlas-route" style="--route-color:#75618e;--route-soft:#eee9f4;">
-          <span class="atlas-no">04</span>
-          <span><strong>找货帮买</strong><small>苏宁提需求 → 闪回找货 → 撮合成交</small></span>
-          <b>撮合</b>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="flow-map" aria-labelledby="flow-map-title">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">FOUR FLOWS</div>
-          <h2 id="flow-map-title">四条流程，分开看才清楚</h2>
-        </div>
-        <p>线上与门店分开，拍货与找货帮买分开；角色写在节点上，跨角色关系不再画成一张复杂蛛网。</p>
-      </div>
-
-      <div class="tabs" role="tablist" aria-label="四条业务流程">
-        <button class="tab" id="tab-online" role="tab" aria-controls="panel-online" aria-selected="true" tabindex="0" style="--tab-color:#df603e;--tab-soft:#fbe9e2;">
-          <span class="tab-top"><span class="tab-no">01</span><small>ONLINE</small></span>
-          <h3>线上回收流程</h3>
-          <p>在线估价、下单、邮寄、检测成交与优品分流。</p>
-        </button>
-        <button class="tab" id="tab-store" role="tab" aria-controls="panel-store" aria-selected="false" tabindex="-1" style="--tab-color:#407761;--tab-soft:#e5f0ea;">
-          <span class="tab-top"><span class="tab-no">02</span><small>STORE</small></span>
-          <h3>门店回收流程</h3>
-          <p>门店以旧换新、门店检测或回收商报价。</p>
-        </button>
-        <button class="tab" id="tab-auction" role="tab" aria-controls="panel-auction" aria-selected="false" tabindex="-1" style="--tab-color:#26648e;--tab-soft:#e5eef5;">
-          <span class="tab-top"><span class="tab-no">03</span><small>AUCTION</small></span>
-          <h3>平台拍货流程</h3>
-          <p>闪回已有库存上架，苏宁竞拍、采购和验收。</p>
-        </button>
-        <button class="tab" id="tab-buy" role="tab" aria-controls="panel-buy" aria-selected="false" tabindex="-1" style="--tab-color:#75618e;--tab-soft:#eee9f4;">
-          <span class="tab-top"><span class="tab-no">04</span><small>SOURCING</small></span>
-          <h3>找货帮买流程</h3>
-          <p>苏宁提出找货需求，闪回组织货源并撮合采购。</p>
-        </button>
-      </div>
-
-      <section class="panel" id="panel-online" role="tabpanel" aria-labelledby="tab-online" style="--accent:#df603e;">
-        <div class="panel-head">
-          <div>
-            <div class="mode-label">FLOW 01 · 线上回收</div>
-            <h2>用户邮寄设备，检测后决定成交与品质</h2>
-            <p class="panel-summary">用户在线估价并下单后，由快递上门取件。设备到仓拆包检测，先判断是否成交，再判断是否优品；未成交退回顾客，优品进入苏宁采购，非优品由闪回兜底。</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><span>发起角色</span><strong>C 端回收用户</strong></div>
-            <div class="fact"><span>收货方式</span><strong>快递上门取件 → 仓库拆包</strong></div>
-            <div class="fact"><span>成交条件</span><strong>检测结果 → 用户是否接受最终价</strong></div>
-            <div class="fact"><span>品质去向</span><strong>优品苏宁采购 / 非优品闪回兜底</strong></div>
-          </div>
-        </div>
-
-        <div class="flow-card">
-          <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>线上回收泳道</strong><span>4 个角色，按阶段从左到右</span></div>
-            <div class="flow-legend">
-              <span><i></i>主流程</span>
-              <span><i class="branch"></i>判断</span>
-              <span><i class="exception"></i>异常 / 兜底</span>
-            </div>
-          </div>
-          <div class="route-scroll">
-            <div class="route-rail">
-              <article class="route-step" style="--role-color:#df603e;--role-soft:#fbe9e2;--role-line:#f0c7bb;">
-                <div class="step-meta"><span class="step-number">01</span><span class="role-badge">回收用户</span></div>
-                <h4>机型估价</h4>
-                <p>选择机型、版本与基础使用情况，获取预估回收价。</p>
-              </article>
-              <article class="route-step" style="--role-color:#df603e;--role-soft:#fbe9e2;--role-line:#f0c7bb;">
-                <div class="step-meta"><span class="step-number">02</span><span class="role-badge">回收用户</span></div>
-                <h4>下单</h4>
-                <p>接受预估规则，提交回收订单和联系方式。</p>
-              </article>
-              <article class="route-step" style="--role-color:#75618e;--role-soft:#eee9f4;--role-line:#d9cfe4;">
-                <div class="step-meta"><span class="step-number">03</span><span class="role-badge">物流</span></div>
-                <h4>快递取件</h4>
-                <p>快递上门取件，记录物流单号并运输至收货仓。</p>
-              </article>
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">04</span><span class="role-badge">仓库</span></div>
-                <h4>收货拆包</h4>
-                <p>核对订单、设备身份和配件，完成到仓登记。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">05</span><span class="role-badge">闪回</span></div>
-                <h4>检测入库</h4>
-                <p>执行设备检测并形成检测结果与最终报价依据。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">06</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>是否成交</h4>
-                <p>接受检测结果则成交；不接受则退货。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">07</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>是否优品</h4>
-                <p>按统一优品标准判断设备品质。</p>
-              </article>
-              <article class="route-step success">
-                <div class="step-meta"><span class="step-number">08</span><span class="role-badge" style="--role-color:#407761;--role-soft:#e5f0ea;">完成</span></div>
-                <h4>采购 / 兜底</h4>
-                <p>优品进入苏宁采购；非优品进入闪回处理。</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="decision-grid">
-            <div class="fork">
-              <div class="fork-title"><strong>成交判断</strong><span>DEAL</span></div>
-              <div class="fork-decision">检测结果是否被用户接受？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#407761;--branch-soft:#e5f0ea;">
-                  <span>是 · 成交</span>
-                  <strong>顾客收款 + 隐私清除</strong>
-                  <p>完成成交后，设备进入优品 / 非优品判断。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>否 · 退货</span>
-                  <strong>退货处理单 → 退回顾客</strong>
-                  <p>未成交订单结束，保留检测和退货记录。</p>
-                </div>
-              </div>
-            </div>
-            <div class="fork">
-              <div class="fork-title"><strong>品质判断</strong><span>QUALITY</span></div>
-              <div class="fork-decision">设备是否达到优品标准？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#26648e;--branch-soft:#e5eef5;">
-                  <span>是 · 优品</span>
-                  <strong>苏宁采购 → ERP → 销售</strong>
-                  <p>进入苏宁二手优品采购和库存链路。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>否 · 非优品</span>
-                  <strong>闪回兜底处理</strong>
-                  <p>按闪回非优品渠道继续处理。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-grid">
-          <div class="role-card" style="--role-color:#df603e;"><strong>回收用户</strong><p>提交估价、下单、接受最终成交价。</p></div>
-          <div class="role-card" style="--role-color:#26648e;"><strong>苏宁 / BOSS</strong><p>提供线上入口，接收订单与业务状态。</p></div>
-          <div class="role-card" style="--role-color:#407761;"><strong>闪回</strong><p>收货检测、隐私清除、品质判断与非优品兜底。</p></div>
-          <div class="role-card" style="--role-color:#75618e;"><strong>物流 / 仓库</strong><p>上门取件、运输、拆包和到仓交接。</p></div>
-        </div>
-        <div class="note-row">
-          <div class="flow-note"><strong>本流程只包含线上邮寄回收</strong><p>到店回收已拆到“门店回收流程”，避免两条履约方式混在同一个流程图里。</p></div>
-          <div class="flow-note warning"><strong>待确认</strong><p>线上优品由闪回还是苏宁付款，以及采购后的实物出库时点，仍需业务确认。</p></div>
-        </div>
-        <div class="print-row"><p>主线只使用水平箭头；两个判断分支单独下沉展示。</p><button class="print-button" type="button" data-print>打印当前流程</button></div>
-      </section>
-
-      <section class="panel" id="panel-store" role="tabpanel" aria-labelledby="tab-store" hidden style="--accent:#407761;">
-        <div class="panel-head">
-          <div>
-            <div class="mode-label">FLOW 02 · 门店回收</div>
-            <h2>门店受理后，按检测能力分流</h2>
-            <p class="panel-summary">顾客到店以旧换新，门店完成估价和图片上传。系统判断门店是否可检：可检走 TOC 质检，不可检转回收商接单和报价，之后统一进入品质判断、成交或优品流转。</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><span>业务入口</span><strong>门店以旧换新</strong></div>
-            <div class="fact"><span>检测路径</span><strong>门店 TOC / 回收商接单</strong></div>
-            <div class="fact"><span>回收商报价</span><strong>一口价 / 多回收商竞价</strong></div>
-            <div class="fact"><span>成交后</span><strong>活动、顾客信息、旧机付款</strong></div>
-          </div>
-        </div>
-
-        <div class="flow-card">
-          <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>门店回收泳道</strong><span>门店受理 → 检测分流 → 成交 / 优品</span></div>
-            <div class="flow-legend">
-              <span><i></i>主流程</span>
-              <span><i class="branch"></i>检测分流</span>
-              <span><i class="exception"></i>待确认</span>
-            </div>
-          </div>
-          <div class="route-scroll">
-            <div class="route-rail">
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">01</span><span class="role-badge">门店 / 顾客</span></div>
-                <h4>以旧换新</h4>
-                <p>顾客到店提出旧机回收或换新需求。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">02</span><span class="role-badge">门店</span></div>
-                <h4>估价与拍照</h4>
-                <p>识别机型，录入信息并上传设备图片。</p>
-              </article>
-              <article class="route-step system">
-                <div class="step-meta"><span class="step-number">03</span><span class="role-badge" style="--role-color:#75618e;--role-soft:#eee9f4;">系统</span></div>
-                <h4>提交订单</h4>
-                <p>苏宁系统与 BOSS 接收门店订单数据。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">04</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>门店可检？</h4>
-                <p>根据门店能力决定 TOC 或回收商路径。</p>
-              </article>
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">05</span><span class="role-badge">TOC / 回收商</span></div>
-                <h4>完成检测报价</h4>
-                <p>可检走 TOC；不可检走一口价或竞价。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">06</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>是否优品</h4>
-                <p>根据门店或回收商检测结果判断品质。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">07</span><span class="role-badge">成交 / 优品</span></div>
-                <h4>分流处理</h4>
-                <p>非优品确认成交；优品触发通知和后续流转。</p>
-              </article>
-              <article class="route-step success">
-                <div class="step-meta"><span class="step-number">08</span><span class="role-badge" style="--role-color:#407761;--role-soft:#e5f0ea;">完成</span></div>
-                <h4>付款 / 入库</h4>
-                <p>顾客旧机付款，或优品进入采购与门店销售。</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="decision-grid">
-            <div class="fork">
-              <div class="fork-title"><strong>检测能力分流</strong><span>INSPECTION</span></div>
-              <div class="fork-decision">门店是否具备检测能力？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#26648e;--branch-soft:#e5eef5;">
-                  <span>是 · 可检</span>
-                  <strong>TOC 质检</strong>
-                  <p>门店完成检测并输出品质结果。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a87123;--branch-soft:#f7edda;">
-                  <span>否 · 不可检</span>
-                  <strong>回收商接单 → 报价</strong>
-                  <p>获取一口价或发起多回收商竞价，形成检测结果。</p>
-                </div>
-              </div>
-            </div>
-            <div class="fork">
-              <div class="fork-title"><strong>品质与成交分流</strong><span>OUTCOME</span></div>
-              <div class="fork-decision">检测结果是否达到优品标准？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#407761;--branch-soft:#e5f0ea;">
-                  <span>是 · 优品</span>
-                  <strong>优品通知 → 接收订单数据</strong>
-                  <p>进入门店自留、发货、收货拆包和同一质检流程。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>否 · 非优品</span>
-                  <strong>确认成交 → 活动 → 顾客信息 → 旧机付款</strong>
-                  <p>完成线下回收交易并结束订单。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-grid">
-          <div class="role-card" style="--role-color:#407761;"><strong>门店 / 顾客</strong><p>以旧换新、估价、上传图片和提交订单。</p></div>
-          <div class="role-card" style="--role-color:#26648e;"><strong>TOC</strong><p>门店可检时完成质检与品质判断。</p></div>
-          <div class="role-card" style="--role-color:#a87123;"><strong>回收商</strong><p>不可检时接单，通过一口价或竞价报价。</p></div>
-          <div class="role-card" style="--role-color:#75618e;"><strong>苏宁 / BOSS</strong><p>接收订单、优品通知和检测结果数据。</p></div>
-        </div>
-        <div class="note-row">
-          <div class="flow-note"><strong>两条检测路径在品质判断处汇合</strong><p>TOC 和回收商只作为不同检测方式，后续统一进入“是否优品”和成交处理。</p></div>
-          <div class="flow-note warning"><strong>待确认</strong><p>优品门店自留、发货及收货后的“同一质检流程”触发关系，原文尚未给出明确标准。</p></div>
-        </div>
-        <div class="print-row"><p>所有分叉均在独立区域展开，主线不穿过其他角色泳道。</p><button class="print-button" type="button" data-print>打印当前流程</button></div>
-      </section>
-
-      <section class="panel" id="panel-auction" role="tabpanel" aria-labelledby="tab-auction" hidden style="--accent:#26648e;">
-        <div class="panel-head">
-          <div>
-            <div class="mode-label">FLOW 03 · 平台拍货</div>
-            <h2>闪回先形成库存，苏宁再竞拍采购</h2>
-            <p class="panel-summary">闪回组织优品货源并发布 SKU，苏宁根据机型、成色、价格和库存参与竞拍或直接采购。成交后锁定库存，由闪回履约发货，苏宁到货验收后进入 ERP 和销售。</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><span>货源起点</span><strong>闪回优品货源池</strong></div>
-            <div class="fact"><span>交易方式</span><strong>苏宁竞拍 / 下单采购</strong></div>
-            <div class="fact"><span>平台动作</span><strong>锁货、生成 B2B 采购单、发货</strong></div>
-            <div class="fact"><span>苏宁动作</span><strong>验收、ERP 入库、上架销售</strong></div>
-          </div>
-        </div>
-
-        <div class="flow-card">
-          <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>平台拍货泳道</strong><span>已有库存 → 竞拍 → 验收 → 销售</span></div>
-            <div class="flow-legend">
-              <span><i></i>主流程</span>
-              <span><i class="branch"></i>验收判断</span>
-              <span><i class="exception"></i>差异处理</span>
-            </div>
-          </div>
-          <div class="route-scroll">
-            <div class="route-rail">
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">01</span><span class="role-badge">闪回</span></div>
-                <h4>组织货源</h4>
-                <p>完成收货、检测、分级和数据清除。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">02</span><span class="role-badge">闪回平台</span></div>
-                <h4>发布 SKU</h4>
-                <p>同步机型、成色、价格、库存和检测报告。</p>
-              </article>
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">03</span><span class="role-badge">苏宁采购</span></div>
-                <h4>筛选货源</h4>
-                <p>按机型、成色、价格和库存筛选 SKU。</p>
-              </article>
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">04</span><span class="role-badge">苏宁采购</span></div>
-                <h4>竞拍 / 下单</h4>
-                <p>参与竞拍或按平台规则直接下单采购。</p>
-              </article>
-              <article class="route-step system">
-                <div class="step-meta"><span class="step-number">05</span><span class="role-badge" style="--role-color:#75618e;--role-soft:#eee9f4;">平台系统</span></div>
-                <h4>锁货 / B2B 单</h4>
-                <p>锁定库存并生成采购单，防止重复占用。</p>
-              </article>
-              <article class="route-step pending">
-                <div class="step-meta"><span class="step-number">06</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">财务</span></div>
-                <h4>支付 / 开票</h4>
-                <p>支付、开票与货权转移触发点待确认。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">07</span><span class="role-badge">闪回 / 仓配</span></div>
-                <h4>备货发货</h4>
-                <p>按设备身份拣选、出库、运输并记录交接。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">08</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>到货验收</h4>
-                <p>核对串号、数量、外观与检测报告。</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="decision-grid">
-            <div class="fork">
-              <div class="fork-title"><strong>验收结果</strong><span>ACCEPTANCE</span></div>
-              <div class="fork-decision">到货设备是否与订单及报告一致？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#26648e;--branch-soft:#e5eef5;">
-                  <span>通过</span>
-                  <strong>苏宁 ERP 入库 → 上架销售</strong>
-                  <p>形成可销售库存，并由苏宁承接终端售后。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>不通过</span>
-                  <strong>差异协查 → 退回 / 补发 / 理赔</strong>
-                  <p>差异订单不得直接进入库存，按运输或货源责任处理。</p>
-                </div>
-              </div>
-            </div>
-            <div class="fork">
-              <div class="fork-title"><strong>交易异常</strong><span>EXCEPTIONS</span></div>
-              <div class="fork-decision">竞拍、支付或库存确认是否成功？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#407761;--branch-soft:#e5f0ea;">
-                  <span>成功</span>
-                  <strong>进入履约发货</strong>
-                  <p>采购单、库存锁和支付结果保持一致。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>失败 / 超时</span>
-                  <strong>释放锁货 → 继续找货</strong>
-                  <p>未中标、未支付或库存失效时不产生正式履约单。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-grid">
-          <div class="role-card" style="--role-color:#407761;"><strong>闪回平台</strong><p>组织货源、检测分级、发布 SKU、锁货和履约。</p></div>
-          <div class="role-card" style="--role-color:#26648e;"><strong>苏宁采购</strong><p>筛选货源、竞拍下单、到货验收与 ERP 入库。</p></div>
-          <div class="role-card" style="--role-color:#75618e;"><strong>系统 / 财务</strong><p>B2B 订单、支付、开票、库存和财务对账。</p></div>
-          <div class="role-card" style="--role-color:#a87123;"><strong>仓配</strong><p>备货、拣选、出库、运输与到货交接。</p></div>
-        </div>
-        <div class="note-row">
-          <div class="flow-note"><strong>拍货的关键特征</strong><p>闪回先拥有可售库存并上架，苏宁再围绕已有 SKU 参与竞拍或采购，交易起点是平台库存。</p></div>
-          <div class="flow-note warning"><strong>待确认</strong><p>竞拍成功后的付款时点、发票关系、货权转移和支付超时后的库存释放规则。</p></div>
-        </div>
-        <div class="print-row"><p>平台交易异常与验收异常分开展示，避免在同一主线交叉。</p><button class="print-button" type="button" data-print>打印当前流程</button></div>
-      </section>
-
-      <section class="panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy" hidden style="--accent:#75618e;">
-        <div class="panel-head">
-          <div>
-            <div class="mode-label">FLOW 04 · 找货帮买</div>
-            <h2>苏宁提需求，闪回组织供货方成交</h2>
-            <p class="panel-summary">苏宁提出明确的找货需求，闪回从供货方池中匹配货源、收集报价并形成撮合结果。苏宁确认采购后，供货方备货发货，苏宁到货复检并完成入库、销售与结算。</p>
-          </div>
-          <div class="facts">
-            <div class="fact"><span>流程起点</span><strong>苏宁找货需求</strong></div>
-            <div class="fact"><span>货源组织</span><strong>闪回匹配供货方与报价</strong></div>
-            <div class="fact"><span>成交确认</span><strong>苏宁采购单 + 供货方确认</strong></div>
-            <div class="fact"><span>交付结算</span><strong>到货复检通过后入库与结算</strong></div>
-          </div>
-        </div>
-
-        <div class="flow-card">
-          <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>找货帮买泳道</strong><span>提需求 → 找货源 → 采购 → 复检结算</span></div>
-            <div class="flow-legend">
-              <span><i></i>主流程</span>
-              <span><i class="branch"></i>确认 / 验收</span>
-              <span><i class="exception"></i>异常</span>
-            </div>
-          </div>
-          <div class="route-scroll">
-            <div class="route-rail">
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">01</span><span class="role-badge">苏宁</span></div>
-                <h4>提出找货需求</h4>
-                <p>明确机型、成色、数量、价格与交付要求。</p>
-              </article>
-              <article class="route-step" style="--role-color:#75618e;--role-soft:#eee9f4;--role-line:#d9cfe4;">
-                <div class="step-meta"><span class="step-number">02</span><span class="role-badge">闪回</span></div>
-                <h4>搜索货源池</h4>
-                <p>按需求匹配供货方、在库设备和可交付库存。</p>
-              </article>
-              <article class="route-step" style="--role-color:#a87123;--role-soft:#f7edda;--role-line:#ead7b6;">
-                <div class="step-meta"><span class="step-number">03</span><span class="role-badge">供货方</span></div>
-                <h4>提交报价</h4>
-                <p>提供设备信息、成色、票据、数量和供货价格。</p>
-              </article>
-              <article class="route-step" style="--role-color:#75618e;--role-soft:#eee9f4;--role-line:#d9cfe4;">
-                <div class="step-meta"><span class="step-number">04</span><span class="role-badge">闪回</span></div>
-                <h4>撮合与报价</h4>
-                <p>筛选货源，形成可供苏宁确认的采购方案。</p>
-              </article>
-              <article class="route-step" style="--role-color:#26648e;--role-soft:#e5eef5;--role-line:#c2d6e4;">
-                <div class="step-meta"><span class="step-number">05</span><span class="role-badge">苏宁</span></div>
-                <h4>确认采购</h4>
-                <p>确认货源与价格，生成采购单并锁定安排。</p>
-              </article>
-              <article class="route-step decision">
-                <div class="step-meta"><span class="step-number">06</span><span class="role-badge" style="--role-color:#a87123;--role-soft:#f7edda;">判断</span></div>
-                <h4>供方确认</h4>
-                <p>供货方确认可交付后进入备货发货。</p>
-              </article>
-              <article class="route-step" style="--role-color:#407761;--role-soft:#e5f0ea;--role-line:#bad4c7;">
-                <div class="step-meta"><span class="step-number">07</span><span class="role-badge">供货方 / 苏宁</span></div>
-                <h4>发货与复检</h4>
-                <p>供货方备货发货，苏宁核对串号、数量和质量。</p>
-              </article>
-              <article class="route-step success">
-                <div class="step-meta"><span class="step-number">08</span><span class="role-badge" style="--role-color:#407761;--role-soft:#e5f0ea;">完成</span></div>
-                <h4>入库与结算</h4>
-                <p>复检通过后入库销售，并按约定向供货方结算。</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="decision-grid">
-            <div class="fork">
-              <div class="fork-title"><strong>供货确认</strong><span>SUPPLY</span></div>
-              <div class="fork-decision">供货方是否确认价格与交付？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#407761;--branch-soft:#e5f0ea;">
-                  <span>是 · 确认</span>
-                  <strong>备货发货</strong>
-                  <p>采购单进入履约，锁定设备身份和交付时间。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>否 · 拒绝 / 超时</span>
-                  <strong>释放占位 → 继续匹配</strong>
-                  <p>寻找替代货源，不生成正式履约交接。</p>
-                </div>
-              </div>
-            </div>
-            <div class="fork">
-              <div class="fork-title"><strong>到货验收</strong><span>RECEIVING</span></div>
-              <div class="fork-decision">设备与供货信息是否一致？</div>
-              <div class="fork-stem"></div>
-              <div class="fork-bar"></div>
-              <div class="fork-branches">
-                <div class="fork-branch" style="--branch-color:#26648e;--branch-soft:#e5eef5;">
-                  <span>通过</span>
-                  <strong>ERP 入库 → 销售 → 结算</strong>
-                  <p>按最终验收结果完成库存、销售与供货方结算。</p>
-                </div>
-                <div class="fork-branch" style="--branch-color:#a24e37;--branch-soft:#fbe9e2;">
-                  <span>不通过</span>
-                  <strong>退回 / 换货 / 责任认定</strong>
-                  <p>结算挂起，按检测报告与验收单追溯责任。</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="role-grid">
-          <div class="role-card" style="--role-color:#26648e;"><strong>苏宁</strong><p>提出需求、确认采购、到货复检、入库销售。</p></div>
-          <div class="role-card" style="--role-color:#75618e;"><strong>闪回</strong><p>搜索货源、组织报价、撮合交易与质量追溯。</p></div>
-          <div class="role-card" style="--role-color:#a87123;"><strong>供货方</strong><p>提供真实货源、报价、确认交付并配合售后。</p></div>
-          <div class="role-card" style="--role-color:#75618e;"><strong>系统 / 结算</strong><p>采购单、锁货、验收、销售和费用结算。</p></div>
-        </div>
-        <div class="note-row">
-          <div class="flow-note"><strong>找货帮买的关键特征</strong><p>流程由苏宁需求触发，闪回负责组织分散货源并撮合交易，区别于由闪回先形成库存再拍卖。</p></div>
-          <div class="flow-note warning"><strong>待确认</strong><p>带票 BS 机是否继续走苏宁常规采购，以及供货方结算究竟在验收后还是售后周期结束后触发。</p></div>
-        </div>
-        <div class="print-row"><p>需求型找货与库存型拍货使用两套独立流程，人员沟通时不再混称。</p><button class="print-button" type="button" data-print>打印当前流程</button></div>
-      </section>
-    </section>
-
-    <section class="section" id="rules" aria-labelledby="rules-title">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">OPEN RULES</div>
-          <h2 id="rules-title">图已理顺，仍需确认四个规则</h2>
-        </div>
-        <p>这些规则会改变流程状态与财务处理，图里已拆出，但没有擅自补成既定关系。</p>
-      </div>
-      <div class="rules">
-        <article class="rule"><span class="rule-no">01</span><h3>线上优品由谁付款？</h3><p>闪回付款意味着苏宁向闪回采购并由闪回开票；苏宁付款则是苏宁直接采购。</p></article>
-        <article class="rule"><span class="rule-no">02</span><h3>采购后何时出库？</h3><p>等待苏宁通知并生成出库单，还是采购后立即出库，需要和货权转移保持一致。</p></article>
-        <article class="rule"><span class="rule-no">03</span><h3>门店优品如何流转？</h3><p>优品通知后，门店自留、发货、收货拆包和同一质检流程需要明确触发条件。</p></article>
-        <article class="rule"><span class="rule-no">04</span><h3>拍货与帮买如何结算？</h3><p>支付、开票、锁货释放、供货方结算和验收争议责任需要分别定义。</p></article>
-      </div>
-    </section>
-
-    <section class="closing">
+  <main class="shell">
+    <section class="intro" id="top">
       <div>
-        <h2>线上、门店、拍货、帮买：四条流程分泳道呈现</h2>
-        <p>每条流程固定角色泳道，按阶段从左到右推进；判断与异常在下方独立展开，跨角色只走直角交接线。</p>
+        <p class="eyebrow">SUNING × SHANHUI · BUSINESS FLOW</p>
+        <h1>先忠于原图，<span>再把流程画清楚。</span></h1>
+        <p class="lead">
+          线上回收与门店回收直接按钉钉源图的泳道、节点和连线复刻。
+          平台拍货与找货帮买在当前《苏宁合作流程》中没有图形节点，本页只保留已确认的业务定义，不再用推测补成流程图。
+        </p>
       </div>
-      <a href="#top">回到顶部 ↑</a>
+      <div class="source-facts" aria-label="源图核验结果">
+        <article class="fact">
+          <strong>2 张</strong>
+          <span>钉钉源图已复刻<br>线上回收 · 门店回收</span>
+        </article>
+        <article class="fact warn">
+          <strong>2 项</strong>
+          <span>当前文档无图形节点<br>平台拍货 · 找货帮买</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="业务流程">
+          <button class="tab" id="tab-online" role="tab" aria-controls="panel-online" aria-selected="true">线上回收</button>
+          <button class="tab" id="tab-store" role="tab" aria-controls="panel-store" aria-selected="false" tabindex="-1">门店回收</button>
+          <button class="tab" id="tab-auction" role="tab" aria-controls="panel-auction" aria-selected="false" tabindex="-1">苏宁 &amp; 闪回平台拍货</button>
+          <button class="tab" id="tab-buy" role="tab" aria-controls="panel-buy" aria-selected="false" tabindex="-1">找货帮买</button>
+        </div>
+        <div class="tool-actions">
+          <button class="ghost-button" id="toggle-preview" type="button">放大查看</button>
+          <button class="ghost-button" type="button" onclick="window.print()">打印</button>
+        </div>
+      </div>
+
+      <section class="panel" id="panel-online" role="tabpanel" aria-labelledby="tab-online">
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">FLOW 01 · SOURCE DIAGRAM</span>
+            <h2>线上回收流程</h2>
+          </div>
+          <div class="panel-meta">源图四条泳道：苏宁系统 / 线上回收 / BOSS 系统 / 门店回收。邮寄与到店两条路径均保留。</div>
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-caption">
+            <span><strong>钉钉原图复刻</strong> · 节点位置、判断分支与连线方向未增删</span>
+            <span class="status-pill">结构已核验</span>
+          </div>
+          <div class="diagram-scroll">
+            <img src="./assets/online-recovery.svg" alt="线上回收流程泳道图，包含苏宁系统、线上回收、BOSS系统和门店回收四条泳道">
+          </div>
+          <div class="swipe-note">图较宽，可左右滑动；点击“整图预览”查看全貌。</div>
+        </div>
+        <div class="notes">
+          <article class="note"><strong>两条履约路径</strong><p>邮寄回收进入快递取件与到仓检测；到店回收进入门店接单履约。</p></article>
+          <article class="note"><strong>成交判断</strong><p>未成交进入退货处理单并退回顾客；成交后继续判断是否优品。</p></article>
+          <article class="note"><strong>品质分流</strong><p>优品进入苏宁采购并通知苏宁系统；非优品由闪回兜底。</p></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-store" role="tabpanel" aria-labelledby="tab-store" hidden>
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">FLOW 02 · SOURCE DIAGRAM</span>
+            <h2>门店回收流程</h2>
+          </div>
+          <div class="panel-meta">源图四条泳道：门店回收 / BOSS 系统 / 回收商 / 苏宁系统。门店质检与回收商报价两条分支均保留。</div>
+        </div>
+        <div class="diagram-card">
+          <div class="diagram-caption">
+            <span><strong>钉钉原图复刻</strong> · 保留 TOC 质检、回收商竞价、优品判断和发货路径</span>
+            <span class="status-pill">结构已核验</span>
+          </div>
+          <div class="diagram-scroll">
+            <img src="./assets/store-recovery.svg" alt="门店回收流程泳道图，包含门店回收、BOSS系统、回收商和苏宁系统四条泳道">
+          </div>
+          <div class="swipe-note">图较宽，可左右滑动；点击“整图预览”查看全貌。</div>
+        </div>
+        <div class="notes">
+          <article class="note"><strong>可检分流</strong><p>门店可检时进入 TOC 质检；不可检时转回收商接单与报价。</p></article>
+          <article class="note"><strong>报价方式</strong><p>源图同时保留获取一口价和多回收商竞价两条路径。</p></article>
+          <article class="note"><strong>优品结果</strong><p>优品通知苏宁系统，门店可自留或发货后进入同一质检流程。</p></article>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-auction" role="tabpanel" aria-labelledby="tab-auction" hidden>
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">FLOW 03 · SOURCE GAP</span>
+            <h2>苏宁 &amp; 闪回平台拍货流程</h2>
+          </div>
+          <div class="panel-meta">当前钉钉链接内没有这项流程的图形节点、泳道和连线，因此不能据此复刻泳道图。</div>
+        </div>
+        <div class="gap-card">
+          <div>
+            <span class="panel-kicker">CURRENT SOURCE STATUS</span>
+            <h3>源图待补，不画推测链路。</h3>
+            <p>会议材料只确认了模式定义，尚未提供拍货从选品、竞拍、支付到收货的完整节点图。上一版把这些环节补成确定流程，缺少源图依据。</p>
+            <div class="definition">【已确认事实】苏宁在闪回平台维护账号，按需挑选并采购优品货源。</div>
+          </div>
+          <div class="missing-list" aria-label="补充源图时需要确认的内容">
+            <div><b>角色泳道</b>苏宁采购、闪回平台、供货方、仓储物流与财务系统。</div>
+            <div><b>关键节点</b>选品、竞拍或定价、锁货、支付、发货、验收与入库。</div>
+            <div><b>判断分支</b>未中标、超时未支付、验收差异和退回处理。</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-buy" role="tabpanel" aria-labelledby="tab-buy" hidden>
+        <div class="panel-head">
+          <div>
+            <span class="panel-kicker">FLOW 04 · SOURCE GAP</span>
+            <h2>找货帮买流程</h2>
+          </div>
+          <div class="panel-meta">当前文档使用“找货帮卖”的表述，且没有对应的泳道流程图；本页保留，但不补造节点。</div>
+        </div>
+        <div class="gap-card">
+          <div>
+            <span class="panel-kicker">CURRENT SOURCE STATUS</span>
+            <h3>先确认业务口径，再补源图。</h3>
+            <p>“找货帮买”与会议材料里的“找货帮卖”名称不同。当前只能确认寄卖与票据处理方向，不能判断各角色之间的完整交接顺序。</p>
+            <div class="definition">【已确认事实】不带票货物通过闪回 B2B 寄卖，由苏宁采购后销售；带票 BS 机走常规流程。</div>
+          </div>
+          <div class="missing-list" aria-label="补充源图时需要确认的内容">
+            <div><b>统一名称</b>确认业务口径是“找货帮买”还是“找货帮卖”。</div>
+            <div><b>票货分支</b>带票 BS 机与不带票 B2B 寄卖分别如何流转。</div>
+            <div><b>交接节点</b>找货、报价、锁定、发货、验收、结算和售后责任。</div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="source-note" id="source-audit">
+      <span><strong>本次为何没有继续输出四张“完整图”：</strong>源文档正文只给了节点清单，真正的流程关系在泳道图中。把正文顺序当作连线会改变业务结构，因此只复刻有图形的两张，缺失项明确留白。</span>
+      <a class="ghost-button" href="#top">回到顶部</a>
     </section>
 
     <footer>
-      <span>苏宁 × 闪回｜四条业务流程 · 业务整理稿</span>
-      <span>线上回收 · 门店回收 · 平台拍货 · 找货帮买</span>
+      <span>苏宁 × 闪回｜业务流程整理稿</span>
+      <span>结构依据钉钉《苏宁合作流程》当前版本</span>
     </footer>
   </main>
 
   <script>
-    const swimlaneFlows = {
-      online: {
-        accent: "#df603e",
-        lanes: [
-          { name: "回收用户", sub: "CUSTOMER", color: "#df603e", soft: "#fbe9e2" },
-          { name: "苏宁 / BOSS", sub: "CHANNEL", color: "#26648e", soft: "#e5eef5" },
-          { name: "物流 / 仓库", sub: "LOGISTICS", color: "#75618e", soft: "#eee9f4" },
-          { name: "闪回", sub: "INSPECTION", color: "#407761", soft: "#e5f0ea" }
-        ],
-        stages: ["估价", "下单", "接单", "取件", "到仓", "检测", "成交判断", "处理结果"],
-        nodes: [
-          { lane: 0, col: 1, title: "机型估价", sub: "提交设备基础信息" },
-          { lane: 0, col: 2, title: "下单", sub: "选择邮寄回收" },
-          { lane: 1, col: 3, title: "接收订单", sub: "苏宁系统 / BOSS" },
-          { lane: 2, col: 4, title: "快递取件", sub: "记录物流单号" },
-          { lane: 2, col: 5, title: "收货拆包", sub: "核对设备与配件" },
-          { lane: 3, col: 6, title: "检测入库", sub: "输出最终报价依据" },
-          { lane: 3, col: 7, title: "是否成交", sub: "接受 / 不接受", kind: "decision" },
-          { lane: 1, col: 8, title: "采购 / 退货", sub: "优品采购；未成交退回", kind: "final" }
-        ],
-        branches: [
-          { title: "成交判断", code: "DEAL", yes: ["顾客收款 + 隐私清除", "成交后进入优品判断"], no: ["退货处理单 → 退回顾客", "保留检测和退货记录"] },
-          { title: "品质判断", code: "QUALITY", yes: ["苏宁采购 → ERP", "进入苏宁销售链路"], no: ["闪回兜底", "进入非优品处理渠道"] }
-        ]
-      },
-      store: {
-        accent: "#407761",
-        lanes: [
-          { name: "门店 / 顾客", sub: "STORE", color: "#407761", soft: "#e5f0ea" },
-          { name: "苏宁 / BOSS", sub: "SYSTEM", color: "#26648e", soft: "#e5eef5" },
-          { name: "TOC / 回收商", sub: "INSPECTION", color: "#a87123", soft: "#f7edda" },
-          { name: "成交 / 优品流转", sub: "OUTCOME", color: "#75618e", soft: "#eee9f4" }
-        ],
-        stages: ["受理", "估价", "提交", "检测判断", "检测报价", "品质判断", "分流", "完成"],
-        nodes: [
-          { lane: 0, col: 1, title: "以旧换新", sub: "顾客到店受理" },
-          { lane: 0, col: 2, title: "估价与拍照", sub: "上传设备图片" },
-          { lane: 1, col: 3, title: "提交订单", sub: "苏宁 / BOSS 接单" },
-          { lane: 1, col: 4, title: "门店可检？", sub: "是 / 否", kind: "decision" },
-          { lane: 2, col: 5, title: "检测报价", sub: "TOC 或回收商报价", kind: "system" },
-          { lane: 2, col: 6, title: "是否优品", sub: "按检测标准判断", kind: "decision" },
-          { lane: 3, col: 7, title: "成交 / 通知", sub: "非优成交；优品通知" },
-          { lane: 3, col: 8, title: "付款 / 入库", sub: "旧机付款或采购流转", kind: "final" }
-        ],
-        branches: [
-          { title: "检测能力分流", code: "INSPECTION", yes: ["TOC 质检", "门店完成检测与品质判断"], no: ["回收商接单 → 报价", "一口价或多回收商竞价"] },
-          { title: "品质与成交分流", code: "OUTCOME", yes: ["优品通知 → 自留 / 发货", "进入优品后续质检"], no: ["确认成交 → 活动 → 付款", "完成非优品回收交易"] }
-        ]
-      },
-      auction: {
-        accent: "#26648e",
-        lanes: [
-          { name: "闪回平台", sub: "SUPPLY", color: "#407761", soft: "#e5f0ea" },
-          { name: "苏宁采购", sub: "BUYER", color: "#26648e", soft: "#e5eef5" },
-          { name: "仓配物流", sub: "FULFILLMENT", color: "#a87123", soft: "#f7edda" },
-          { name: "系统 / 财务", sub: "SETTLEMENT", color: "#75618e", soft: "#eee9f4" }
-        ],
-        stages: ["备货", "上架", "选品", "竞拍", "锁货", "支付", "发货", "验收", "入库"],
-        nodes: [
-          { lane: 0, col: 1, title: "组织货源", sub: "检测分级与清数据" },
-          { lane: 0, col: 2, title: "发布 SKU", sub: "库存与检测报告" },
-          { lane: 1, col: 3, title: "筛选货源", sub: "机型、成色、价格" },
-          { lane: 1, col: 4, title: "竞拍 / 下单", sub: "苏宁参与平台交易" },
-          { lane: 3, col: 5, title: "锁定库存", sub: "生成 B2B 采购单", kind: "system" },
-          { lane: 3, col: 6, title: "支付 / 开票", sub: "货权触发待确认" },
-          { lane: 2, col: 7, title: "备货发货", sub: "拣选、出库与交接" },
-          { lane: 1, col: 8, title: "到货验收", sub: "核对设备与报告", kind: "decision" },
-          { lane: 1, col: 9, title: "ERP 入库销售", sub: "形成可售库存", kind: "final" }
-        ],
-        branches: [
-          { title: "验收结果", code: "ACCEPTANCE", yes: ["ERP 入库 → 上架销售", "苏宁承接终端售后"], no: ["差异协查 → 退回 / 补发", "按运输或货源责任处理"] },
-          { title: "交易异常", code: "EXCEPTION", yes: ["进入履约发货", "支付与库存锁保持一致"], no: ["释放锁货 → 继续找货", "未中标或支付超时结束"] }
-        ]
-      },
-      buy: {
-        accent: "#75618e",
-        lanes: [
-          { name: "苏宁采购", sub: "DEMAND", color: "#26648e", soft: "#e5eef5" },
-          { name: "闪回平台", sub: "SOURCING", color: "#75618e", soft: "#eee9f4" },
-          { name: "供货方", sub: "SUPPLIER", color: "#a87123", soft: "#f7edda" },
-          { name: "系统 / 结算", sub: "SETTLEMENT", color: "#407761", soft: "#e5f0ea" }
-        ],
-        stages: ["提需求", "找货源", "报价", "撮合", "采购确认", "供方确认", "交付", "验收", "结算"],
-        nodes: [
-          { lane: 0, col: 1, title: "提出找货需求", sub: "机型、成色、数量" },
-          { lane: 1, col: 2, title: "搜索货源池", sub: "匹配供货方与库存" },
-          { lane: 2, col: 3, title: "提交报价", sub: "设备、票据与价格" },
-          { lane: 1, col: 4, title: "撮合与报价", sub: "形成采购方案" },
-          { lane: 0, col: 5, title: "确认采购", sub: "生成采购单" },
-          { lane: 2, col: 6, title: "供方确认", sub: "价格与交付", kind: "decision" },
-          { lane: 2, col: 7, title: "发货 / 收货", sub: "供货方与苏宁交接" },
-          { lane: 0, col: 8, title: "到货复检", sub: "核对设备与报告", kind: "decision" },
-          { lane: 3, col: 9, title: "入库与结算", sub: "复检通过后执行", kind: "final" }
-        ],
-        branches: [
-          { title: "供货确认", code: "SUPPLY", yes: ["备货发货", "锁定设备身份与交付时间"], no: ["释放占位 → 继续匹配", "不生成正式履约交接"] },
-          { title: "到货验收", code: "RECEIVING", yes: ["ERP 入库 → 销售 → 结算", "按验收结果完成结算"], no: ["退回 / 换货 / 责任认定", "结算挂起并追溯"] }
-        ]
-      }
-    };
-
-    function escapeSvg(value) {
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-
-    function renderSwimlane(flowKey) {
-      const flow = swimlaneFlows[flowKey];
-      const width = 1360;
-      const laneLabelWidth = 158;
-      const stageStart = laneLabelWidth + 10;
-      const stageEnd = width - 18;
-      const stageWidth = (stageEnd - stageStart) / flow.stages.length;
-      const laneTop = 88;
-      const laneHeight = 112;
-      const laneGap = 8;
-      const height = laneTop + flow.lanes.length * (laneHeight + laneGap) + 22;
-      const centers = flow.stages.map((_, index) => stageStart + stageWidth * (index + 0.5));
-      const laneCenters = flow.lanes.map((_, index) => laneTop + index * (laneHeight + laneGap) + laneHeight / 2);
-      const nodeWidth = Math.min(112, stageWidth - 18);
-      const nodeHeight = 64;
-      const markerId = `swimlane-arrow-${flowKey}`;
-      const rects = [];
-
-      let svg = `<defs>
-        <marker id="${markerId}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10Z" fill="${flow.accent}"/>
-        </marker>
-      </defs>`;
-
-      flow.stages.forEach((stage, index) => {
-        const x = stageStart + stageWidth * index;
-        svg += `<line x1="${x}" y1="66" x2="${x}" y2="${height - 18}" stroke="rgba(82,96,113,.09)"/>`;
-        svg += `<text class="swimlane-stage-no" x="${centers[index]}" y="30">${String(index + 1).padStart(2, "0")}</text>`;
-        svg += `<text class="swimlane-stage-title" x="${centers[index]}" y="52">${escapeSvg(stage)}</text>`;
-      });
-
-      flow.lanes.forEach((lane, index) => {
-        const y = laneTop + index * (laneHeight + laneGap);
-        svg += `<rect x="0" y="${y}" width="${width - 12}" height="${laneHeight}" rx="14" fill="${index % 2 ? "rgba(250,247,240,.95)" : "rgba(255,254,250,.9)"}" stroke="rgba(221,216,206,.9)"/>`;
-        svg += `<rect x="0" y="${y}" width="8" height="${laneHeight}" rx="4" fill="${lane.color}"/>`;
-        svg += `<text class="swimlane-lane-label" x="24" y="${y + 48}">${escapeSvg(lane.name)}</text>`;
-        svg += `<text class="swimlane-lane-sub" x="24" y="${y + 67}">${escapeSvg(lane.sub)}</text>`;
-      });
-
-      flow.nodes.forEach((node, index) => {
-        const x = centers[node.col - 1];
-        const y = laneCenters[node.lane];
-        rects[index] = {
-          cx: x,
-          cy: y,
-          left: x - nodeWidth / 2,
-          right: x + nodeWidth / 2,
-          top: y - nodeHeight / 2,
-          bottom: y + nodeHeight / 2
-        };
-      });
-
-      // Bridge only the carried segment of a cross-lane connector, so the line
-      // passes through the gap rather than covering unrelated node text.
-      for (let index = 1; index < flow.nodes.length; index += 1) {
-        const previous = flow.nodes[index - 1];
-        const current = flow.nodes[index];
-        if (previous.lane === current.lane) continue;
-
-        const fromX = rects[index - 1].right;
-        const toX = rects[index].left;
-        const top = Math.min(rects[index - 1].cy, rects[index].cy);
-        const bottom = Math.max(rects[index - 1].cy, rects[index].cy);
-        svg += `<rect class="swimlane-underlay" x="${fromX + 1}" y="${top + 1}" width="${Math.max(0, toX - fromX - 2)}" height="${Math.max(0, bottom - top - 2)}" rx="3"/>`;
-      }
-
-      for (let index = 1; index < flow.nodes.length; index += 1) {
-        const from = rects[index - 1];
-        const to = rects[index];
-        const midX = (from.right + to.left) / 2;
-        let path;
-        if (Math.abs(from.cy - to.cy) < 1) {
-          path = `M ${from.right} ${from.cy} H ${to.left}`;
-        } else {
-          path = `M ${from.right} ${from.cy} H ${midX} V ${to.cy} H ${to.left}`;
-        }
-        svg += `<path class="swimlane-edge" d="${path}" marker-end="url(#${markerId})"/>`;
-      }
-
-      flow.nodes.forEach((node, index) => {
-        const rect = rects[index];
-        const lane = flow.lanes[node.lane];
-        const kindClass = node.kind ? node.kind : "";
-        const stroke = node.kind === "decision" ? "#a87123" : node.kind === "final" ? "#407761" : lane.color;
-        const titleLines = node.title.split("\n");
-        const titleY = rect.cy - (titleLines.length > 1 ? 1 : 1);
-        svg += `<g class="swimlane-node ${kindClass}" style="--node-color:${stroke}">`;
-        if (node.kind === "decision") {
-          svg += `<polygon class="swimlane-node-box" points="${rect.cx},${rect.top} ${rect.right},${rect.cy} ${rect.cx},${rect.bottom} ${rect.left},${rect.cy}"/>`;
-        } else {
-          svg += `<rect class="swimlane-node-box" x="${rect.left}" y="${rect.top}" width="${nodeWidth}" height="${nodeHeight}" rx="11"/>`;
-        }
-        if (titleLines.length > 1) {
-          svg += `<text class="swimlane-node-title" x="${rect.cx}" y="${titleY - 4}"><tspan x="${rect.cx}" dy="0">${escapeSvg(titleLines[0])}</tspan><tspan x="${rect.cx}" dy="14">${escapeSvg(titleLines[1])}</tspan></text>`;
-        } else {
-          svg += `<text class="swimlane-node-title" x="${rect.cx}" y="${titleY}">${escapeSvg(node.title)}</text>`;
-        }
-        svg += `<text class="swimlane-node-sub" x="${rect.cx}" y="${rect.cy + 17}">${escapeSvg(node.sub)}</text>`;
-        svg += "</g>";
-      });
-
-      return `<svg class="swimlane-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeSvg(flowKey)} 四泳道业务流程">${svg}</svg>`;
-    }
-
-    function renderBranchRow(flow) {
-      const row = document.createElement("div");
-      row.className = "swimlane-branch-row";
-      flow.branches.forEach((branch) => {
-        const card = document.createElement("article");
-        card.className = "swimlane-branch";
-        card.innerHTML = `
-          <div class="swimlane-branch-head"><strong>${escapeSvg(branch.title)}</strong><span>${escapeSvg(branch.code)}</span></div>
-          <div class="swimlane-outcomes">
-            <div class="swimlane-outcome" style="--outcome-color:#407761"><b>是 / 通过</b><strong>${escapeSvg(branch.yes[0])}</strong><p>${escapeSvg(branch.yes[1])}</p></div>
-            <div class="swimlane-outcome" style="--outcome-color:#a24e37"><b>否 / 异常</b><strong>${escapeSvg(branch.no[0])}</strong><p>${escapeSvg(branch.no[1])}</p></div>
-          </div>`;
-        row.appendChild(card);
-      });
-      return row;
-    }
-
-    function renderAllSwimlanes() {
-      document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
-        const flowKey = panel.id.replace("panel-", "");
-        const flow = swimlaneFlows[flowKey];
-        const card = panel.querySelector(".flow-card");
-        if (!flow || !card) return;
-
-        card.classList.add("is-swimlane");
-        const scroll = document.createElement("div");
-        scroll.className = "swimlane-scroll";
-        scroll.innerHTML = renderSwimlane(flowKey);
-        const hint = document.createElement("div");
-        hint.className = "swimlane-hint";
-        hint.textContent = "泳道图可左右滑动查看完整阶段";
-        card.insertBefore(scroll, card.querySelector(".route-scroll"));
-        card.insertBefore(renderBranchRow(flow), card.querySelector(".route-scroll"));
-        card.insertBefore(hint, card.querySelector(".route-scroll"));
-      });
-    }
-
-    renderAllSwimlanes();
-
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = [...document.querySelectorAll('[role="tabpanel"]')];
     const tabKeys = new Set(tabs.map((tab) => tab.id.replace("tab-", "")));
+    const toggle = document.getElementById("toggle-preview");
 
     function activateTab(tab, options = {}) {
       const { focus = false, updateHash = true } = options;
-
       tabs.forEach((item) => {
         const selected = item === tab;
         item.setAttribute("aria-selected", String(selected));
         item.tabIndex = selected ? 0 : -1;
       });
-
       panels.forEach((panel) => {
         panel.hidden = panel.id !== tab.getAttribute("aria-controls");
       });
-
       if (focus) tab.focus();
-
-      if (updateHash) {
-        history.replaceState(null, "", `#${tab.id.replace("tab-", "")}`);
-      }
+      if (updateHash) history.replaceState(null, "", `#${tab.id.replace("tab-", "")}`);
     }
 
-    function activateFromHash() {
-      const key = location.hash.replace("#", "");
-      if (!tabKeys.has(key)) return;
-      const tab = document.getElementById(`tab-${key}`);
-      if (tab) activateTab(tab, { updateHash: false });
-    }
-
-    tabs.forEach((tab, index) => {
+    tabs.forEach((tab) => {
       tab.addEventListener("click", () => activateTab(tab));
       tab.addEventListener("keydown", (event) => {
         if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
         event.preventDefault();
-
-        let nextIndex = index;
-        if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
-        if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-        if (event.key === "Home") nextIndex = 0;
-        if (event.key === "End") nextIndex = tabs.length - 1;
-        activateTab(tabs[nextIndex], { focus: true });
+        const index = tabs.indexOf(tab);
+        const next = event.key === "Home"
+          ? tabs[0]
+          : event.key === "End"
+            ? tabs[tabs.length - 1]
+            : tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        activateTab(next, { focus: true });
       });
     });
 
-    document.querySelectorAll("[data-print]").forEach((button) => {
-      button.addEventListener("click", () => window.print());
+    toggle?.addEventListener("click", () => {
+      const activePanel = panels.find((panel) => !panel.hidden);
+      activePanel?.querySelectorAll(".diagram-scroll").forEach((node) => node.classList.toggle("preview"));
+      toggle.textContent = activePanel?.querySelector(".diagram-scroll.preview")
+        ? "适配页面"
+        : "放大查看";
     });
 
-    function updateProgress() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
-      document.getElementById("progress").style.width = `${Math.min(progress, 100)}%`;
+    function activateFromHash() {
+      const key = location.hash.replace("#", "").replace(/^tab-/, "");
+      if (!tabKeys.has(key)) return;
+      activateTab(document.getElementById(`tab-${key}`), { updateHash: false });
     }
 
-    window.addEventListener("scroll", updateProgress, { passive: true });
     window.addEventListener("hashchange", activateFromHash);
     activateFromHash();
-    updateProgress();
+    window.setTimeout(activateFromHash, 0);
   </script>
 </body>
 </html>
