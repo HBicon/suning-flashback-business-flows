@@ -211,9 +211,30 @@
     }
 
     .mode-card:focus-visible,
-    .decision-toggle:focus-visible {
+    .decision-toggle:focus-visible,
+    .hero-link:focus-visible {
       outline: 3px solid rgba(49, 95, 139, 0.35);
       outline-offset: 3px;
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 6px 12px;
+      border: 1px solid rgba(221, 96, 57, 0.35);
+      border-radius: 999px;
+      color: #9f462d;
+      background: #fff6f0;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-link:hover {
+      border-color: var(--sun);
+      color: var(--sun);
+      background: #fff;
     }
 
     .mode-index {
@@ -909,6 +930,7 @@
         <span>概念稿</span>
         <span>基于 2026.12.08 会议纪要</span>
         <span>回收 × 优品销售</span>
+        <a class="hero-link" href="./flows/">查看合作全景流程 ↗</a>
       </div>
     </header>
 
