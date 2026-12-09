@@ -762,6 +762,207 @@
       background: #fbfaf6;
     }
 
+    .flow-card.is-swimlane .route-scroll,
+    .flow-card.is-swimlane .decision-grid {
+      display: none;
+    }
+
+    .swimlane-scroll {
+      overflow-x: auto;
+      padding: 16px 16px 10px;
+      background:
+        linear-gradient(rgba(38, 100, 142, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 100, 142, 0.025) 1px, transparent 1px),
+        #fbfaf6;
+      background-size: 24px 24px;
+      scrollbar-color: var(--accent) transparent;
+    }
+
+    .swimlane-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .swimlane-scroll::-webkit-scrollbar-thumb {
+      border: 2px solid #fbfaf6;
+      border-radius: 99px;
+      background: var(--accent);
+    }
+
+    .swimlane-svg {
+      display: block;
+      width: max(1120px, 100%);
+      height: auto;
+      font-family: var(--sans);
+    }
+
+    .swimlane-svg text {
+      user-select: none;
+    }
+
+    .swimlane-stage-title {
+      fill: var(--ink-3);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-anchor: middle;
+    }
+
+    .swimlane-stage-no {
+      fill: var(--accent);
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+
+    .swimlane-lane-label {
+      fill: var(--ink);
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .swimlane-lane-sub {
+      fill: var(--ink-3);
+      font-size: 8px;
+      letter-spacing: 0.08em;
+    }
+
+    .swimlane-node-title {
+      fill: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+
+    .swimlane-node-sub {
+      fill: var(--ink-3);
+      font-size: 8px;
+      text-anchor: middle;
+    }
+
+    .swimlane-node-box {
+      fill: var(--surface);
+      stroke: var(--node-color);
+      stroke-width: 1.4;
+      filter: drop-shadow(0 5px 9px rgba(24, 34, 51, 0.05));
+    }
+
+    .swimlane-underlay {
+      fill: var(--surface);
+      fill-opacity: 0.94;
+    }
+
+    .swimlane-node.decision .swimlane-node-box {
+      fill: var(--gold-soft);
+      stroke: var(--gold);
+    }
+
+    .swimlane-node.final .swimlane-node-box {
+      fill: var(--green-soft);
+      stroke: var(--green);
+    }
+
+    .swimlane-node.system .swimlane-node-box {
+      fill: var(--violet-soft);
+      stroke: var(--violet);
+    }
+
+    .swimlane-edge {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+    }
+
+    .swimlane-arrow-head {
+      fill: var(--accent);
+    }
+
+    .swimlane-branch-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 16px 16px;
+      background: #fbfaf6;
+    }
+
+    .swimlane-branch {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+
+    .swimlane-branch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .swimlane-branch-head strong {
+      font-size: 11px;
+    }
+
+    .swimlane-branch-head span {
+      color: var(--gold);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+    }
+
+    .swimlane-outcomes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .swimlane-outcome {
+      min-height: 63px;
+      padding: 9px 10px;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .swimlane-outcome b {
+      display: inline-block;
+      margin-bottom: 4px;
+      color: var(--outcome-color);
+      font-size: 8px;
+    }
+
+    .swimlane-outcome strong {
+      display: block;
+      font-size: 10px;
+    }
+
+    .swimlane-outcome p {
+      margin: 2px 0 0;
+      color: var(--ink-3);
+      font-size: 8px;
+      line-height: 1.4;
+    }
+
+    .swimlane-hint {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      min-height: 30px;
+      padding: 5px 15px;
+      border-top: 1px solid var(--line-2);
+      color: var(--ink-3);
+      background: var(--surface);
+      font-size: 8px;
+    }
+
+    .swimlane-hint::before {
+      content: "↔";
+      color: var(--accent);
+      font-size: 11px;
+    }
+
     .fork {
       padding: 17px;
       border: 1px solid var(--line);
@@ -1223,6 +1424,19 @@
         padding: 0 14px 14px;
       }
 
+      .swimlane-branch-row {
+        grid-template-columns: 1fr;
+        padding: 0 12px 12px;
+      }
+
+      .swimlane-outcomes {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .swimlane-svg {
+        width: 1120px;
+      }
+
       .role-grid {
         grid-template-columns: 1fr 1fr;
       }
@@ -1326,10 +1540,10 @@
       <div class="hero-copy">
         <div class="eyebrow">苏宁 × 闪回 · 二手优品合作</div>
         <h1 id="page-title">四条业务线<br>一张<span>清晰的图</span></h1>
-        <p class="hero-lead">线上回收、门店回收、平台拍货和找货帮买分别成图。每个流程只保留一条主线与必要分支，使用统一方向、统一节点和短连线表达。</p>
+        <p class="hero-lead">线上回收、门店回收、平台拍货和找货帮买分别成图。每张图固定四个角色泳道，按阶段从左到右推进，跨角色只使用直角交接线。</p>
         <div class="hero-tags">
           <span>4 套独立流程</span>
-          <span>水平主线</span>
+          <span>四角色泳道</span>
           <span>判断分支下沉</span>
           <span>移动端自动纵向</span>
         </div>
@@ -1409,7 +1623,7 @@
 
         <div class="flow-card">
           <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>线上回收主线</strong><span>8 个步骤，顺序从左到右</span></div>
+            <div class="flow-title"><i></i><strong>线上回收泳道</strong><span>4 个角色，按阶段从左到右</span></div>
             <div class="flow-legend">
               <span><i></i>主流程</span>
               <span><i class="branch"></i>判断</span>
@@ -1531,7 +1745,7 @@
 
         <div class="flow-card">
           <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>门店回收主线</strong><span>门店受理 → 检测分流 → 成交 / 优品</span></div>
+            <div class="flow-title"><i></i><strong>门店回收泳道</strong><span>门店受理 → 检测分流 → 成交 / 优品</span></div>
             <div class="flow-legend">
               <span><i></i>主流程</span>
               <span><i class="branch"></i>检测分流</span>
@@ -1653,7 +1867,7 @@
 
         <div class="flow-card">
           <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>平台拍货主线</strong><span>已有库存 → 竞拍 → 验收 → 销售</span></div>
+            <div class="flow-title"><i></i><strong>平台拍货泳道</strong><span>已有库存 → 竞拍 → 验收 → 销售</span></div>
             <div class="flow-legend">
               <span><i></i>主流程</span>
               <span><i class="branch"></i>验收判断</span>
@@ -1775,7 +1989,7 @@
 
         <div class="flow-card">
           <div class="flow-toolbar">
-            <div class="flow-title"><i></i><strong>找货帮买主线</strong><span>提需求 → 找货源 → 采购 → 复检结算</span></div>
+            <div class="flow-title"><i></i><strong>找货帮买泳道</strong><span>提需求 → 找货源 → 采购 → 复检结算</span></div>
             <div class="flow-legend">
               <span><i></i>主流程</span>
               <span><i class="branch"></i>确认 / 验收</span>
@@ -1899,8 +2113,8 @@
 
     <section class="closing">
       <div>
-        <h2>线上、门店、拍货、帮买：四条流程已经完全拆开</h2>
-        <p>每条流程保留一条从左到右的主线，判断与异常在下方独立展开；所有角色都在节点中显式标注。</p>
+        <h2>线上、门店、拍货、帮买：四条流程分泳道呈现</h2>
+        <p>每条流程固定角色泳道，按阶段从左到右推进；判断与异常在下方独立展开，跨角色只走直角交接线。</p>
       </div>
       <a href="#top">回到顶部 ↑</a>
     </section>
@@ -1912,6 +2126,258 @@
   </main>
 
   <script>
+    const swimlaneFlows = {
+      online: {
+        accent: "#df603e",
+        lanes: [
+          { name: "回收用户", sub: "CUSTOMER", color: "#df603e", soft: "#fbe9e2" },
+          { name: "苏宁 / BOSS", sub: "CHANNEL", color: "#26648e", soft: "#e5eef5" },
+          { name: "物流 / 仓库", sub: "LOGISTICS", color: "#75618e", soft: "#eee9f4" },
+          { name: "闪回", sub: "INSPECTION", color: "#407761", soft: "#e5f0ea" }
+        ],
+        stages: ["估价", "下单", "接单", "取件", "到仓", "检测", "成交判断", "处理结果"],
+        nodes: [
+          { lane: 0, col: 1, title: "机型估价", sub: "提交设备基础信息" },
+          { lane: 0, col: 2, title: "下单", sub: "选择邮寄回收" },
+          { lane: 1, col: 3, title: "接收订单", sub: "苏宁系统 / BOSS" },
+          { lane: 2, col: 4, title: "快递取件", sub: "记录物流单号" },
+          { lane: 2, col: 5, title: "收货拆包", sub: "核对设备与配件" },
+          { lane: 3, col: 6, title: "检测入库", sub: "输出最终报价依据" },
+          { lane: 3, col: 7, title: "是否成交", sub: "接受 / 不接受", kind: "decision" },
+          { lane: 1, col: 8, title: "采购 / 退货", sub: "优品采购；未成交退回", kind: "final" }
+        ],
+        branches: [
+          { title: "成交判断", code: "DEAL", yes: ["顾客收款 + 隐私清除", "成交后进入优品判断"], no: ["退货处理单 → 退回顾客", "保留检测和退货记录"] },
+          { title: "品质判断", code: "QUALITY", yes: ["苏宁采购 → ERP", "进入苏宁销售链路"], no: ["闪回兜底", "进入非优品处理渠道"] }
+        ]
+      },
+      store: {
+        accent: "#407761",
+        lanes: [
+          { name: "门店 / 顾客", sub: "STORE", color: "#407761", soft: "#e5f0ea" },
+          { name: "苏宁 / BOSS", sub: "SYSTEM", color: "#26648e", soft: "#e5eef5" },
+          { name: "TOC / 回收商", sub: "INSPECTION", color: "#a87123", soft: "#f7edda" },
+          { name: "成交 / 优品流转", sub: "OUTCOME", color: "#75618e", soft: "#eee9f4" }
+        ],
+        stages: ["受理", "估价", "提交", "检测判断", "检测报价", "品质判断", "分流", "完成"],
+        nodes: [
+          { lane: 0, col: 1, title: "以旧换新", sub: "顾客到店受理" },
+          { lane: 0, col: 2, title: "估价与拍照", sub: "上传设备图片" },
+          { lane: 1, col: 3, title: "提交订单", sub: "苏宁 / BOSS 接单" },
+          { lane: 1, col: 4, title: "门店可检？", sub: "是 / 否", kind: "decision" },
+          { lane: 2, col: 5, title: "检测报价", sub: "TOC 或回收商报价", kind: "system" },
+          { lane: 2, col: 6, title: "是否优品", sub: "按检测标准判断", kind: "decision" },
+          { lane: 3, col: 7, title: "成交 / 通知", sub: "非优成交；优品通知" },
+          { lane: 3, col: 8, title: "付款 / 入库", sub: "旧机付款或采购流转", kind: "final" }
+        ],
+        branches: [
+          { title: "检测能力分流", code: "INSPECTION", yes: ["TOC 质检", "门店完成检测与品质判断"], no: ["回收商接单 → 报价", "一口价或多回收商竞价"] },
+          { title: "品质与成交分流", code: "OUTCOME", yes: ["优品通知 → 自留 / 发货", "进入优品后续质检"], no: ["确认成交 → 活动 → 付款", "完成非优品回收交易"] }
+        ]
+      },
+      auction: {
+        accent: "#26648e",
+        lanes: [
+          { name: "闪回平台", sub: "SUPPLY", color: "#407761", soft: "#e5f0ea" },
+          { name: "苏宁采购", sub: "BUYER", color: "#26648e", soft: "#e5eef5" },
+          { name: "仓配物流", sub: "FULFILLMENT", color: "#a87123", soft: "#f7edda" },
+          { name: "系统 / 财务", sub: "SETTLEMENT", color: "#75618e", soft: "#eee9f4" }
+        ],
+        stages: ["备货", "上架", "选品", "竞拍", "锁货", "支付", "发货", "验收", "入库"],
+        nodes: [
+          { lane: 0, col: 1, title: "组织货源", sub: "检测分级与清数据" },
+          { lane: 0, col: 2, title: "发布 SKU", sub: "库存与检测报告" },
+          { lane: 1, col: 3, title: "筛选货源", sub: "机型、成色、价格" },
+          { lane: 1, col: 4, title: "竞拍 / 下单", sub: "苏宁参与平台交易" },
+          { lane: 3, col: 5, title: "锁定库存", sub: "生成 B2B 采购单", kind: "system" },
+          { lane: 3, col: 6, title: "支付 / 开票", sub: "货权触发待确认" },
+          { lane: 2, col: 7, title: "备货发货", sub: "拣选、出库与交接" },
+          { lane: 1, col: 8, title: "到货验收", sub: "核对设备与报告", kind: "decision" },
+          { lane: 1, col: 9, title: "ERP 入库销售", sub: "形成可售库存", kind: "final" }
+        ],
+        branches: [
+          { title: "验收结果", code: "ACCEPTANCE", yes: ["ERP 入库 → 上架销售", "苏宁承接终端售后"], no: ["差异协查 → 退回 / 补发", "按运输或货源责任处理"] },
+          { title: "交易异常", code: "EXCEPTION", yes: ["进入履约发货", "支付与库存锁保持一致"], no: ["释放锁货 → 继续找货", "未中标或支付超时结束"] }
+        ]
+      },
+      buy: {
+        accent: "#75618e",
+        lanes: [
+          { name: "苏宁采购", sub: "DEMAND", color: "#26648e", soft: "#e5eef5" },
+          { name: "闪回平台", sub: "SOURCING", color: "#75618e", soft: "#eee9f4" },
+          { name: "供货方", sub: "SUPPLIER", color: "#a87123", soft: "#f7edda" },
+          { name: "系统 / 结算", sub: "SETTLEMENT", color: "#407761", soft: "#e5f0ea" }
+        ],
+        stages: ["提需求", "找货源", "报价", "撮合", "采购确认", "供方确认", "交付", "验收", "结算"],
+        nodes: [
+          { lane: 0, col: 1, title: "提出找货需求", sub: "机型、成色、数量" },
+          { lane: 1, col: 2, title: "搜索货源池", sub: "匹配供货方与库存" },
+          { lane: 2, col: 3, title: "提交报价", sub: "设备、票据与价格" },
+          { lane: 1, col: 4, title: "撮合与报价", sub: "形成采购方案" },
+          { lane: 0, col: 5, title: "确认采购", sub: "生成采购单" },
+          { lane: 2, col: 6, title: "供方确认", sub: "价格与交付", kind: "decision" },
+          { lane: 2, col: 7, title: "发货 / 收货", sub: "供货方与苏宁交接" },
+          { lane: 0, col: 8, title: "到货复检", sub: "核对设备与报告", kind: "decision" },
+          { lane: 3, col: 9, title: "入库与结算", sub: "复检通过后执行", kind: "final" }
+        ],
+        branches: [
+          { title: "供货确认", code: "SUPPLY", yes: ["备货发货", "锁定设备身份与交付时间"], no: ["释放占位 → 继续匹配", "不生成正式履约交接"] },
+          { title: "到货验收", code: "RECEIVING", yes: ["ERP 入库 → 销售 → 结算", "按验收结果完成结算"], no: ["退回 / 换货 / 责任认定", "结算挂起并追溯"] }
+        ]
+      }
+    };
+
+    function escapeSvg(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderSwimlane(flowKey) {
+      const flow = swimlaneFlows[flowKey];
+      const width = 1360;
+      const laneLabelWidth = 158;
+      const stageStart = laneLabelWidth + 10;
+      const stageEnd = width - 18;
+      const stageWidth = (stageEnd - stageStart) / flow.stages.length;
+      const laneTop = 88;
+      const laneHeight = 112;
+      const laneGap = 8;
+      const height = laneTop + flow.lanes.length * (laneHeight + laneGap) + 22;
+      const centers = flow.stages.map((_, index) => stageStart + stageWidth * (index + 0.5));
+      const laneCenters = flow.lanes.map((_, index) => laneTop + index * (laneHeight + laneGap) + laneHeight / 2);
+      const nodeWidth = Math.min(112, stageWidth - 18);
+      const nodeHeight = 64;
+      const markerId = `swimlane-arrow-${flowKey}`;
+      const rects = [];
+
+      let svg = `<defs>
+        <marker id="${markerId}" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10Z" fill="${flow.accent}"/>
+        </marker>
+      </defs>`;
+
+      flow.stages.forEach((stage, index) => {
+        const x = stageStart + stageWidth * index;
+        svg += `<line x1="${x}" y1="66" x2="${x}" y2="${height - 18}" stroke="rgba(82,96,113,.09)"/>`;
+        svg += `<text class="swimlane-stage-no" x="${centers[index]}" y="30">${String(index + 1).padStart(2, "0")}</text>`;
+        svg += `<text class="swimlane-stage-title" x="${centers[index]}" y="52">${escapeSvg(stage)}</text>`;
+      });
+
+      flow.lanes.forEach((lane, index) => {
+        const y = laneTop + index * (laneHeight + laneGap);
+        svg += `<rect x="0" y="${y}" width="${width - 12}" height="${laneHeight}" rx="14" fill="${index % 2 ? "rgba(250,247,240,.95)" : "rgba(255,254,250,.9)"}" stroke="rgba(221,216,206,.9)"/>`;
+        svg += `<rect x="0" y="${y}" width="8" height="${laneHeight}" rx="4" fill="${lane.color}"/>`;
+        svg += `<text class="swimlane-lane-label" x="24" y="${y + 48}">${escapeSvg(lane.name)}</text>`;
+        svg += `<text class="swimlane-lane-sub" x="24" y="${y + 67}">${escapeSvg(lane.sub)}</text>`;
+      });
+
+      flow.nodes.forEach((node, index) => {
+        const x = centers[node.col - 1];
+        const y = laneCenters[node.lane];
+        rects[index] = {
+          cx: x,
+          cy: y,
+          left: x - nodeWidth / 2,
+          right: x + nodeWidth / 2,
+          top: y - nodeHeight / 2,
+          bottom: y + nodeHeight / 2
+        };
+      });
+
+      // Bridge only the carried segment of a cross-lane connector, so the line
+      // passes through the gap rather than covering unrelated node text.
+      for (let index = 1; index < flow.nodes.length; index += 1) {
+        const previous = flow.nodes[index - 1];
+        const current = flow.nodes[index];
+        if (previous.lane === current.lane) continue;
+
+        const fromX = rects[index - 1].right;
+        const toX = rects[index].left;
+        const top = Math.min(rects[index - 1].cy, rects[index].cy);
+        const bottom = Math.max(rects[index - 1].cy, rects[index].cy);
+        svg += `<rect class="swimlane-underlay" x="${fromX + 1}" y="${top + 1}" width="${Math.max(0, toX - fromX - 2)}" height="${Math.max(0, bottom - top - 2)}" rx="3"/>`;
+      }
+
+      for (let index = 1; index < flow.nodes.length; index += 1) {
+        const from = rects[index - 1];
+        const to = rects[index];
+        const midX = (from.right + to.left) / 2;
+        let path;
+        if (Math.abs(from.cy - to.cy) < 1) {
+          path = `M ${from.right} ${from.cy} H ${to.left}`;
+        } else {
+          path = `M ${from.right} ${from.cy} H ${midX} V ${to.cy} H ${to.left}`;
+        }
+        svg += `<path class="swimlane-edge" d="${path}" marker-end="url(#${markerId})"/>`;
+      }
+
+      flow.nodes.forEach((node, index) => {
+        const rect = rects[index];
+        const lane = flow.lanes[node.lane];
+        const kindClass = node.kind ? node.kind : "";
+        const stroke = node.kind === "decision" ? "#a87123" : node.kind === "final" ? "#407761" : lane.color;
+        const titleLines = node.title.split("\n");
+        const titleY = rect.cy - (titleLines.length > 1 ? 1 : 1);
+        svg += `<g class="swimlane-node ${kindClass}" style="--node-color:${stroke}">`;
+        if (node.kind === "decision") {
+          svg += `<polygon class="swimlane-node-box" points="${rect.cx},${rect.top} ${rect.right},${rect.cy} ${rect.cx},${rect.bottom} ${rect.left},${rect.cy}"/>`;
+        } else {
+          svg += `<rect class="swimlane-node-box" x="${rect.left}" y="${rect.top}" width="${nodeWidth}" height="${nodeHeight}" rx="11"/>`;
+        }
+        if (titleLines.length > 1) {
+          svg += `<text class="swimlane-node-title" x="${rect.cx}" y="${titleY - 4}"><tspan x="${rect.cx}" dy="0">${escapeSvg(titleLines[0])}</tspan><tspan x="${rect.cx}" dy="14">${escapeSvg(titleLines[1])}</tspan></text>`;
+        } else {
+          svg += `<text class="swimlane-node-title" x="${rect.cx}" y="${titleY}">${escapeSvg(node.title)}</text>`;
+        }
+        svg += `<text class="swimlane-node-sub" x="${rect.cx}" y="${rect.cy + 17}">${escapeSvg(node.sub)}</text>`;
+        svg += "</g>";
+      });
+
+      return `<svg class="swimlane-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeSvg(flowKey)} 四泳道业务流程">${svg}</svg>`;
+    }
+
+    function renderBranchRow(flow) {
+      const row = document.createElement("div");
+      row.className = "swimlane-branch-row";
+      flow.branches.forEach((branch) => {
+        const card = document.createElement("article");
+        card.className = "swimlane-branch";
+        card.innerHTML = `
+          <div class="swimlane-branch-head"><strong>${escapeSvg(branch.title)}</strong><span>${escapeSvg(branch.code)}</span></div>
+          <div class="swimlane-outcomes">
+            <div class="swimlane-outcome" style="--outcome-color:#407761"><b>是 / 通过</b><strong>${escapeSvg(branch.yes[0])}</strong><p>${escapeSvg(branch.yes[1])}</p></div>
+            <div class="swimlane-outcome" style="--outcome-color:#a24e37"><b>否 / 异常</b><strong>${escapeSvg(branch.no[0])}</strong><p>${escapeSvg(branch.no[1])}</p></div>
+          </div>`;
+        row.appendChild(card);
+      });
+      return row;
+    }
+
+    function renderAllSwimlanes() {
+      document.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+        const flowKey = panel.id.replace("panel-", "");
+        const flow = swimlaneFlows[flowKey];
+        const card = panel.querySelector(".flow-card");
+        if (!flow || !card) return;
+
+        card.classList.add("is-swimlane");
+        const scroll = document.createElement("div");
+        scroll.className = "swimlane-scroll";
+        scroll.innerHTML = renderSwimlane(flowKey);
+        const hint = document.createElement("div");
+        hint.className = "swimlane-hint";
+        hint.textContent = "泳道图可左右滑动查看完整阶段";
+        card.insertBefore(scroll, card.querySelector(".route-scroll"));
+        card.insertBefore(renderBranchRow(flow), card.querySelector(".route-scroll"));
+        card.insertBefore(hint, card.querySelector(".route-scroll"));
+      });
+    }
+
+    renderAllSwimlanes();
+
     const tabs = [...document.querySelectorAll('[role="tab"]')];
     const panels = [...document.querySelectorAll('[role="tabpanel"]')];
     const tabKeys = new Set(tabs.map((tab) => tab.id.replace("tab-", "")));
