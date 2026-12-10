@@ -516,6 +516,10 @@
 
     .finance-table .buyer { font-weight: 700; }
     .finance-table .emphasis { color: #274e72; font-weight: 700; }
+    .finance-table .fund-plan {
+      vertical-align: middle;
+      background: #fbfcfe;
+    }
 
     footer {
       display: flex;
@@ -754,7 +758,7 @@
               <td class="buyer">苏宁</td>
               <td>1、谁收货：建议闪回（涉及到议价环节）<br>2、快递费、检测费如何结算</td>
               <td>1）苏宁支付给顾客</td>
-              <td>
+              <td class="fund-plan" rowspan="4">
                 一：苏宁支付给顾客<br>
                 方案1）苏宁直接支付顾客，闪回调苏宁接口<br>
                 方案2）苏宁开通回收通，闪回系统直接从苏宁支付给顾客<br>
@@ -768,7 +772,6 @@
               <td class="buyer">闪回成交</td>
               <td>1、谁收货：建议闪回（涉及到议价环节）<br>2、快递费、检测费如何结算<br>3、闪回结算给苏宁的结算规则</td>
               <td>1）苏宁支付给顾客<br>2）闪回支付给苏宁 苏宁给闪回开票</td>
-              <td></td>
             </tr>
             <tr>
               <td class="group" rowspan="2">门店</td>
@@ -776,14 +779,12 @@
               <td class="buyer">苏宁</td>
               <td>1、直接到苏宁仓<br>2、门店佣金及店员奖励结算方式<br>3、闪回存在店员提现费用<br>4、仓库收货—检测—入库的环节谁处理？</td>
               <td>1）苏宁支付给顾客</td>
-              <td></td>
             </tr>
             <tr>
               <td class="emphasis">门店-门店检测-非优品</td>
               <td class="buyer">闪回成交</td>
               <td>1、快递费：闪回到付？<br>2、闪回结算给苏宁的结算规则<br>3、门店佣金及店员奖励结算方式<br>4、闪回存在店员提现费用</td>
               <td>1）苏宁支付给顾客<br>2）闪回支付给苏宁 苏宁给闪回开票</td>
-              <td></td>
             </tr>
             <tr>
               <td class="group">优品采购</td>
