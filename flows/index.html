@@ -377,7 +377,7 @@
 
     .diagram-scroll {
       min-width: 0;
-      overflow-x: auto;
+      overflow-x: hidden;
       padding: 20px;
       background:
         linear-gradient(90deg, rgba(244, 247, 250, .6) 1px, transparent 1px),
@@ -390,18 +390,79 @@
       display: block;
       width: 100%;
       max-width: 100%;
-      min-width: 900px;
+      min-width: 0;
       height: auto;
+      cursor: zoom-in;
     }
 
     .diagram-scroll.overview-display img {
-      max-width: none;
-      min-width: 2000px;
-      width: 2000px;
+      max-width: 100%;
+      min-width: 0;
+      width: 100%;
     }
 
     .flow-block .diagram-scroll img {
       min-width: 0;
+    }
+
+    .diagram-lightbox {
+      position: fixed;
+      z-index: 100;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      border: 0;
+      background: rgba(7, 18, 29, .9);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .diagram-lightbox[open] {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .diagram-lightbox::backdrop {
+      background: transparent;
+    }
+
+    .diagram-lightbox-inner {
+      position: relative;
+      width: fit-content;
+      max-width: calc(100vw - 64px);
+      max-height: calc(100vh - 64px);
+      padding: 22px;
+      overflow: auto;
+      border: 1px solid rgba(255, 255, 255, .22);
+      border-radius: 6px;
+      background: #fffdf8;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .35);
+    }
+
+    .diagram-lightbox img {
+      display: block;
+      width: min(1800px, calc(100vw - 108px));
+      max-width: none;
+      height: auto;
+    }
+
+    .diagram-lightbox-close {
+      position: sticky;
+      z-index: 2;
+      top: 0;
+      float: right;
+      width: 34px;
+      height: 34px;
+      margin: -11px -11px 4px 8px;
+      border: 1px solid #d8d2c8;
+      border-radius: 2px;
+      color: #f9f5ed;
+      background: #10283e;
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
     }
 
     .flow-stack {
@@ -596,7 +657,6 @@
       .phase::before { left: 5px; }
       .flow-block { padding: 15px; }
       .diagram-scroll { padding: 12px; }
-      .diagram-scroll.overview-display img { width: 2000px; }
       .finance-summary { grid-template-columns: 1fr; }
       .finance-summary strong {
         display: block;
@@ -1292,9 +1352,20 @@
         background-size: 22px 22px;
       }
       .flow-block .diagram-scroll img {
-        width: 741px;
-        max-width: none;
-        min-width: 741px;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .diagram-lightbox {
+        padding: 10px;
+      }
+      .diagram-lightbox-inner {
+        max-width: calc(100vw - 20px);
+        max-height: calc(100vh - 20px);
+        padding: 14px;
+      }
+      .diagram-lightbox img {
+        width: 900px;
       }
       .finance-summary {
         grid-template-columns: 1fr;
@@ -1610,5 +1681,40 @@
       <a href="#top">回到顶部</a>
     </footer>
   </main>
+  <dialog class="diagram-lightbox" id="diagram-lightbox" aria-label="查看完整图表">
+    <div class="diagram-lightbox-inner">
+      <button class="diagram-lightbox-close" type="button" aria-label="关闭图表">×</button>
+      <img id="diagram-lightbox-image" src="" alt="">
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const lightbox = document.querySelector("#diagram-lightbox");
+      const lightboxImage = document.querySelector("#diagram-lightbox-image");
+      const closeButton = document.querySelector(".diagram-lightbox-close");
+
+      const closeLightbox = () => {
+        lightbox.close();
+        lightboxImage.src = "";
+      };
+
+      document.querySelectorAll(".diagram-scroll img").forEach((image) => {
+        image.addEventListener("click", () => {
+          lightboxImage.src = image.currentSrc || image.src;
+          lightboxImage.alt = image.alt;
+          lightbox.showModal();
+        });
+      });
+
+      closeButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) closeLightbox();
+      });
+      lightbox.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        closeLightbox();
+      });
+    })();
+  </script>
 </body>
 </html>
