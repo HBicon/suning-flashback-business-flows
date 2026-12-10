@@ -27,7 +27,7 @@
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
-      overflow-x: hidden;
+      overflow-x: clip;
       color: var(--ink);
       background:
         radial-gradient(circle at 10% 0%, rgba(47, 111, 159, .09), transparent 26rem),
@@ -443,7 +443,7 @@
 
     .diagram-lightbox img {
       display: block;
-      width: min(1800px, calc(100vw - 108px));
+      width: min(1500px, calc(100vw - 96px));
       max-width: none;
       height: auto;
     }
@@ -463,6 +463,13 @@
       cursor: pointer;
       font-size: 20px;
       line-height: 1;
+    }
+
+    .diagram-lightbox-hint {
+      margin: 12px 2px 0;
+      color: #747c85;
+      font-size: 11px;
+      text-align: center;
     }
 
     .flow-stack {
@@ -699,15 +706,12 @@
     body {
       color: var(--ink);
       background:
-        radial-gradient(circle at 93% 2%, rgba(223, 91, 50, .07), transparent 25rem),
-        linear-gradient(rgba(27, 41, 55, .018) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27, 41, 55, .018) 1px, transparent 1px),
-        var(--canvas);
-      background-size: auto, 44px 44px, 44px 44px, auto;
+        radial-gradient(circle at 92% 4%, rgba(42, 87, 119, .055), transparent 30rem),
+        #eef1f4;
     }
 
     .shell {
-      width: min(1320px, calc(100% - 48px));
+      width: min(1480px, calc(100% - 40px));
     }
 
     .topbar {
@@ -787,9 +791,9 @@
     .hero {
       isolation: isolate;
       grid-template-columns: minmax(0, 1.12fr) minmax(420px, .88fr);
-      min-height: 445px;
-      gap: 64px;
-      padding: 54px 56px;
+      min-height: 390px;
+      gap: 54px;
+      padding: 44px 52px;
       border: 0;
       border-radius: 18px;
       color: #f9f6ee;
@@ -849,7 +853,7 @@
 
     h1 {
       font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: clamp(46px, 5.5vw, 74px);
+      font-size: clamp(44px, 4.8vw, 66px);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -.055em;
@@ -863,7 +867,7 @@
 
     .lead {
       max-width: 720px;
-      margin-top: 26px;
+      margin-top: 21px;
       color: #c6d0d7;
       font-size: 15px;
       line-height: 1.95;
@@ -881,15 +885,15 @@
     }
 
     .overview-card {
-      min-height: 126px;
-      padding: 22px 20px 20px;
+      min-height: 112px;
+      padding: 19px 20px 17px;
       border: 0;
       border-radius: 0;
       background: rgba(18, 47, 72, .92);
     }
 
     .overview-card strong {
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       color: #fffaf1;
       font-family: "Songti SC", "STSong", serif;
       font-size: 25px;
@@ -904,30 +908,30 @@
     }
 
     .section {
-      margin-top: 0;
-      padding: 64px 2px;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      box-shadow: none;
+      margin-top: 20px;
+      padding: 32px;
+      border: 1px solid #dfe4e8;
+      border-radius: 16px;
+      background: rgba(255, 254, 250, .96);
+      box-shadow: 0 12px 34px rgba(22, 35, 49, .045);
     }
 
     .section + .section {
-      border-top: 1px solid rgba(83, 82, 75, .13);
+      border-top: 1px solid #dfe4e8;
     }
 
     .section-head {
       align-items: center;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .section-head > div {
-      padding-left: 18px;
-      border-left: 3px solid var(--orange);
+      padding-left: 15px;
+      border-left: 2px solid var(--orange);
     }
 
     .section-kicker {
-      margin-bottom: 9px;
+      margin-bottom: 6px;
       color: var(--orange);
       font-size: 10px;
       letter-spacing: .18em;
@@ -935,7 +939,7 @@
 
     h2 {
       font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
-      font-size: clamp(31px, 3.3vw, 43px);
+      font-size: clamp(29px, 2.8vw, 36px);
       font-weight: 700;
       letter-spacing: -.04em;
     }
@@ -951,12 +955,12 @@
       max-width: 630px;
       padding-right: 2px;
       color: var(--muted);
-      font-size: 13px;
-      line-height: 1.85;
+      font-size: 12px;
+      line-height: 1.75;
     }
 
     .milestone-card {
-      padding: 28px 30px 30px;
+      padding: 22px 24px 24px;
       border: 1px solid var(--line);
       border-top: 4px solid var(--navy);
       border-radius: 5px;
@@ -965,8 +969,8 @@
     }
 
     .timeline-meta {
-      margin-bottom: 27px;
-      padding-bottom: 16px;
+      margin-bottom: 21px;
+      padding-bottom: 13px;
       border-bottom: 1px solid #e6e1d8;
     }
 
@@ -1023,14 +1027,14 @@
 
     .diagram-card {
       border: 1px solid var(--line-strong);
-      border-radius: 6px;
+      border-radius: 10px;
       background: #fff;
-      box-shadow: 0 20px 50px rgba(22, 35, 49, .07);
+      box-shadow: 0 10px 28px rgba(22, 35, 49, .055);
     }
 
     .diagram-bar {
-      min-height: 45px;
-      padding: 10px 16px;
+      min-height: 39px;
+      padding: 8px 14px;
       border-bottom: 1px solid #dcd6cc;
       color: #6b716f;
       background: #f7f4ed;
@@ -1053,62 +1057,65 @@
     }
 
     .diagram-scroll {
-      padding: 22px;
-      background:
-        linear-gradient(90deg, rgba(34, 51, 67, .032) 1px, transparent 1px),
-        linear-gradient(rgba(34, 51, 67, .032) 1px, transparent 1px),
-        #fdfcf8;
-      background-size: 28px 28px;
+      padding: 14px;
+      background: #fbfcfd;
       scrollbar-color: #a7a197 #ece7de;
       scrollbar-width: thin;
     }
 
-    .flow-stack {
-      gap: 0;
-    }
-
-    .flow-block {
-      padding: 0;
+    .flow-block .diagram-scroll {
+      padding: 2px;
       border: 0;
       border-radius: 0;
       background: transparent;
     }
 
+    .flow-stack {
+      gap: 26px;
+    }
+
+    .flow-block {
+      padding: 10px 12px 12px;
+      border: 1px solid #e1e7ec;
+      border-radius: 8px;
+      background: #fff;
+    }
+
     .flow-block + .flow-block {
-      margin-top: 48px;
-      padding-top: 48px;
-      border-top: 1px solid rgba(83, 82, 75, .14);
+      margin-top: 0;
+      padding-top: 10px;
+      border-top: 1px solid #e1e7ec;
     }
 
     .flow-head {
       align-items: end;
-      margin-bottom: 17px;
-      padding: 0 2px;
+      margin-bottom: 6px;
+      padding: 0 3px;
     }
 
     .flow-head > div {
-      padding-left: 15px;
+      padding-left: 8px;
       border-left: 2px solid var(--orange);
     }
 
     .flow-index {
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       color: var(--orange);
-      font-size: 9px;
+      font-size: 8px;
       letter-spacing: .18em;
     }
 
     .flow-head p {
       padding-bottom: 3px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 10px;
       line-height: 1.75;
     }
 
     .finance-summary {
       grid-template-columns: 205px 1fr;
       border-color: var(--line-strong);
-      border-radius: 6px 6px 0 0;
+      border-radius: 10px 10px 0 0;
       background: #fffdf8;
       overflow: hidden;
     }
@@ -1132,7 +1139,7 @@
 
     .table-shell {
       border-color: var(--line-strong);
-      border-radius: 0 0 6px 6px;
+      border-radius: 0 0 10px 10px;
       box-shadow: 0 18px 42px rgba(22, 35, 49, .055);
       scrollbar-color: #a7a197 #ece7de;
       scrollbar-width: thin;
@@ -1279,7 +1286,9 @@
       .overview-card strong { font-size: 22px; }
       .overview-card span { font-size: 11px; }
       .section {
-        padding: 44px 0;
+        margin-top: 12px;
+        padding: 18px 12px;
+        border-radius: 12px;
       }
       .section-head {
         display: block;
@@ -1289,12 +1298,14 @@
         padding-left: 13px;
       }
       h2 {
-        font-size: clamp(29px, 9vw, 38px);
+        font-size: clamp(28px, 8.4vw, 36px);
+        letter-spacing: -.045em;
       }
       .section-head p {
-        margin-top: 14px;
-        padding-left: 16px;
-        font-size: 12px;
+        margin-top: 10px;
+        padding-left: 14px;
+        font-size: 11px;
+        line-height: 1.7;
         text-align: left;
       }
       .milestone-card {
@@ -1326,8 +1337,11 @@
         min-height: 0;
       }
       .flow-block + .flow-block {
-        margin-top: 34px;
-        padding-top: 34px;
+        margin-top: 0;
+        padding-top: 14px;
+      }
+      .flow-block {
+        padding: 12px;
       }
       .flow-head {
         display: block;
@@ -1348,8 +1362,7 @@
         margin-top: 7px;
       }
       .diagram-scroll {
-        padding: 12px;
-        background-size: 22px 22px;
+        padding: 6px;
       }
       .flow-block .diagram-scroll img {
         width: 100%;
@@ -1365,7 +1378,10 @@
         padding: 14px;
       }
       .diagram-lightbox img {
-        width: 900px;
+        width: 741px;
+      }
+      .diagram-lightbox-hint {
+        font-size: 10px;
       }
       .finance-summary {
         grid-template-columns: 1fr;
@@ -1386,6 +1402,693 @@
       footer span {
         display: block;
         margin-bottom: 9px;
+      }
+    }
+
+    /* Refined report system */
+    body {
+      counter-reset: editorial-section;
+      background:
+        linear-gradient(rgba(17, 43, 63, .018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(17, 43, 63, .018) 1px, transparent 1px),
+        #eef1f3;
+      background-size: 36px 36px;
+    }
+
+    .shell {
+      width: min(1440px, calc(100% - 40px));
+    }
+
+    .topbar {
+      border-bottom-color: rgba(255, 255, 255, .08);
+      background: rgba(11, 31, 48, .97);
+    }
+
+    .topbar-inner {
+      min-height: 64px;
+    }
+
+    .brand {
+      min-width: 228px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-color: rgba(255, 255, 255, .42);
+    }
+
+    .top-links a {
+      padding: 8px 11px;
+    }
+
+    main {
+      padding-top: 26px;
+    }
+
+    .hero {
+      min-height: 382px;
+      grid-template-columns: minmax(0, 1.17fr) minmax(410px, .83fr);
+      gap: 58px;
+      padding: 46px 52px;
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 80% 8%, rgba(70, 129, 166, .23), transparent 30%),
+        linear-gradient(128deg, #102c45 0%, #0b2236 72%);
+      box-shadow: 0 26px 70px rgba(12, 35, 53, .18);
+    }
+
+    .hero > *,
+    .hero-overview,
+    .overview-card,
+    .section-head > * {
+      min-width: 0;
+    }
+
+    .hero::before {
+      top: -235px;
+      right: -105px;
+      width: 620px;
+      height: 620px;
+      border-color: rgba(255, 255, 255, .065);
+      box-shadow:
+        0 0 0 74px rgba(255, 255, 255, .014),
+        0 0 0 148px rgba(255, 255, 255, .01);
+    }
+
+    .hero::after {
+      right: 42%;
+      background: linear-gradient(transparent, rgba(255, 255, 255, .11), transparent);
+    }
+
+    .eyebrow {
+      margin-bottom: 20px;
+      color: #f0a184;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(46px, 4.65vw, 66px);
+      line-height: 1.05;
+      text-wrap: balance;
+    }
+
+    h1 span {
+      margin-top: 11px;
+      color: #f2a27e;
+      font-weight: 500;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin-top: 24px;
+      color: #c8d4dc;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .hero-overview {
+      gap: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .overview-card {
+      min-height: 108px;
+      padding: 18px 18px 16px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .045);
+      backdrop-filter: blur(8px);
+    }
+
+    .overview-card strong {
+      margin-bottom: 9px;
+      font-size: 24px;
+    }
+
+    .overview-card span {
+      color: #aebfcb;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .section {
+      position: relative;
+      margin-top: 0;
+      padding: 45px 30px 48px;
+      border: 0;
+      border-bottom: 1px solid #e4e7ea;
+      border-radius: 0;
+      background: #fff;
+      box-shadow: none;
+      counter-increment: editorial-section;
+    }
+
+    .section + .section {
+      border-top: 0;
+    }
+
+    .section:last-of-type {
+      border-radius: 0 0 18px 18px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 82px minmax(0, 1fr) minmax(270px, .72fr);
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 31px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #e5e8eb;
+    }
+
+    .section-head::before {
+      align-self: start;
+      color: #d6dce1;
+      font-family: "Songti SC", "STSong", serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: .95;
+      letter-spacing: -.08em;
+      content: "0" counter(editorial-section);
+    }
+
+    .section-head > div {
+      padding-left: 19px;
+      border-left: 2px solid var(--orange);
+    }
+
+    .section-kicker {
+      margin-bottom: 7px;
+      color: #b95e41;
+      font-size: 9px;
+      letter-spacing: .2em;
+    }
+
+    h2 {
+      color: #102a40;
+      font-size: clamp(30px, 2.5vw, 37px);
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+
+    .section-head p {
+      justify-self: end;
+      max-width: 420px;
+      padding: 12px 0 12px 18px;
+      border-left: 1px solid #d9dee3;
+      color: #6c767e;
+      font-size: 11px;
+      line-height: 1.75;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .milestone-card {
+      padding: 24px 25px 26px;
+      border-color: #d9e0e5;
+      border-top-color: #143650;
+      border-radius: 9px;
+      background:
+        linear-gradient(180deg, rgba(250, 252, 253, .9), #fff 42%),
+        #fff;
+      box-shadow: 0 14px 38px rgba(15, 40, 59, .055);
+    }
+
+    .timeline-meta {
+      margin-bottom: 24px;
+      padding-bottom: 15px;
+      border-bottom-color: #e3e7ea;
+    }
+
+    .timeline {
+      gap: 18px;
+    }
+
+    .timeline::before {
+      top: 19px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #cbd6df 12%, #cbd6df 88%, transparent);
+    }
+
+    .phase {
+      padding-top: 47px;
+    }
+
+    .phase::before {
+      top: 11px;
+      left: 23px;
+      width: 15px;
+      height: 15px;
+      border-width: 5px;
+      border-color: #fff;
+      box-shadow: 0 0 0 1px var(--phase-color), 0 5px 12px rgba(15, 40, 59, .12);
+    }
+
+    .phase-card {
+      min-height: 126px;
+      padding: 18px 17px 17px;
+      border-color: #dfe5e9;
+      border-top-width: 3px;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 8px 22px rgba(15, 40, 59, .045);
+    }
+
+    .phase strong {
+      color: #17354d;
+      font-size: 15px;
+    }
+
+    .phase time {
+      color: #5e6c77;
+    }
+
+    .diagram-card {
+      border-color: #d4dde4;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 17px 42px rgba(16, 39, 57, .07);
+    }
+
+    .diagram-bar {
+      min-height: 42px;
+      padding: 9px 15px;
+      border-bottom: 0;
+      color: #b9c8d2;
+      background: #11324b;
+      font-size: 10px;
+      letter-spacing: .01em;
+    }
+
+    .diagram-bar strong {
+      color: #fffdf8;
+      font-weight: 700;
+    }
+
+    .status {
+      padding: 5px 9px;
+      border: 1px solid rgba(232, 182, 137, .38);
+      border-radius: 999px;
+      color: #f1c39d;
+      background: rgba(223, 91, 50, .1);
+      font-size: 9px;
+    }
+
+    .diagram-scroll {
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .diagram-scroll > img,
+    .overview-display > img {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+
+    .overview-display {
+      padding: 5px;
+      background:
+        linear-gradient(rgba(30, 70, 98, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(30, 70, 98, .025) 1px, transparent 1px),
+        #fbfcfd;
+      background-size: 28px 28px;
+    }
+
+    .flow-stack {
+      gap: 18px;
+    }
+
+    .flow-block {
+      padding: 15px;
+      border-color: #d8e0e6;
+      border-radius: 10px;
+      background:
+        linear-gradient(180deg, #f8fafb, #fff 96px),
+        #fff;
+      box-shadow: 0 10px 28px rgba(16, 39, 57, .045);
+    }
+
+    .flow-block + .flow-block {
+      padding-top: 15px;
+      border-top: 1px solid #d8e0e6;
+    }
+
+    .flow-head {
+      align-items: center;
+      margin-bottom: 13px;
+      padding: 1px 3px 12px;
+      border-bottom: 1px solid #e1e6ea;
+    }
+
+    .flow-head > div {
+      padding-left: 12px;
+      border-left-width: 3px;
+    }
+
+    .flow-index {
+      margin-bottom: 5px;
+      color: #b95e41;
+      font-size: 8px;
+      letter-spacing: .19em;
+    }
+
+    .flow-head h3 {
+      color: #12334d;
+      font-size: 23px;
+    }
+
+    .flow-head p {
+      padding: 7px 10px;
+      border: 1px solid #dce3e8;
+      border-radius: 999px;
+      color: #65727c;
+      background: rgba(255, 255, 255, .72);
+      font-size: 10px;
+    }
+
+    .flow-head p strong {
+      margin-right: 5px;
+      color: #183b56;
+    }
+
+    .flow-block .diagram-scroll {
+      padding: 0;
+      border: 1px solid #dce3e8;
+      border-radius: 6px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .finance-summary {
+      grid-template-columns: 190px minmax(0, 1fr);
+      border-color: #d4dde4;
+      border-radius: 9px 9px 0 0;
+    }
+
+    .finance-summary strong {
+      padding: 22px;
+      background: #12344e;
+    }
+
+    .finance-summary div {
+      padding: 19px 23px;
+      background: #fbfcfd;
+      font-size: 12px;
+    }
+
+    .table-shell {
+      border-color: #d4dde4;
+      box-shadow: 0 15px 36px rgba(16, 39, 57, .055);
+    }
+
+    .finance-table th {
+      padding: 14px 16px;
+      color: #f8fbfd;
+      background: #173b56;
+      font-size: 11px;
+    }
+
+    .finance-table td {
+      padding: 15px 16px;
+      font-size: 12px;
+    }
+
+    .finance-table tbody tr:nth-child(even) td {
+      background: #f8fafb;
+    }
+
+    .finance-table .group {
+      background: #eef3f6;
+      font-size: 14px;
+    }
+
+    .finance-table .fund-plan {
+      background: #fff8ef;
+    }
+
+    footer {
+      margin-top: 0;
+      padding: 22px 26px 29px;
+      border-top: 0;
+      background: #fff;
+      color: #7a858d;
+    }
+
+    @media (max-width: 1080px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(330px, .76fr);
+        gap: 38px;
+        padding: 42px 38px;
+      }
+
+      .section-head {
+        grid-template-columns: 66px minmax(0, 1fr);
+      }
+
+      .section-head p {
+        grid-column: 2;
+        justify-self: start;
+        max-width: 640px;
+        padding: 2px 0 0 19px;
+        border-left: 0;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-overview {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      body {
+        background: #eef1f3;
+      }
+
+      .shell {
+        width: min(100% - 20px, 1320px);
+        overflow-x: clip;
+      }
+
+      .topbar {
+        overflow: hidden;
+      }
+
+      .topbar-inner {
+        width: calc(100% - 16px);
+        max-width: calc(100% - 16px);
+        min-width: 0;
+        overflow: hidden;
+      }
+
+      .topbar-inner > .brand {
+        flex: 0 0 112px;
+        max-width: 112px;
+      }
+
+      .top-links {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+
+      .topbar-inner {
+        min-height: 58px;
+      }
+
+      main {
+        padding-top: 10px;
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 29px 21px 22px;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      .eyebrow {
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-size: clamp(37px, 11vw, 50px);
+      }
+
+      .lead {
+        margin-top: 19px;
+        font-size: 12px;
+        line-height: 1.8;
+      }
+
+      .hero-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 7px;
+        margin-top: 6px;
+      }
+
+      .overview-card {
+        min-height: 102px;
+        padding: 14px 13px;
+        min-width: 0;
+      }
+
+      .overview-card strong {
+        font-size: 20px;
+      }
+
+      .overview-card span {
+        font-size: 10px;
+      }
+
+      .overview-card:nth-child(n + 3) {
+        display: none;
+      }
+
+      .section {
+        padding: 27px 12px 31px;
+        overflow: hidden;
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 22px;
+        padding-bottom: 17px;
+      }
+
+      .section-head::before {
+        display: none;
+      }
+
+      .section-head > div {
+        padding-left: 12px;
+      }
+
+      h2 {
+        font-size: clamp(27px, 8.3vw, 34px);
+      }
+
+      .section-head p {
+        margin-top: 12px;
+        padding: 0 2px 0 14px;
+        border-left: 1px solid #d9dee3;
+        font-size: 10px;
+        overflow-wrap: anywhere;
+      }
+
+      .milestone-card,
+      .timeline,
+      .phase,
+      .phase-card,
+      .diagram-card,
+      .diagram-bar,
+      .diagram-scroll,
+      .flow-stack,
+      .flow-block,
+      .finance-summary,
+      .table-shell {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .diagram-scroll {
+        overflow-x: hidden;
+      }
+
+      .diagram-scroll > img,
+      .overview-display > img {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
+
+      .milestone-card {
+        padding: 18px 14px;
+      }
+
+      .timeline {
+        gap: 0;
+      }
+
+      .phase + .phase {
+        margin-top: 11px;
+      }
+
+      .phase-card {
+        padding: 16px 14px;
+      }
+
+      .diagram-bar {
+        padding: 9px 11px;
+      }
+
+      .overview-display {
+        padding: 2px;
+      }
+
+      .flow-stack {
+        gap: 12px;
+      }
+
+      .flow-block,
+      .flow-block + .flow-block {
+        padding: 11px;
+      }
+
+      .flow-head {
+        display: block;
+        margin-bottom: 11px;
+        padding-bottom: 10px;
+      }
+
+      .flow-head > div {
+        padding-left: 10px;
+      }
+
+      .flow-head h3 {
+        font-size: 20px;
+      }
+
+      .flow-head p {
+        display: block;
+        width: fit-content;
+        max-width: 100%;
+        margin-top: 9px;
+        margin-left: 13px;
+        padding: 5px 8px;
+        overflow-wrap: anywhere;
+        font-size: 9px;
+      }
+
+      .finance-summary strong {
+        padding: 14px 16px;
+      }
+
+      .finance-summary div {
+        padding: 16px;
+      }
+
+      footer {
+        padding: 19px 18px 24px;
       }
     }
 
@@ -1605,7 +2308,7 @@
               <span class="flow-index">FLOW 01</span>
               <h3>线上回收流程</h3>
             </div>
-            <p>角色泳道：苏宁系统 / 线上回收 / BOSS系统 / 门店回收。</p>
+            <p><strong>角色泳道</strong> 苏宁系统 / 线上回收 / BOSS系统 / 门店回收</p>
           </div>
           <div class="diagram-card">
             <div class="diagram-scroll">
@@ -1620,7 +2323,7 @@
               <span class="flow-index">FLOW 02</span>
               <h3>门店回收流程</h3>
             </div>
-            <p>角色泳道：门店回收 / BOSS系统 / 回收商 / 苏宁系统。</p>
+            <p><strong>角色泳道</strong> 门店回收 / BOSS系统 / 回收商 / 苏宁系统</p>
           </div>
           <div class="diagram-card">
             <div class="diagram-scroll">
@@ -1635,7 +2338,7 @@
               <span class="flow-index">FLOW 03</span>
               <h3>苏宁&amp;闪回平台拍货流程</h3>
             </div>
-            <p>角色泳道：苏宁系统 / 闪回系统。</p>
+            <p><strong>角色泳道</strong> 苏宁系统 / 闪回系统</p>
           </div>
           <div class="diagram-card">
             <div class="diagram-scroll">
@@ -1650,7 +2353,7 @@
               <span class="flow-index">FLOW 04</span>
               <h3>闪回整备流程</h3>
             </div>
-            <p>角色泳道：苏宁系统 / 闪回系统。</p>
+            <p><strong>角色泳道</strong> 苏宁系统 / 闪回系统</p>
           </div>
           <div class="diagram-card">
             <div class="diagram-scroll">
@@ -1665,7 +2368,7 @@
               <span class="flow-index">FLOW 05</span>
               <h3>通用收货质检流程</h3>
             </div>
-            <p>角色泳道：仓库收货质检。</p>
+            <p><strong>角色泳道</strong> 仓库收货质检</p>
           </div>
           <div class="diagram-card">
             <div class="diagram-scroll">
@@ -1685,6 +2388,7 @@
     <div class="diagram-lightbox-inner">
       <button class="diagram-lightbox-close" type="button" aria-label="关闭图表">×</button>
       <img id="diagram-lightbox-image" src="" alt="">
+      <p class="diagram-lightbox-hint">双指缩放或滚动查看细节 · 点击空白处关闭</p>
     </div>
   </dialog>
   <script>
@@ -1703,6 +2407,7 @@
           lightboxImage.src = image.currentSrc || image.src;
           lightboxImage.alt = image.alt;
           lightbox.showModal();
+          lightbox.querySelector(".diagram-lightbox-inner").scrollTo(0, 0);
         });
       });
 
