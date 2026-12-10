@@ -7,11 +7,16 @@
           "Noto Sans SC", sans-serif;
       }
       text, div, span {
-        font-size: 18px !important;
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
           "Noto Sans SC", sans-serif !important;
       }
-      text { letter-spacing: .01em; }
+      text {
+        font-size: 18px !important;
+        letter-spacing: .01em;
+      }
+      div, span {
+        font-size: 18px !important;
+      }
 </style><title id="title">通用收货质检流程</title>
   <desc id="description">仓库收货质检泳道：收货拆包后判断是否匹配订单；匹配时依次执行隐私清除、质检检测、入库、出库并结束；不匹配时进入异常件管理，再回到入库。</desc>
   <defs>
