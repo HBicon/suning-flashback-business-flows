@@ -7,11 +7,12 @@
           "Noto Sans SC", sans-serif;
       }
       text, div, span {
+        font-size: 18px !important;
         font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
           "Noto Sans SC", sans-serif !important;
       }
       text { letter-spacing: .01em; }
-    </style><title id="title">通用收货质检流程</title>
+</style><title id="title">通用收货质检流程</title>
   <desc id="description">仓库收货质检泳道：收货拆包后判断是否匹配订单；匹配时依次执行隐私清除、质检检测、入库、出库并结束；不匹配时进入异常件管理，再回到入库。</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -26,7 +27,7 @@
     <rect x="24" y="44" width="1310" height="390" rx="20" fill="#f8fafc" stroke="#d7e0e9" />
     <rect x="24" y="44" width="68" height="390" rx="20" fill="#193651" />
     <rect x="72" y="44" width="20" height="390" fill="#193651" />
-    <text x="58" y="239" fill="#263548" font-size="21" font-weight="700" text-anchor="middle" transform="rotate(-90 58 239)"><tspan fill="#ffffff">仓库收货质检</tspan></text>
+    <text x="58" y="239" fill="#263548" font-size="18" font-weight="700" text-anchor="middle" transform="rotate(-90 58 239)"><tspan fill="#ffffff">仓库收货质检</tspan></text>
   </g>
 
   <g id="main-flow" filter="url(#soft-shadow)">
@@ -37,8 +38,8 @@
     <text x="297" y="140" fill="#263548" font-size="18" font-weight="600" text-anchor="middle">收货拆包</text>
 
     <path d="M 465 82 L 555 135 L 465 188 L 375 135 Z" fill="#fff7e6" stroke="#bd8030" stroke-width="1.6" />
-    <text x="465" y="128" fill="#263548" font-size="17" font-weight="700" text-anchor="middle">是否匹配</text>
-    <text x="465" y="150" fill="#263548" font-size="17" font-weight="700" text-anchor="middle">订单？</text>
+    <text x="465" y="128" fill="#263548" font-size="18" font-weight="700" text-anchor="middle">是否匹配</text>
+    <text x="465" y="150" fill="#263548" font-size="18" font-weight="700" text-anchor="middle">订单？</text>
 
     <rect x="612" y="100" width="118" height="70" rx="10" fill="#fffdf8" stroke="#64748b" stroke-width="0.95" />
     <text x="671" y="140" fill="#263548" font-size="18" font-weight="600" text-anchor="middle">隐私清除</text>
@@ -58,10 +59,10 @@
 
   <g id="report-outputs" filter="url(#soft-shadow)">
     <rect x="605" y="272" width="132" height="62" rx="10" fill="#f4f8fb" stroke="#64748b" stroke-width="1.2" />
-    <text x="671" y="309" fill="#263548" font-size="17" font-weight="600" text-anchor="middle">生成清除报告</text>
+    <text x="671" y="309" fill="#263548" font-size="18" font-weight="600" text-anchor="middle">生成清除报告</text>
 
     <rect x="781" y="272" width="132" height="62" rx="10" fill="#f4f8fb" stroke="#64748b" stroke-width="1.2" />
-    <text x="847" y="309" fill="#263548" font-size="17" font-weight="600" text-anchor="middle">生成检测报告</text>
+    <text x="847" y="309" fill="#263548" font-size="18" font-weight="600" text-anchor="middle">生成检测报告</text>
   </g>
 
   <g id="exception-flow" filter="url(#soft-shadow)">
@@ -87,8 +88,8 @@
 
   <g id="branch-labels">
     <rect x="568" y="113" width="34" height="28" rx="14" fill="#397862" />
-    <text x="585" y="133" fill="#263548" font-size="15" font-weight="700" text-anchor="middle"><tspan fill="#ffffff">是</tspan></text>
+    <text x="585" y="133" fill="#263548" font-size="18" font-weight="700" text-anchor="middle"><tspan fill="#ffffff">是</tspan></text>
     <rect x="478" y="205" width="34" height="28" rx="14" fill="#dc6847" />
-    <text x="495" y="225" fill="#263548" font-size="15" font-weight="700" text-anchor="middle"><tspan fill="#ffffff">否</tspan></text>
+    <text x="495" y="225" fill="#263548" font-size="18" font-weight="700" text-anchor="middle"><tspan fill="#ffffff">否</tspan></text>
   </g>
 </svg>

@@ -391,9 +391,11 @@
       height: auto;
     }
 
-    .diagram-scroll.overview-display img {
-      min-width: 1500px;
-    }
+      .diagram-scroll.overview-display img {
+        max-width: none;
+        min-width: 2000px;
+        width: 2000px;
+      }
 
     .flow-stack {
       display: grid;
@@ -586,7 +588,7 @@
       .flow-block { padding: 15px; }
       .diagram-scroll { padding: 12px; }
       .diagram-scroll img { min-width: 741px; }
-      .diagram-scroll.overview-display img { min-width: 1500px; }
+      .diagram-scroll.overview-display img { width: 2000px; }
       .finance-summary { grid-template-columns: 1fr; }
       .finance-summary strong {
         display: block;
