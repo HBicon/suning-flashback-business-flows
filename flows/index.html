@@ -2058,6 +2058,477 @@
       text-align: center;
     }
 
+    .content-sequence {
+      display: grid;
+      gap: 18px;
+    }
+
+    .content-block {
+      padding: 22px;
+      border: 1px solid #d9e0e5;
+      border-radius: 10px;
+      background:
+        linear-gradient(180deg, #f9fbfc, #fff 120px),
+        #fff;
+    }
+
+    .content-heading {
+      display: grid;
+      grid-template-columns: 66px minmax(0, 1fr);
+      gap: 15px;
+      align-items: start;
+      margin-bottom: 18px;
+    }
+
+    .content-code {
+      display: inline-flex;
+      min-height: 31px;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 9px;
+      border: 1px solid #d9e1e7;
+      border-radius: 6px;
+      color: #a65339;
+      background: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      white-space: nowrap;
+    }
+
+    .content-heading h3,
+    .content-heading h4 {
+      margin: 0;
+      color: #163650;
+      line-height: 1.42;
+    }
+
+    .content-heading h3 {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 25px;
+      letter-spacing: -.025em;
+    }
+
+    .content-heading h4 {
+      padding-top: 3px;
+      font-size: 21px;
+    }
+
+    .content-deck {
+      margin: 7px 0 0;
+      color: #6a7680;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .standard-highlight {
+      display: grid;
+      grid-template-columns: 150px 150px minmax(0, 1fr);
+      gap: 1px;
+      margin-bottom: 18px;
+      border: 1px solid #d6dee4;
+      border-radius: 9px;
+      background: #d6dee4;
+      overflow: hidden;
+    }
+
+    .standard-metric,
+    .standard-highlight p {
+      margin: 0;
+      background: #fff;
+    }
+
+    .standard-metric {
+      padding: 18px 19px;
+    }
+
+    .standard-metric strong {
+      display: block;
+      color: #173b56;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 32px;
+      line-height: 1;
+    }
+
+    .standard-metric span {
+      display: block;
+      margin-top: 7px;
+      color: #77838c;
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+
+    .standard-highlight p {
+      display: flex;
+      align-items: center;
+      padding: 18px 22px;
+      color: #405362;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .standards-table-shell {
+      border: 1px solid #d8e0e6;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(16, 39, 57, .04);
+      overflow: hidden;
+    }
+
+    .standards-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .standards-table th {
+      padding: 12px 15px;
+      border-right: 1px solid rgba(255, 255, 255, .14);
+      color: #f9fbfc;
+      background: #173b56;
+      font-size: 10px;
+      font-weight: 720;
+      letter-spacing: .05em;
+      text-align: left;
+    }
+
+    .standards-table th:last-child {
+      border-right: 0;
+    }
+
+    .standards-table td {
+      padding: 13px 15px;
+      border-top: 1px solid #e2e8ec;
+      border-right: 1px solid #e8edf0;
+      color: #485964;
+      font-size: 12px;
+      line-height: 1.7;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+
+    .standards-table td:last-child {
+      border-right: 0;
+    }
+
+    .standards-table tbody tr:nth-child(even) td {
+      background: #f8fafb;
+    }
+
+    .standards-table .dimension {
+      color: #193e59;
+      font-weight: 720;
+    }
+
+    .standards-table .grade-cell {
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    .grade-code {
+      flex: 0 0 auto;
+      color: #9e4f31;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .grade-detail {
+      color: #53646f;
+    }
+
+    .standards-note {
+      margin: 12px 0 0;
+      padding: 11px 14px;
+      border-left: 3px solid #d4825c;
+      color: #5a6873;
+      background: #fbf7f3;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .detection-steps {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .detection-steps::before {
+      position: absolute;
+      top: 18px;
+      right: 8%;
+      left: 8%;
+      height: 1px;
+      background: linear-gradient(90deg, #cad6de, #91a9b8 50%, #cad6de);
+      content: "";
+    }
+
+    .detection-steps li {
+      position: relative;
+      min-width: 0;
+      padding-top: 48px;
+    }
+
+    .step-number {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 12px;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      color: #fff;
+      background: #315f7d;
+      box-shadow: 0 0 0 1px #abc0ce;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .detection-steps strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #173a55;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .detection-steps p {
+      margin: 0;
+      color: #66747e;
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .pricing-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 19px 21px;
+      border-left: 4px solid #db704e;
+      color: #f8f5ee;
+      background:
+        linear-gradient(110deg, rgba(255, 255, 255, .06), transparent 52%),
+        #12344e;
+    }
+
+    .pricing-intro strong {
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .pricing-intro span {
+      color: #b9c9d3;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .pricing-rule-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pricing-rule-grid li {
+      position: relative;
+      min-height: 78px;
+      padding: 14px 15px 14px 38px;
+      border: 1px solid #dce3e8;
+      border-radius: 7px;
+      color: #4d5e69;
+      background: #fff;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .pricing-rule-grid li::before {
+      position: absolute;
+      top: 15px;
+      left: 14px;
+      display: grid;
+      width: 16px;
+      height: 16px;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff;
+      background: #d36a49;
+      content: counter(list-item);
+      font-size: 8px;
+      font-weight: 800;
+    }
+
+    .pricing-rule-grid.pricing-base-rule {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .pricing-formula {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      margin: 12px 0 16px;
+      padding: 16px 18px;
+      border: 1px solid #d4dfe6;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, #edf4f8, #f9fbfc);
+    }
+
+    .pricing-formula span {
+      color: #6f7d86;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .12em;
+    }
+
+    .pricing-formula strong {
+      color: #173b56;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 23px;
+      line-height: 1.4;
+    }
+
+    .premium-label {
+      margin: 18px 0 9px;
+      color: #1d4059;
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .premium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .premium-grid li {
+      min-width: 0;
+      padding: 16px;
+      border-top: 3px solid #4b7894;
+      color: #52636e;
+      background: #f5f8fa;
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .premium-grid strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #193d57;
+      font-size: 13px;
+    }
+
+    .after-sales-intro {
+      margin: 18px 0;
+      padding: 17px 19px;
+      border: 1px solid #d9e1e6;
+      border-radius: 8px;
+      color: #354d5e;
+      background: #f5f9fb;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .anti-tamper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .anti-tamper-grid li {
+      position: relative;
+      padding: 13px 14px 13px 35px;
+      border: 1px solid #dce3e8;
+      border-radius: 7px;
+      color: #4d5e69;
+      background: #fff;
+      font-size: 11px;
+      line-height: 1.72;
+    }
+
+    .anti-tamper-grid li::before {
+      position: absolute;
+      top: 15px;
+      left: 14px;
+      width: 8px;
+      height: 8px;
+      border: 2px solid #cb6b49;
+      border-radius: 2px;
+      content: "";
+    }
+
+    .redline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .redline-card {
+      padding: 18px;
+      border: 1px solid #e4ccc4;
+      border-radius: 8px;
+      background: #fff9f7;
+    }
+
+    .redline-card h4 {
+      margin: 0 0 12px;
+      color: #8f432e;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .redline-card ul {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #5f6568;
+      font-size: 11px;
+      line-height: 1.68;
+    }
+
+    .redline-card li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .redline-card li::before {
+      position: absolute;
+      top: .65em;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #d36a49;
+      content: "";
+    }
+
+    .service-commitment {
+      margin-top: 17px;
+      padding: 0;
+    }
+
     footer {
       margin-top: 0;
       padding: 22px 26px 29px;
@@ -2501,8 +2972,220 @@
         font-size: 9px;
       }
 
+      .content-sequence {
+        gap: 12px;
+      }
+
+      .content-block {
+        padding: 14px 12px;
+      }
+
+      .content-heading {
+        display: block;
+        margin-bottom: 14px;
+      }
+
+      .content-code {
+        min-height: 25px;
+        margin-bottom: 9px;
+        padding: 3px 7px;
+        font-size: 9px;
+      }
+
+      .content-heading h3 {
+        font-size: 22px;
+      }
+
+      .content-heading h4 {
+        padding-top: 0;
+        font-size: 18px;
+      }
+
+      .content-deck {
+        font-size: 11px;
+      }
+
+      .standard-highlight {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .standard-highlight p {
+        grid-column: 1 / -1;
+        padding: 14px;
+        font-size: 11px;
+      }
+
+      .standard-metric {
+        padding: 14px;
+      }
+
+      .standard-metric strong {
+        font-size: 27px;
+      }
+
+      .standards-table-shell {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .standards-table,
+      .standards-table tbody,
+      .standards-table tr,
+      .standards-table td {
+        display: block;
+        width: 100%;
+      }
+
+      .standards-table thead {
+        display: none;
+      }
+
+      .standards-table tr {
+        margin-top: 8px;
+        padding: 10px 11px;
+        border: 1px solid #dce3e8;
+        border-radius: 7px;
+        background: #fbfcfd;
+      }
+
+      .standards-table tbody tr:nth-child(even) {
+        background: #f6f9fb;
+      }
+
+      .standards-table td,
+      .standards-table tbody tr:nth-child(even) td {
+        display: grid;
+        grid-template-columns: 92px minmax(0, 1fr);
+        gap: 8px;
+        padding: 7px 0;
+        border: 0;
+        background: transparent;
+        font-size: 10px;
+      }
+
+      .standards-table td::before {
+        color: #87939b;
+        content: attr(data-label);
+        font-size: 9px;
+        font-weight: 700;
+      }
+
+      .standards-table .grade-cell {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+      }
+
+      .standards-table .grade-code {
+        font-size: 12px;
+      }
+
+      .standards-note {
+        font-size: 10px;
+      }
+
+      .detection-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        padding-top: 0;
+      }
+
+      .detection-steps::before {
+        display: none;
+      }
+
+      .detection-steps li {
+        min-height: 100px;
+        padding: 43px 11px 11px;
+        border: 1px solid #dce3e8;
+        border-radius: 7px;
+        background: #fff;
+      }
+
+      .step-number {
+        top: 10px;
+        left: 11px;
+        width: 25px;
+        height: 25px;
+        border-width: 0;
+        border-radius: 5px;
+        box-shadow: none;
+        font-size: 8px;
+      }
+
+      .detection-steps strong {
+        font-size: 12px;
+      }
+
+      .detection-steps p {
+        font-size: 9px;
+      }
+
+      .pricing-intro {
+        grid-template-columns: 1fr;
+        gap: 7px;
+        padding: 16px;
+      }
+
+      .pricing-intro strong {
+        font-size: 18px;
+      }
+
+      .pricing-rule-grid,
+      .premium-grid,
+      .anti-tamper-grid,
+      .redline-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-rule-grid li {
+        min-height: 0;
+        font-size: 10px;
+      }
+
+      .pricing-rule-grid.pricing-base-rule {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-formula {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 13px;
+      }
+
+      .pricing-formula strong {
+        font-size: 19px;
+      }
+
+      .anti-tamper-grid li,
+      .premium-grid li,
+      .redline-card ul {
+        font-size: 10px;
+      }
+
+      .redline-card {
+        padding: 15px;
+      }
+
       footer {
         padding: 19px 18px 24px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .detection-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .detection-steps li {
+        min-height: 0;
+      }
+
+      .standards-table td,
+      .standards-table tbody tr:nth-child(even) td {
+        grid-template-columns: 78px minmax(0, 1fr);
       }
     }
 
@@ -2531,6 +3214,8 @@
         <a href="#finance">与财务</a>
         <a href="#business-flows">业务流程</a>
         <a href="#feature-points">预估功能点</a>
+        <a href="#quality-standard">检测标准</a>
+        <a href="#pricing-service">定价售后</a>
       </nav>
     </div>
   </header>
@@ -2542,7 +3227,8 @@
         <h1>苏宁合作流程<span>完整业务方案</span></h1>
         <p class="lead">
           从项目里程碑、二手优品采购全景，到财务合作场景和六条业务流程，
-          集中呈现双方在回收、检测、采购、整备、销售与售后环节的协作关系。
+          并补充优品检测、销售定价与售后标准，集中呈现双方在回收、检测、
+          采购、整备、销售与售后环节的协作关系。
         </p>
       </div>
       <div class="hero-overview">
@@ -2556,7 +3242,7 @@
         </article>
         <article class="overview-card">
           <strong>1 张全景</strong>
-          <span>回收、检测、整备<br>入库、销售与品质分流</span>
+          <span>回收、检测、整备<br>另附检测、定价与售后标准</span>
         </article>
         <article class="overview-card">
           <strong>1 张财务表</strong>
@@ -3264,6 +3950,388 @@
               </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="section quality-standard-section" id="quality-standard">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">QUALITY &amp; REFURBISHMENT STANDARDS</span>
+          <h2>2. 优品检测和整备标准及流程</h2>
+        </div>
+        <p>以统一检测维度定义商品质量，用外观与功能双轨定级，并按六个步骤完成检测建档。</p>
+      </div>
+
+      <div class="standard-highlight" aria-label="检测标准覆盖范围">
+        <div class="standard-metric">
+          <strong>23</strong>
+          <span>一级检测类别</span>
+        </div>
+        <div class="standard-metric">
+          <strong>111</strong>
+          <span>二级检测项</span>
+        </div>
+        <p>覆盖 23 个一级检测类别、111 个二级检测项，按品牌及机型适配检测项目。</p>
+      </div>
+
+      <div class="content-sequence">
+        <article class="content-block">
+          <div class="content-heading">
+            <span class="content-code">2.1</span>
+            <div>
+              <h3>检测标准</h3>
+              <p class="content-deck">从基础信息、外观屏幕到整机功能与维修安全，建立完整检测维度。</p>
+            </div>
+          </div>
+          <div class="standards-table-shell">
+            <table class="standards-table">
+              <caption class="visually-hidden">检测维度与主要检测内容</caption>
+              <thead>
+                <tr>
+                  <th scope="col">检测维度</th>
+                  <th scope="col">主要检测内容</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dimension" data-label="检测维度">基础信息</td>
+                  <td data-label="主要检测内容">型号、容量、颜色、保修、电池健康度</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="检测维度">外观与屏幕</td>
+                  <td data-label="主要检测内容">划痕、磕碰、碎裂、显示异常、触控</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="检测维度">整机功能</td>
+                  <td data-label="主要检测内容">通话、拍照、充电、网络、生物识别、传感器</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="检测维度">维修与安全</td>
+                  <td data-label="主要检测内容">部件维修更换、浸液、账户锁等风险</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="content-block">
+          <div class="content-heading">
+            <span class="content-code">02</span>
+            <div>
+              <h3>2C 等级：数字看外观，字母看功能</h3>
+              <p class="content-deck">外观与功能独立评价，组合形成商品等级。例如：95新B，外观较好、功能基本完好，可能有部分瑕疵。</p>
+            </div>
+          </div>
+          <div class="standards-table-shell">
+            <table class="standards-table">
+              <caption class="visually-hidden">2C 商品等级标准</caption>
+              <thead>
+                <tr>
+                  <th scope="col">数字｜外观等级</th>
+                  <th scope="col">字母｜综合质量等级</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="数字｜外观等级">
+                    <span class="grade-cell"><span class="grade-code">99新</span><span class="grade-detail">几乎无使用痕迹</span></span>
+                  </td>
+                  <td data-label="字母｜综合质量等级">
+                    <span class="grade-cell"><span class="grade-code">S</span><span class="grade-detail">功能完好、无维修更换、电池≥95%、原厂在保</span></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="数字｜外观等级">
+                    <span class="grade-cell"><span class="grade-code">95新</span><span class="grade-detail">轻微使用痕迹</span></span>
+                  </td>
+                  <td data-label="字母｜综合质量等级">
+                    <span class="grade-cell"><span class="grade-code">A</span><span class="grade-detail">功能完好、正品部件、电池≥85%</span></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="数字｜外观等级">
+                    <span class="grade-cell"><span class="grade-code">9新</span><span class="grade-detail">正常使用痕迹</span></span>
+                  </td>
+                  <td data-label="字母｜综合质量等级">
+                    <span class="grade-cell"><span class="grade-code">B</span><span class="grade-detail">功能基本完好、电池≥80%、允许部分轻微瑕疵</span></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="数字｜外观等级">
+                    <span class="grade-cell"><span class="grade-code">8新</span><span class="grade-detail">明显使用痕迹</span></span>
+                  </td>
+                  <td data-label="字母｜综合质量等级">
+                    <span class="grade-cell"><span class="grade-code">C</span><span class="grade-detail">功能基本完好，可能有维修更换或较明显瑕疵</span></span>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="数字｜外观等级">
+                    <span class="grade-cell"><span class="grade-code">7新</span><span class="grade-detail">使用痕迹较重</span></span>
+                  </td>
+                  <td data-label="字母｜综合质量等级">
+                    <span class="grade-cell"><span class="grade-code">D</span><span class="grade-detail">不合格</span></span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="standards-note">注：字母等级综合功能、显示、电池、拆修与保修；两列独立，不代表固定搭配。具体判定以现行标准为准。</p>
+        </article>
+
+        <article class="content-block">
+          <div class="content-heading">
+            <span class="content-code">03</span>
+            <div>
+              <h3>检测流程</h3>
+              <p class="content-deck">从收货建档到出具报告，完成设备检测、定级、上架与一机一档。</p>
+            </div>
+          </div>
+          <ol class="detection-steps" aria-label="检测流程六步">
+            <li>
+              <span class="step-number">01</span>
+              <strong>收货建档</strong>
+              <p>初检、账号解绑清除用户数据</p>
+            </li>
+            <li>
+              <span class="step-number">02</span>
+              <strong>X-Ray 筛查</strong>
+              <p>排查拆修及内部结构疑点</p>
+            </li>
+            <li>
+              <span class="step-number">03</span>
+              <strong>按标准检测</strong>
+              <p>外观、屏幕整机功能</p>
+            </li>
+            <li>
+              <span class="step-number">04</span>
+              <strong>匹配成色</strong>
+              <p>外观与功能双轨定级</p>
+            </li>
+            <li>
+              <span class="step-number">05</span>
+              <strong>清洁拍照上架</strong>
+              <p>清洁机器商品拍照并上架</p>
+            </li>
+            <li>
+              <span class="step-number">06</span>
+              <strong>出具报告</strong>
+              <p>关联设备信息一机一档</p>
+            </li>
+          </ol>
+          <p class="standards-note">X-Ray 筛查：优先无损检测；存在疑点进行实机复核，必要时拆机确认。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pricing-service-section" id="pricing-service">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">PRICING, WARRANTY &amp; AFTER-SALES</span>
+          <h2>3. 优品销售定价和售后标准及流程</h2>
+        </div>
+        <p>先按外观与功能确定品级，再按成色分轨定价并叠加溢价；售后以两档保障、防拆标和明确的服务时效为边界。</p>
+      </div>
+
+      <div class="pricing-intro">
+        <strong>先定成色，再分轨定价，最后叠加溢价标价</strong>
+        <span>2C Pricing Logic</span>
+      </div>
+
+      <div class="content-sequence">
+        <article class="content-block">
+          <div class="content-heading">
+            <span class="content-code">3.1</span>
+            <div>
+              <h3>二手手机定价规则</h3>
+              <p class="content-deck">先定成色，再分轨定价，最后叠加溢价标价。</p>
+            </div>
+          </div>
+
+          <div class="content-heading">
+            <span class="content-code">3.1.1</span>
+            <h4>成色定级：两条轨交叉出唯一品级码</h4>
+          </div>
+          <ol class="pricing-rule-grid">
+            <li>数字轨看外观（5 档）：99 新 / 95 新 / 9 新 / 8 新 / 7 新，从“准新机”到“大花机”。</li>
+            <li>字母轨看功能（5 档）：S / A / B / C / D，综合功能、显示、电池、拆修与保修。</li>
+            <li>品级码 = 数字档 + 字母档，如 99新S、9新B。</li>
+            <li>组合规则：99 新配 S/A；95 新配 S/A/B/C；9 新、8 新、7 新配 A/B/C；D 级不合格，不进 2C。</li>
+          </ol>
+
+          <div class="content-heading" style="margin-top: 24px;">
+            <span class="content-code">3.1.2</span>
+            <h4>2. 定价分轨：按成色走两条链</h4>
+          </div>
+          <div class="standards-table-shell">
+            <table class="standards-table">
+              <caption class="visually-hidden">按成色划分的定价链</caption>
+              <thead>
+                <tr>
+                  <th scope="col">成色</th>
+                  <th scope="col">定价链</th>
+                  <th scope="col">关键环节</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dimension" data-label="成色">8 新及以上</td>
+                  <td data-label="定价链">2C 链</td>
+                  <td data-label="关键环节">
+                    成本定价：回收成本+业务成本+利润要求<br>
+                    市场参考：闪回参考价、转转参考价、拍机堂参考价<br>
+                    调价策略：市场行情、动销周期、库存数量
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="content-heading" style="margin-top: 24px;">
+            <span class="content-code">3.1.3</span>
+            <h4>3. 溢价与最终标价</h4>
+          </div>
+          <ul class="pricing-rule-grid pricing-base-rule">
+            <li>一口价是基准价，不做人工改动。</li>
+          </ul>
+          <div class="pricing-formula">
+            <span>FINAL PRICE</span>
+            <strong>最终标价 = 一口价 ×（1 + 溢价率）</strong>
+          </div>
+          <p class="premium-label">三类溢价：</p>
+          <ul class="premium-grid">
+            <li><strong>供需溢价</strong>按库存动销率（货紧/平衡/滞销）±x%。</li>
+            <li><strong>平台溢价</strong>私域、闲鱼、线下门店按渠道设定。</li>
+            <li><strong>背书溢价</strong>官方认证、原装配件齐全、在保，+x%。</li>
+          </ul>
+        </article>
+
+        <article class="content-block">
+          <div class="content-heading">
+            <span class="content-code">3.2</span>
+            <div>
+              <h3>二、二手手机售后保障及注意事项</h3>
+              <p class="content-deck">两档保障打底，防拆标是红线，边界情形讲清楚，时效有承诺。</p>
+            </div>
+          </div>
+
+          <div class="content-heading">
+            <span class="content-code">3.2.1</span>
+            <h4>1. 两档保障</h4>
+          </div>
+          <div class="standards-table-shell">
+            <table class="standards-table">
+              <caption class="visually-hidden">两档售后保障</caption>
+              <thead>
+                <tr>
+                  <th scope="col">保障类型</th>
+                  <th scope="col">起算与期限</th>
+                  <th scope="col">覆盖范围</th>
+                  <th scope="col">关键条件</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dimension" data-label="保障类型">7 天无理由退货</td>
+                  <td data-label="起算与期限">签收次日起算，满 168 小时</td>
+                  <td data-label="覆盖范围">非质量原因的退换，也可选择修理</td>
+                  <td data-label="关键条件">商品与检测报告一致、配件赠品齐全、防拆标未撕</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="保障类型">一年质保</td>
+                  <td data-label="起算与期限">签收次日起 1 年</td>
+                  <td data-label="覆盖范围">非人为损坏的性能故障，免费保修</td>
+                  <td data-label="关键条件">防拆标完好、未经私自拆修、非外力或进液</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="content-heading" style="margin-top: 24px;">
+            <span class="content-code">3.2.2</span>
+            <h4>2. 防拆标：最重要的注意事项</h4>
+          </div>
+          <ul class="anti-tamper-grid">
+            <li>位置：底部尾插旁、机身内部，共两处。</li>
+            <li>签收次日起 7 天内：尾插标不得撕毁——撕毁即不予 7 天无理由退货，但仍享一年质保。</li>
+            <li>7 天后：尾插标可清理，机身内部标不得损坏——内部标损坏或撕毁，整机不再享一年质保。</li>
+            <li>笔记本：质保期内外部防拆标也须保持完好。</li>
+          </ul>
+
+          <div class="content-heading" style="margin-top: 24px;">
+            <span class="content-code">3.2.3</span>
+            <h4>3. 不予受理 / 不予保修（红线清单）</h4>
+          </div>
+          <div class="redline-grid">
+            <section class="redline-card">
+              <h4>7 天无理由不予受理</h4>
+              <ul>
+                <li>超期</li>
+                <li>页面明示不支持</li>
+                <li>赠品未如数退回</li>
+                <li>私自拆机维修、进液、碰撞、刷机、撕毁标贴或修改 IMEI</li>
+                <li>序列号与出库不符</li>
+                <li>账号与锁屏密码未退出</li>
+                <li>物流损坏且无凭据</li>
+              </ul>
+            </section>
+            <section class="redline-card">
+              <h4>不予免费保修</h4>
+              <ul>
+                <li>超一年</li>
+                <li>坠落、挤压、浸水</li>
+                <li>不可抗力</li>
+                <li>外力损坏</li>
+                <li>防拆标破坏或撕毁</li>
+                <li>未经授权维修改装</li>
+                <li>非本平台商品</li>
+                <li>软件或刷机导致</li>
+                <li>按键、摄像头、屏幕等机械活动类部件超 90 天</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="content-heading" style="margin-top: 24px;">
+            <span class="content-code">3.2.4</span>
+            <h4>4. 运费与时效（服务承诺）</h4>
+          </div>
+          <div class="standards-table-shell service-commitment">
+            <table class="standards-table">
+              <caption class="visually-hidden">运费与售后服务时效</caption>
+              <thead>
+                <tr>
+                  <th scope="col">项目</th>
+                  <th scope="col">规则</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dimension" data-label="项目">售后审核</td>
+                  <td data-label="规则">提交申请后 12 小时内审核，最长不超过 24 小时，节假日顺延</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="项目">维修处理</td>
+                  <td data-label="规则">检测完成起 1–3 个工作日；超 30 天未修好，可申请更换同型号同规格主机</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="项目">退款到账</td>
+                  <td data-label="规则">检测合格后 24 小时内处理，到账时间视支付机构</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="项目">运费</td>
+                  <td data-label="规则">退货“谁错谁付”，保修“谁寄谁付”；维修完成一个月内再次出现质量问题免运费</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="项目">垫付报销</td>
+                  <td data-label="规则">广东省内最高 13 元，省外最高 18 元；保价、外包装费用不承担</td>
+                </tr>
+                <tr>
+                  <td class="dimension" data-label="项目">客服时间</td>
+                  <td data-label="规则">周一至周日 8:00–24:00</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
       </div>
     </section>
 
