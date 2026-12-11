@@ -2721,11 +2721,7 @@
             <section class="flow-note-card">
               <h4>嵌入方式与业务规则</h4>
               <ol class="flow-note-list">
-                <li>嵌入方式：闪回提供线上 H5 嵌入苏宁易购商城。
-                  <ul>
-                    <li>API：单点登录接口，核心字段为顾客手机号、地址信息。</li>
-                  </ul>
-                </li>
+                <li>嵌入方式：闪回提供线上 H5 嵌入苏宁易购商城。</li>
                 <li>端口：线上回收需支持到店回收、邮寄回收。
                   <ul>
                     <li>前置条件：使用闪回资金能力；因优品商品由苏宁付款，顾客只能支付宝收款。</li>
@@ -2744,7 +2740,10 @@
             </section>
             <section class="flow-note-card">
               <h4>接口清单</h4>
-              <ol class="flow-note-list" start="3">
+              <ol class="flow-note-list">
+                <li>API：单点登录接口。
+                  <ul><li>核心字段：顾客手机号、地址信息。</li></ul>
+                </li>
                 <li>API：订单信息同步接口（通用支持线上&amp;线下）。
                   <ul>
                     <li>订单同步节点。</li>
@@ -2848,16 +2847,7 @@
             <section class="flow-note-card">
               <h4>嵌入、检测与定价规则</h4>
               <ol class="flow-note-list">
-                <li>嵌入方式：提供 H5 嵌入苏宁门店销售系统。
-                  <ul>
-                    <li>API：单点登录接口。</li>
-                    <li>核心字段——门店信息：名称、唯一编码、地址信息。</li>
-                    <li>核心字段——店员信息：店长名称、店长手机号、店员信息、店员手机号。</li>
-                  </ul>
-                </li>
-                <li>API：自留优品清单（线下，苏宁提供）。
-                  <ul><li>核心字段：机型+sku+成色列表。</li></ul>
-                </li>
+                <li>嵌入方式：提供 H5 嵌入苏宁门店销售系统。</li>
                 <li>闪回具备让店员现场完成 toc 检测报告的能力（如检测 App）。</li>
                 <li>不同自留优品的定价如何维护？
                   <ul>
@@ -2876,7 +2866,16 @@
             </section>
             <section class="flow-note-card">
               <h4>接口清单</h4>
-              <ol class="flow-note-list" start="7">
+              <ol class="flow-note-list">
+                <li>API：单点登录接口。
+                  <ul>
+                    <li>核心字段——门店信息：名称、唯一编码、地址信息。</li>
+                    <li>核心字段——店员信息：店长名称、店长手机号、店员信息、店员手机号。</li>
+                  </ul>
+                </li>
+                <li>API：自留优品清单（线下，苏宁提供）。
+                  <ul><li>核心字段：机型+sku+成色列表。</li></ul>
+                </li>
                 <li>API：报价接口通知。
                   <ul><li>苏宁通过接口出价（苏宁门店的全量订单）。</li></ul>
                 </li>
