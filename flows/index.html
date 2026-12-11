@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="苏宁合作流程：项目里程碑、二手优品采购全景、财务合作场景及六张业务流程泳道图。">
+  <meta name="description" content="苏宁合作流程：项目里程碑、二手优品采购全景、财务合作场景、六张业务流程泳道图及预估功能点。">
   <title>苏宁合作流程｜完整业务方案</title>
   <style>
     :root {
@@ -24,6 +24,17 @@
     }
 
     * { box-sizing: border-box; }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      padding: 0 !important;
+      margin: -1px !important;
+      overflow: hidden !important;
+      clip: rect(0, 0, 0, 0) !important;
+      white-space: nowrap !important;
+      border: 0 !important;
+    }
     html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       margin: 0;
@@ -1894,6 +1905,159 @@
       font-size: 14px;
     }
 
+    .feature-points-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      margin-bottom: 14px;
+      border: 1px solid #d4dde4;
+      border-radius: 9px;
+      background: #d4dde4;
+      overflow: hidden;
+    }
+
+    .feature-points-summary > div {
+      padding: 17px 19px;
+      background: #f8fafb;
+    }
+
+    .feature-points-summary span {
+      display: block;
+      margin-bottom: 5px;
+      color: #71808b;
+      font-size: 9px;
+      letter-spacing: .12em;
+    }
+
+    .feature-points-summary strong {
+      color: #153650;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", serif;
+      font-size: 20px;
+    }
+
+    .feature-points-table-shell {
+      border: 1px solid #d4dde4;
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 15px 36px rgba(16, 39, 57, .05);
+      overflow: hidden;
+    }
+
+    .feature-points-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .feature-points-table th {
+      padding: 13px 14px;
+      color: #f8fbfd;
+      background: #173b56;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-align: left;
+    }
+
+    .feature-points-table th:nth-child(1) { width: 82px; }
+    .feature-points-table th:nth-child(2) { width: 96px; }
+    .feature-points-table th:nth-child(3) { width: 210px; }
+    .feature-points-table th:nth-child(4) { width: 102px; }
+    .feature-points-table th:nth-child(6) { width: 88px; text-align: center; }
+
+    .feature-points-table td {
+      padding: 13px 14px;
+      border-top: 1px solid #e4e9ed;
+      color: #465562;
+      font-size: 11px;
+      line-height: 1.65;
+      vertical-align: middle;
+      overflow-wrap: anywhere;
+    }
+
+    .feature-points-table tbody tr:nth-child(even) td {
+      background: #f8fafb;
+    }
+
+    .feature-points-table tbody tr:hover td {
+      background: #f1f6f9;
+    }
+
+    .release-chip,
+    .counterparty-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 25px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .release-chip.phase-one {
+      color: #1d5f8a;
+      background: #e7f2f9;
+    }
+
+    .release-chip.phase-one-five {
+      color: #90611e;
+      background: #fbf1df;
+    }
+
+    .release-chip.phase-two {
+      color: #8a4935;
+      background: #f9eae4;
+    }
+
+    .release-chip.phase-other {
+      color: #53616d;
+      background: #edf1f4;
+    }
+
+    .product-line {
+      color: #254961;
+      font-weight: 650;
+    }
+
+    .feature-name {
+      color: #183b56 !important;
+      font-weight: 700;
+    }
+
+    .counterparty-chip.is-api {
+      color: #346d5a;
+      background: #e9f5ef;
+    }
+
+    .counterparty-chip.is-redevelopment {
+      color: #8e5b25;
+      background: #fbf0df;
+    }
+
+    .feature-description {
+      color: #5a6873 !important;
+    }
+
+    .estimate-value {
+      display: inline-flex;
+      min-width: 34px;
+      min-height: 27px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #d8e0e6;
+      border-radius: 6px;
+      color: #173b56;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .feature-points-table td:last-child {
+      text-align: center;
+    }
+
     footer {
       margin-top: 0;
       padding: 22px 26px 29px;
@@ -1970,6 +2134,11 @@
         min-width: 0;
         max-width: 100%;
         overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .top-links::-webkit-scrollbar {
+        display: none;
       }
 
       .topbar-inner {
@@ -2222,6 +2391,116 @@
         width: auto;
       }
 
+      .feature-points-summary {
+        grid-template-columns: 1fr;
+        gap: 1px;
+      }
+
+      .feature-points-summary > div {
+        padding: 13px 15px;
+      }
+
+      .feature-points-summary strong {
+        font-size: 17px;
+      }
+
+      .feature-points-table-shell {
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+      }
+
+      .feature-points-table,
+      .feature-points-table tbody {
+        display: block;
+      }
+
+      .feature-points-table thead {
+        display: none;
+      }
+
+      .feature-points-table tbody tr {
+        display: grid;
+        grid-template-areas:
+          "release estimate"
+          "product counterpart"
+          "name name"
+          "description description";
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px 10px;
+        margin-top: 8px;
+        padding: 13px;
+        border: 1px solid #dbe3e8;
+        border-radius: 8px;
+        background: #fbfcfd;
+      }
+
+      .feature-points-table tbody tr:nth-child(even) {
+        background: #f6f9fb;
+      }
+
+      .feature-points-table td,
+      .feature-points-table tbody tr:nth-child(even) td,
+      .feature-points-table tbody tr:hover td {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .feature-points-table td:nth-child(1) { grid-area: release; }
+      .feature-points-table td:nth-child(2) { grid-area: product; }
+      .feature-points-table td:nth-child(3) { grid-area: name; }
+      .feature-points-table td:nth-child(4) {
+        grid-area: counterpart;
+        justify-self: end;
+      }
+      .feature-points-table td:nth-child(5) { grid-area: description; }
+      .feature-points-table td:nth-child(6) {
+        grid-area: estimate;
+        justify-self: end;
+      }
+
+      .feature-points-table .feature-name {
+        padding-top: 3px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .feature-points-table .feature-name::before,
+      .feature-points-table .feature-description::before {
+        display: block;
+        margin-bottom: 3px;
+        color: #87929b;
+        font-size: 8px;
+        font-weight: 650;
+        letter-spacing: .1em;
+      }
+
+      .feature-points-table .feature-name::before {
+        content: "功能点";
+      }
+
+      .feature-points-table .feature-description::before {
+        content: "描述";
+      }
+
+      .feature-points-table .feature-description {
+        padding: 9px 10px !important;
+        border-radius: 6px;
+        background: #f1f5f7 !important;
+      }
+
+      .feature-points-table .release-chip,
+      .feature-points-table .counterparty-chip {
+        min-height: 23px;
+        padding: 3px 7px;
+        font-size: 9px;
+      }
+
       footer {
         padding: 19px 18px 24px;
       }
@@ -2251,6 +2530,7 @@
         <a href="#overview">采购全景</a>
         <a href="#finance">与财务</a>
         <a href="#business-flows">业务流程</a>
+        <a href="#feature-points">预估功能点</a>
         <a href="../">返回总览</a>
       </nav>
     </div>
@@ -2700,6 +2980,294 @@
             </section>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="section feature-points-section" id="feature-points">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker">ESTIMATED FUNCTION POINTS</span>
+          <h2>1.8 预估功能点</h2>
+        </div>
+        <p>按版本规划、产品线、功能点、对接方、描述与预估时间完整呈现，共 32 项，预估时间合计 29。</p>
+      </div>
+      <div class="feature-points-summary" aria-label="功能点概览">
+        <div><span>功能点清单</span><strong>32 项</strong></div>
+        <div><span>覆盖版本</span><strong>一期 / 1.5期 / 二期</strong></div>
+        <div><span>预估时间合计</span><strong>29</strong></div>
+      </div>
+      <div class="feature-points-table-shell">
+        <table class="feature-points-table">
+          <caption class="visually-hidden">1.8 预估功能点完整清单</caption>
+          <thead>
+            <tr>
+              <th scope="col">版本规划</th>
+              <th scope="col">产品线</th>
+              <th scope="col">功能点</th>
+              <th scope="col">对接方</th>
+              <th scope="col">描述</th>
+              <th scope="col">预估时间</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">订单信息同步接口</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">线上&amp;线下订单信息同步接口</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">隐私清除结果同步</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">机器映射清除结果主动同步</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">隐私清除结果查询</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">机器映射清除结果查询</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">订单toc检测报告同步</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">优品商品toc检测报告</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">资金对账明细</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">含整备费、物流费、质检费、机器款账单明细</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">资金余额明细</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">可查询当前苏宁账户的余额</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">预付款代付指令同步接口</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">闪回同步单据条码、旧机款、收款人支付宝信息</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">支付结果返回接口</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">苏宁支付成返回支付结果</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上&amp;线下</span></td>
+                <td data-label="功能点" class="feature-name">商品出库发货通知</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">闪回发货通知快递信息给苏宁</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上</span></td>
+                <td data-label="功能点" class="feature-name">单点登录接口</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">线上顾客鉴权登录</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上</span></td>
+                <td data-label="功能点" class="feature-name">回收流程-支持邮件回收流程</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">整个回收流程支持邮寄回收</td>
+                <td data-label="预估时间"><span class="estimate-value">4</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上</span></td>
+                <td data-label="功能点" class="feature-name">优品货款支付流程</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">优品订单由苏宁账号支付给顾客</td>
+                <td data-label="预估时间"><span class="estimate-value">2</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线上</span></td>
+                <td data-label="功能点" class="feature-name">优品自留</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">该机型是否自留</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">单点登录接口</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">线下店员鉴权登录，含门店信息、店员信息</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">门店及店员创建逻辑</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">根据同步门店&amp;店员信息创建闪回渠道及店员</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">门店优品检测页</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">针对优品的toc检测页面</td>
+                <td data-label="预估时间"><span class="estimate-value">2</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">优品自留清单</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">获取那些机型+成色可以自留</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">优品报价逻辑</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">涉及同步闪回toc商品价格，及报价</td>
+                <td data-label="预估时间"><span class="estimate-value">2</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one">一期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">报价通知</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">苏宁通过接口报价</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">整备清单及整备部件报价</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">清单及报价</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">整备清单及整备部件报价维护</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">维护数据页面</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">同步设备整备部件</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">机型那个部件需要整备</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">整备列表</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">根据单据状态</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">整备单据状态同步</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">整备单据状态通知</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-one-five">1.5期</span></td>
+                <td data-label="产品线"><span class="product-line">整备</span></td>
+                <td data-label="功能点" class="feature-name">整备发货通知</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">苏宁通知机器发往指令地址</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">隐私清除</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">自留机的隐私清除</td>
+                <td data-label="预估时间"><span class="estimate-value">2</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">提交整备申请</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">整备部件申请</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">整备申请通知</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">通知苏宁有待审核整备机器</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">整备审核通知</td>
+                <td data-label="对接方"><span class="counterparty-chip is-api">API</span></td>
+                <td data-label="描述" class="feature-description">决策是否需要整备及整备部件</td>
+                <td data-label="预估时间"><span class="estimate-value">0.5</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">整备详情页及结果</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">整备详情页</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">整备发货</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">可整备机器发货</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+              <tr>
+                <td data-label="版本规划"><span class="release-chip phase-two">二期</span></td>
+                <td data-label="产品线"><span class="product-line">线下</span></td>
+                <td data-label="功能点" class="feature-name">整备发货</td>
+                <td data-label="对接方"><span class="counterparty-chip is-redevelopment">闪回改造</span></td>
+                <td data-label="描述" class="feature-description">可整备机器发货</td>
+                <td data-label="预估时间"><span class="estimate-value">1</span></td>
+              </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
