@@ -10,7 +10,7 @@
           "Noto Sans SC", sans-serif !important;
       }
       text {
-        font-size: 10.37px !important;
+        font-size: 9.22px !important;
         letter-spacing: .015em;
       }
       div, span {
